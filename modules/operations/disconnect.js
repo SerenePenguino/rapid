@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { utilArrayUniq, utilGetAllNodes } from '@rapid-sdk/util';
 
 import { actionDisconnect } from '../actions/disconnect';

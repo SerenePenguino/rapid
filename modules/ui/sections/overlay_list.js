@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { descending as d3_descending, ascending as d3_ascending } from 'd3-array';
 import { select as d3_select } from 'd3-selection';
 

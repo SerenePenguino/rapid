@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { uiIcon } from './icon';
 import { uiDataHeader } from './data_header';
 import { uiSectionRawTagEditor } from './sections/raw_tag_editor';

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { uiIcon } from '../icon';
 import { uiSection } from '../section';
 

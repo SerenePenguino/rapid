@@ -1,3 +1,4 @@
+// @ts-nocheck
 /**
  * "Cards" are user interface elements that can float on top of the map
  * and provide extra information about the map or the selection.

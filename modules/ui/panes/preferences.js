@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { uiPane } from '../pane';
 import { uiSectionPrivacy } from '../sections/privacy';
 //import { uiSectionColorSelection } from '../sections/color_selection';

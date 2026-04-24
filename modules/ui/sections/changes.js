@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { select as d3_select } from 'd3-selection';
 
 import { JXON } from '../../util/jxon.ts';

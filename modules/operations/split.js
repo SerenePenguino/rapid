@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { actionSplit } from '../actions/split';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
 

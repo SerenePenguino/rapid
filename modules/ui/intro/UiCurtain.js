@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { Extent, numClamp, vecAdd, vecLength } from '@rapid-sdk/math';
 import { easeLinear } from 'd3-ease';
 import { selection, select } from 'd3-selection';

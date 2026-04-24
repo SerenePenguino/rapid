@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { uiTooltip } from '../tooltip';
 import { uiCombobox } from '../combobox';
 import { uiSection } from '../section';

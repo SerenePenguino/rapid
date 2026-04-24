@@ -1,3 +1,4 @@
+// @ts-nocheck
 import './polyfills.ts';
 
 // Capture the script URL at eval time (document.currentScript is only

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { actionReverse } from '../actions/reverse';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
 

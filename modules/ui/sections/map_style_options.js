@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { uiTooltip } from '../tooltip';
 import { uiSection } from '../section';
 

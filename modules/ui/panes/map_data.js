@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { uiPane } from '../pane';
 
 import { uiSectionDataLayers } from '../sections/data_layers';

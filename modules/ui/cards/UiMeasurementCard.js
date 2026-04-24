@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { selection } from 'd3-selection';
 import { geoArea, geoLength, geoCentroid } from 'd3-geo';
 import geojsonRewind from '@mapbox/geojson-rewind';

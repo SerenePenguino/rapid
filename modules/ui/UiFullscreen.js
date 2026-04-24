@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { utilCmd, utilDetect } from '../util/index.ts';
 
 

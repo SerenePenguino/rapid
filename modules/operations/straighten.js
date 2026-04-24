@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { utilArrayDifference, utilGetAllNodes } from '@rapid-sdk/util';
 
 import { actionStraightenNodes } from '../actions/straighten_nodes';

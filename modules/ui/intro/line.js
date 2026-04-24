@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { Extent, geoSphericalDistance } from '@rapid-sdk/math';
 import { dispatch as d3_dispatch } from 'd3-dispatch';
 

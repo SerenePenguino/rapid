@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { uiPane } from '../pane';
 
 import { uiSectionValidationIssues } from '../sections/validation_issues';

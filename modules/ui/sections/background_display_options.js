@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { numClamp } from '@rapid-sdk/math';
 
 import { uiIcon } from '../icon';

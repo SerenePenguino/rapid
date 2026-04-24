@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { marked } from 'marked';
 
 import { icon } from './intro/helper';

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { select } from 'd3-selection';
 
 import { icon } from './intro/helper';

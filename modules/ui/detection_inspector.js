@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { uiIcon } from './icon';
 import { uiDetectionDetails } from './detection_details';
 import { uiDetectionHeader } from './detection_header';

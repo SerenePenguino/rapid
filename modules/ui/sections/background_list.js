@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { select } from 'd3-selection';
 import { easeCubicInOut } from 'd3-ease';
 import { geoSphericalDistance, numWrap } from '@rapid-sdk/math';

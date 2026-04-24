@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { utilArrayUniq } from '@rapid-sdk/util';
 
 import { actionExtract } from '../actions/extract';

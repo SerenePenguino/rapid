@@ -1,3 +1,4 @@
+// @ts-nocheck
 export * from './AbstractUiCard';
 export * from './UiBackgroundCard';
 export * from './UiHistoryCard';

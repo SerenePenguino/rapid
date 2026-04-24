@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { selection, select } from 'd3-selection';
 
 import { uiIcon } from './icon';

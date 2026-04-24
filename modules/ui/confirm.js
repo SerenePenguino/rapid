@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { uiModal } from './modal';
 
 

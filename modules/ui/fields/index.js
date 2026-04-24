@@ -1,3 +1,4 @@
+// @ts-nocheck
 export * from './check';
 export * from './combo';
 export * from './input';

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { utilArrayIdentical } from '@rapid-sdk/util';
 
 import { actionChangePreset } from '../actions/change_preset';

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { selection } from 'd3-selection';
 
 import { UiRapidDatasetToggle } from '../UiRapidDatasetToggle';

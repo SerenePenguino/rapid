@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { icon } from './intro/helper';
 import { uiIntro } from './intro/intro';
 import { uiModal } from './modal';

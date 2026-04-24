@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { Extent, vecSubtract } from '@rapid-sdk/math';
 
 import { actionCopyEntities } from '../actions/copy_entities';

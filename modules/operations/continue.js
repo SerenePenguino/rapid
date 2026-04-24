@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { utilArrayGroupBy } from '@rapid-sdk/util';
 
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';

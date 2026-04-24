@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { select, selection } from 'd3-selection';
 import { marked } from 'marked';
 

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { geoSphericalDistance } from '@rapid-sdk/math';
 import { utilGetAllNodes } from '@rapid-sdk/util';
 

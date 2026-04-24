@@ -1,3 +1,4 @@
+// @ts-nocheck
 
 export function uiDetectionDetails(context) {
   const l10n = context.systems.l10n;

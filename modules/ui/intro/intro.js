@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { utilArrayDifference, utilArrayUniq } from '@rapid-sdk/util';
 
 import { localize } from './helper';

@@ -1,3 +1,4 @@
+// @ts-nocheck
 export { uiSectionBackgroundDisplayOptions } from './background_display_options';
 export { uiSectionBackgroundList } from './background_list';
 export { uiSectionBackgroundOffset } from './background_offset';

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { timeout as d3_timeout } from 'd3-timer';
 
 export function uiFlash(context) {

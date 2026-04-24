@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { drag as d3_drag } from 'd3-drag';
 import { select as d3_select } from 'd3-selection';
 import { vecLength, vecSubtract } from '@rapid-sdk/math';

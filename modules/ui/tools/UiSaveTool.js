@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { selection } from 'd3-selection';
 import { interpolateRgb } from 'd3-interpolate';
 

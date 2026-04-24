@@ -1,3 +1,4 @@
+// @ts-nocheck
 export function uiIcon(href, klass = '', title = '') {
   const iconID = href.replace('#', '');
   const prefix = iconID.split('-')[0];

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { selection } from 'd3-selection';
 import { interpolateNumber } from 'd3-interpolate';
 import { Extent, vecLength } from '@rapid-sdk/math';
