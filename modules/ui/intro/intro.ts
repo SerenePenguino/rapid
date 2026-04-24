@@ -39,7 +39,7 @@ const chapterFlow = [
 ];
 
 
-export function uiIntro(context, skipToRapid) {
+export function uiIntro(context, skipToRapid: boolean = false) {
   const assets = context.systems.assets;
   const editor = context.systems.editor;
   const imagery = context.systems.imagery;
