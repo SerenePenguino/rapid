@@ -1,7 +1,7 @@
 import { select as d3_select } from 'd3-selection';
 
-import { uiIcon } from '../icon.js';
-import { uiSection } from '../section.js';
+import { uiIcon } from '../icon';
+import { uiSection } from '../section';
 import { utilHighlightEntities } from '../../util/util.ts';
 
 

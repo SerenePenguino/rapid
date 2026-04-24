@@ -1,6 +1,6 @@
 import { selection } from 'd3-selection';
 
-import { uiSection } from '../section.js';
+import { uiSection } from '../section';
 
 
 export function uiSectionValidationOptions(context) {

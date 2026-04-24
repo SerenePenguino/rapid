@@ -1,7 +1,7 @@
 import { selection } from 'd3-selection';
 
-import { AbstractUiCard } from './AbstractUiCard.js';
-import { uiIcon } from '../icon.js';
+import { AbstractUiCard } from './AbstractUiCard';
+import { uiIcon } from '../icon';
 import { utilCmd } from '../../util/cmd.ts';
 
 

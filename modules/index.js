@@ -6,11 +6,11 @@ export * from './data/index.ts';
 export * from './geo/index.ts';
 export * from './lib/index.ts';
 export * from './modes/index.ts';
-export * from './operations/index.js';
+export * from './operations/index';
 export * from './pixi/index.ts';
 export * from './services/index.ts';
 export * from './types/ids.ts';
-export * from './ui/index.js';
+export * from './ui/index';
 export * from './util/index.ts';
 export * from './validators/index.ts';
 

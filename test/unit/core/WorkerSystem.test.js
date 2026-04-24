@@ -1,6 +1,6 @@
 import { afterEach, beforeAll, describe, it, mock } from 'bun:test';
 import { assert } from 'chai';
-import * as Rapid from '../../../modules/headless.js';
+import * as Rapid from '../../../modules/headless';
 
 
 describe('WorkerSystem', () => {
@@ -22,7 +22,7 @@ describe('WorkerSystem', () => {
 
       it('auto-detects workerURL from context.scriptURL', () => {
         const ctx = new Rapid.MockContext();
-        ctx.scriptURL = 'https://cdn.example.com/js/rapid.js';
+        ctx.scriptURL = 'https://cdn.example.com/js/rapid';
 
         const worker = new Rapid.WorkerSystem(ctx);
         assert.strictEqual(worker.workerURL, 'https://cdn.example.com/js/rapid-worker.js');
@@ -30,7 +30,7 @@ describe('WorkerSystem', () => {
 
       it('detects minified worker URL from minified script URL', () => {
         const ctx = new Rapid.MockContext();
-        ctx.scriptURL = 'https://cdn.example.com/js/rapid.min.js';
+        ctx.scriptURL = 'https://cdn.example.com/js/rapid.min';
 
         const worker = new Rapid.WorkerSystem(ctx);
         assert.strictEqual(worker.workerURL, 'https://cdn.example.com/js/rapid-worker.min.js');

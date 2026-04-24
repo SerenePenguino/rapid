@@ -1,7 +1,7 @@
 import { dispatch as d3_dispatch } from 'd3-dispatch';
 
-import { uiIcon } from './icon.js';
-import { uiToggle } from './toggle.js';
+import { uiIcon } from './icon';
+import { uiToggle } from './toggle';
 import { utilFunctor, utilRebind } from '../util/index.ts';
 
 

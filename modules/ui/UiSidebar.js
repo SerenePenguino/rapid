@@ -3,18 +3,18 @@ import { interpolateNumber } from 'd3-interpolate';
 import { Extent, vecLength } from '@rapid-sdk/math';
 
 import { GeoJSONData, MarkerData, OsmEntity, OsmNode } from '../data/index.ts';
-import { uiDataEditor } from './data_editor.js';
-import { UiFeatureList } from './UiFeatureList.js';
-import { UiInspector } from './UiInspector.js';
-import { uiDetectionInspector } from './detection_inspector.js';
-import { uiKeepRightEditor } from './keepRight_editor.js';
-import { uiMapRouletteEditor } from './maproulette_editor.js';
-import { uiMapRouletteMenu } from './maproulette_menu.js';
-import { uiOsmoseEditor } from './osmose_editor.js';
-import { uiNoteEditor } from './note_editor.js';
-import { UiRapidInspector } from './UiRapidInspector.js';
-import { UiOvertureInspector } from './UiOvertureInspector.js';
-import { uiTooltip } from './tooltip.js';
+import { uiDataEditor } from './data_editor';
+import { UiFeatureList } from './UiFeatureList';
+import { UiInspector } from './UiInspector';
+import { uiDetectionInspector } from './detection_inspector';
+import { uiKeepRightEditor } from './keepRight_editor';
+import { uiMapRouletteEditor } from './maproulette_editor';
+import { uiMapRouletteMenu } from './maproulette_menu';
+import { uiOsmoseEditor } from './osmose_editor';
+import { uiNoteEditor } from './note_editor';
+import { UiRapidInspector } from './UiRapidInspector';
+import { UiOvertureInspector } from './UiOvertureInspector';
+import { uiTooltip } from './tooltip';
 
 
 const NEAR_TOLERANCE = 4;

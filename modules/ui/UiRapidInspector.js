@@ -1,11 +1,11 @@
 import { select, selection } from 'd3-selection';
 import { marked } from 'marked';
 
-import { actionNoop, actionRapidAcceptFeature } from '../actions/index.js';
-import { uiIcon } from './icon.js';
-import { uiFlash } from './flash.js';
-//import { uiRapidFirstEditDialog } from './rapid_first_edit_dialog.js';
-import { uiTooltip } from './tooltip.js';
+import { actionNoop, actionRapidAcceptFeature } from '../actions/index';
+import { uiIcon } from './icon';
+import { uiFlash } from './flash';
+//import { uiRapidFirstEditDialog } from './rapid_first_edit_dialog';
+import { uiTooltip } from './tooltip';
 import { utilKeybinding } from '../util/keybinding.ts';
 
 const ACCEPT_FEATURES_LIMIT = 50;

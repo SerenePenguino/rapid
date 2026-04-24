@@ -1,2 +1,2 @@
-export { uiSettingsCustomBackground } from './custom_background.js';
-export { uiSettingsCustomData } from './custom_data.js';
+export { uiSettingsCustomBackground } from './custom_background';
+export { uiSettingsCustomData } from './custom_data';

@@ -1,8 +1,8 @@
 import { beforeEach, describe, it } from 'bun:test';
 import { assert } from 'chai';
 import { DOMParser } from '@xmldom/xmldom';
-import * as Rapid from '../../../../modules/headless.js';
-import * as sample from './OsmXMLParser.sample.js';
+import * as Rapid from '../../../../modules/headless';
+import * as sample from './OsmXMLParser.sample';
 
 
 describe('OsmXMLParser', () => {

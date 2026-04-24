@@ -1,11 +1,11 @@
 import { dispatch as d3_dispatch } from 'd3-dispatch';
 import { utilArrayIdentical } from '@rapid-sdk/util';
 
-import { uiTooltip } from '../tooltip.js';
+import { uiTooltip } from '../tooltip';
 import { utilRebind } from '../../util/rebind.ts';
-import { uiPresetIcon } from '../preset_icon.js';
-import { uiSection } from '../section.js';
-import { uiTagReference } from '../tag_reference.js';
+import { uiPresetIcon } from '../preset_icon';
+import { uiSection } from '../section';
+import { uiTagReference } from '../tag_reference';
 
 
 export function uiSectionFeatureType(context) {

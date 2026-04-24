@@ -1,8 +1,8 @@
 import { selection } from 'd3-selection';
 
-import { uiEntityEditor } from './entity_editor.js';
-import { uiPresetList } from './preset_list.js';
-import { UiViewOn } from './UiViewOn.js';
+import { uiEntityEditor } from './entity_editor';
+import { uiPresetList } from './preset_list';
+import { UiViewOn } from './UiViewOn';
 
 
 /**

@@ -1,6 +1,6 @@
 import { select as d3_select } from 'd3-selection';
 
-import { uiCombobox } from './combobox.js';
+import { uiCombobox } from './combobox';
 import { utilGetSetValue, utilNoAuto } from '../util/index.ts';
 
 

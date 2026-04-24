@@ -2,7 +2,7 @@ import { vecLength } from '@rapid-sdk/math';
 
 import { AbstractBehavior } from './AbstractBehavior.ts';
 import { utilDetect } from '../util/detect.ts';
-// import { geoChooseEdge } from '../geo/geom.js';
+// import { geoChooseEdge } from '../geo/geom';
 
 import type { FederatedPointerEvent } from 'pixi.js';
 import type { EventData } from './AbstractBehavior.ts';

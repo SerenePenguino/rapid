@@ -1,9 +1,9 @@
 import { dispatch as d3_dispatch } from 'd3-dispatch';
 
-import { uiOsmoseDetails } from './osmose_details.js';
-import { uiOsmoseHeader } from './osmose_header.js';
-import { uiIcon } from './icon.js';
-import { UiViewOn } from './UiViewOn.js';
+import { uiOsmoseDetails } from './osmose_details';
+import { uiOsmoseHeader } from './osmose_header';
+import { uiIcon } from './icon';
+import { UiViewOn } from './UiViewOn';
 import { utilRebind } from '../util/rebind.ts';
 
 

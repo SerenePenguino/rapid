@@ -2,12 +2,12 @@ import { Extent } from '@rapid-sdk/math';
 
 import { AbstractMode } from './AbstractMode.ts';
 import { AbstractData, GeoJSONData, MarkerData } from '../data/index.ts';
-import { uiOsmoseEditor } from '../ui/osmose_editor.js';
-import { uiDataEditor } from '../ui/data_editor.js';
-import { uiDetectionInspector } from '../ui/detection_inspector.js';
-import { uiKeepRightEditor } from '../ui/keepRight_editor.js';
-import { uiNoteEditor } from '../ui/note_editor.js';
-import { uiMapRouletteEditor } from '../ui/maproulette_editor.js';
+import { uiOsmoseEditor } from '../ui/osmose_editor';
+import { uiDataEditor } from '../ui/data_editor';
+import { uiDetectionInspector } from '../ui/detection_inspector';
+import { uiKeepRightEditor } from '../ui/keepRight_editor';
+import { uiNoteEditor } from '../ui/note_editor';
+import { uiMapRouletteEditor } from '../ui/maproulette_editor';
 
 import type { Context } from '../Context.ts';
 

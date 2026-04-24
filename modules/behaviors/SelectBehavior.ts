@@ -4,7 +4,7 @@ import { AbstractBehavior } from './AbstractBehavior.ts';
 import { MapInteractionBehavior } from './MapInteractionBehavior.ts';
 import { GeoJSONData, MarkerData, OsmEntity, OsmNode, OsmWay } from '../data/index.ts';
 import { actionAddMidpoint } from '../actions/add_midpoint.ts';
-import { geoChooseEdge } from '../geo/geom.js';
+import { geoChooseEdge } from '../geo/geom';
 import { utilDetect } from '../util/detect.ts';
 
 import type { EventData } from './AbstractBehavior.ts';

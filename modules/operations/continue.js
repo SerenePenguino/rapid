@@ -1,6 +1,6 @@
 import { utilArrayGroupBy } from '@rapid-sdk/util';
 
-import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior.js';
+import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
 
 
 export function operationContinue(context, selectedIDs) {

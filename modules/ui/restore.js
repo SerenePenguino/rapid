@@ -1,4 +1,4 @@
-import { uiModal } from './modal.js';
+import { uiModal } from './modal';
 
 
 export function uiRestore(context) {

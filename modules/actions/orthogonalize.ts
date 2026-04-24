@@ -1,4 +1,4 @@
-import { actionDeleteNode } from './delete_node.js';
+import { actionDeleteNode } from './delete_node';
 import {
   DEG2RAD, vecAdd, vecEqual, vecInterp, vecLength,
   vecNormalize, vecProject, vecScale, vecSubtract

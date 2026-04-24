@@ -2,9 +2,9 @@ import { DEG2RAD, Extent, vecEqual } from '@rapid-sdk/math';
 import { dispatch as d3_dispatch } from 'd3-dispatch';
 import { select as d3_select } from 'd3-selection';
 
-import { uiIcon } from '../icon.js';
+import { uiIcon } from '../icon';
 import { utilRebind } from '../../util/rebind.ts';
-import { delayAsync, eventCancel, helpHtml, icon, transitionTime } from './helper.js';
+import { delayAsync, eventCancel, helpHtml, icon, transitionTime } from './helper';
 
 
 export function uiIntroNavigation(context, curtain) {

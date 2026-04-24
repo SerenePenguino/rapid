@@ -771,4 +771,4 @@ export {
   preferencesResult,
   apiResult,
   policyResult
-} from './OsmXMLParser.sample.js';
+} from './OsmXMLParser.sample';

@@ -1,9 +1,9 @@
-import { actionJoin } from '../actions/join.js';
-import { actionMerge } from '../actions/merge.js';
-import { actionMergeNodes } from '../actions/merge_nodes.js';
-import { actionMergePolygon } from '../actions/merge_polygon.js';
+import { actionJoin } from '../actions/join';
+import { actionMerge } from '../actions/merge';
+import { actionMergeNodes } from '../actions/merge_nodes';
+import { actionMergePolygon } from '../actions/merge_polygon';
 
-import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior.js';
+import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
 
 
 export function operationMerge(context, selectedIDs) {

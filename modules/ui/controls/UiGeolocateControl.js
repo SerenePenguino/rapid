@@ -1,9 +1,9 @@
 import { selection } from 'd3-selection';
 import { Extent } from '@rapid-sdk/math';
 
-import { uiIcon } from '../icon.js';
-import { uiLoading } from '../loading.js';
-import { uiTooltip } from '../tooltip.js';
+import { uiIcon } from '../icon';
+import { uiLoading } from '../loading';
+import { uiTooltip } from '../tooltip';
 
 const GEOLOCATE_TIMEOUT = 10000;  // 10 sec
 const GEOLOCATE_REPEAT = 2000;    // 2 sec

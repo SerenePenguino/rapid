@@ -4,7 +4,7 @@ import './polyfills.ts';
 // available synchronously during script execution, not later in callbacks).
 const _scriptURL = globalThis.document?.currentScript?.src ?? null;
 
-import * as RAPID from './index.js';
+import * as RAPID from './index';
 globalThis.Rapid = { ...RAPID };
 globalThis.Rapid.isDebug = false;
 globalThis.Rapid.scriptURL = _scriptURL;

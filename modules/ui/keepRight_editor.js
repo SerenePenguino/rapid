@@ -1,10 +1,10 @@
 import { dispatch as d3_dispatch } from 'd3-dispatch';
 import { select as d3_select } from 'd3-selection';
 
-import { uiIcon } from './icon.js';
-import { uiKeepRightDetails } from './keepRight_details.js';
-import { uiKeepRightHeader } from './keepRight_header.js';
-import { UiViewOn } from './UiViewOn.js';
+import { uiIcon } from './icon';
+import { uiKeepRightDetails } from './keepRight_details';
+import { uiKeepRightHeader } from './keepRight_header';
+import { UiViewOn } from './UiViewOn';
 import { utilNoAuto, utilRebind } from '../util/index.ts';
 
 

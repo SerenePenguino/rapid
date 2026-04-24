@@ -4,7 +4,7 @@ import { utilQsString } from '@rapid-sdk/util';
 
 import { AbstractSystem } from '../core/AbstractSystem.ts';
 import { MarkerData, GeoJSONData } from '../data/index.ts';
-import { uiIcon } from '../ui/icon.js';
+import { uiIcon } from '../ui/icon';
 import { utilSetTransform } from '../util/index.ts';
 
 import type { Context } from '../Context.ts';

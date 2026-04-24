@@ -1,8 +1,8 @@
 import { selection } from 'd3-selection';
 
-import { UiRapidDatasetToggle } from '../UiRapidDatasetToggle.js';
-import { UiRapidPowerUserFeatures } from '../UiRapidPowerUserFeatures.js';
-import { uiTooltip } from '../tooltip.js';
+import { UiRapidDatasetToggle } from '../UiRapidDatasetToggle';
+import { UiRapidPowerUserFeatures } from '../UiRapidPowerUserFeatures';
+import { uiTooltip } from '../tooltip';
 import { utilCmd } from '../../util/cmd.ts';
 
 

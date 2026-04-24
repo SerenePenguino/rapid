@@ -1,8 +1,8 @@
 import { selection } from 'd3-selection';
 import { marked } from 'marked';
 
-import { uiIcon } from './icon.js';
-import { uiTooltip } from './tooltip.js';
+import { uiIcon } from './icon';
+import { uiTooltip } from './tooltip';
 
 
 

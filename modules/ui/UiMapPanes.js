@@ -2,7 +2,7 @@ import { selection, select } from 'd3-selection';
 
 import {
   uiPaneBackground, uiPaneHelp, uiPaneIssues, uiPaneMapData, uiPanePreferences
-} from './panes/index.js';
+} from './panes/index';
 
 
 /**

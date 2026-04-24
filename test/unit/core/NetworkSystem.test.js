@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, it, mock } from 'bun:test';
 import { assert } from 'chai';
-import * as Rapid from '../../../modules/headless.js';
+import * as Rapid from '../../../modules/headless';
 
 
 describe('NetworkSystem', () => {
@@ -531,7 +531,7 @@ describe('NetworkSystem', () => {
     it('honors mainThread even when a worker is available', async () => {
       const originalWorker = context.systems.worker;
       const worker = new MockWorkerSystem(context);
-      worker.workerURL = 'https://example.com/worker.js';
+      worker.workerURL = 'https://example.com/worker';
 
       const network = new Rapid.NetworkSystem(context);
       const mockFetch = mock(() =>
@@ -601,7 +601,7 @@ describe('NetworkSystem', () => {
     it('dispatches listener requests through WorkerSystem and forwards resultPriority', async () => {
       const originalWorker = context.systems.worker;
       const worker = new MockWorkerSystem(context);
-      worker.workerURL = 'https://example.com/worker.js';
+      worker.workerURL = 'https://example.com/worker';
 
       const network = new Rapid.NetworkSystem(context);
 

@@ -6,7 +6,7 @@ import { utilArrayGroupBy, utilObjectOmit, utilSessionMutex } from '@rapid-sdk/u
 import { AbstractSystem } from './AbstractSystem.ts';
 import { Difference, Edit, Graph, Tree } from '../lib/index.ts';
 import { OsmEntity as OsmEntityClass, createOsmEntity } from '../data/index.ts';
-import { uiLoading } from '../ui/loading.js';
+import { uiLoading } from '../ui/loading';
 
 import type { Context } from '../Context.ts';
 import type { Action } from '../actions/types.ts';

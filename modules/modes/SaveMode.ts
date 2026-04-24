@@ -1,11 +1,11 @@
 import { select as d3_select } from 'd3-selection';
 
 import { AbstractMode } from './AbstractMode.ts';
-import { uiCommit } from '../ui/commit.js';
-import { uiConfirm } from '../ui/confirm.js';
-import { uiConflicts } from '../ui/conflicts.js';
-import { uiLoading } from '../ui/loading.js';
-import { uiSuccess } from '../ui/success.js';
+import { uiCommit } from '../ui/commit';
+import { uiConfirm } from '../ui/confirm';
+import { uiConflicts } from '../ui/conflicts';
+import { uiLoading } from '../ui/loading';
+import { uiSuccess } from '../ui/success';
 import { utilKeybinding } from '../util/index.ts';
 
 import type { Context } from '../Context.ts';

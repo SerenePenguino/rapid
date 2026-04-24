@@ -1,8 +1,8 @@
 import { selection } from 'd3-selection';
 import { Extent } from '@rapid-sdk/math';
 
-import { AbstractUiCard } from './AbstractUiCard.js';
-import { uiIcon } from '../icon.js';
+import { AbstractUiCard } from './AbstractUiCard';
+import { uiIcon } from '../icon';
 import { utilCmd } from '../../util/cmd.ts';
 
 const METADATA_KEYS = ['zoom', 'vintage', 'source', 'description', 'resolution', 'accuracy'];

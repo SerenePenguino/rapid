@@ -5,7 +5,7 @@ import { utilArrayIdentical, utilGetAllNodes } from '@rapid-sdk/util';
 import { AbstractMode } from './AbstractMode.ts';
 import { actionDeleteRelation } from '../actions/delete_relation.ts';
 import { actionMove, actionRotate } from '../actions/index.ts';
-import * as Operations from '../operations/index.js';
+import * as Operations from '../operations/index';
 import { utilCmd, utilKeybinding, utilTotalExtent } from '../util/index.ts';
 
 import type { Context } from '../Context.ts';

@@ -1,7 +1,7 @@
 import { numClamp } from '@rapid-sdk/math';
 
-import { uiIcon } from '../icon.js';
-import { uiSection } from '../section.js';
+import { uiIcon } from '../icon';
+import { uiSection } from '../section';
 
 
 export function uiSectionBackgroundDisplayOptions(context) {

@@ -1,5 +1,5 @@
 import { AbstractMode } from './AbstractMode.ts';
-import { operationPaste } from '../operations/paste.js';
+import { operationPaste } from '../operations/paste';
 
 import type { Context } from '../Context.ts';
 import type { EventData } from '../behaviors/AbstractBehavior.ts';

@@ -1,7 +1,7 @@
-import { uiIcon } from './icon.js';
-import { uiDetectionDetails } from './detection_details.js';
-import { uiDetectionHeader } from './detection_header.js';
-import { UiViewOn } from './UiViewOn.js';
+import { uiIcon } from './icon';
+import { uiDetectionDetails } from './detection_details';
+import { uiDetectionHeader } from './detection_header';
+import { UiViewOn } from './UiViewOn';
 
 
 export function uiDetectionInspector(context) {

@@ -2,8 +2,8 @@
 import geojsonvt from 'geojson-vt';
 import vtpbf from 'vt-pbf';
 
-import { n1 as jsonN1, n2 as jsonN2 } from '../data/parsers/OsmJSONParser.sample.js';
-import { n1 as xmlN1, n2 as xmlN2 } from '../data/parsers/OsmXMLParser.sample.js';
+import { n1 as jsonN1, n2 as jsonN2 } from '../data/parsers/OsmJSONParser.sample';
+import { n1 as xmlN1, n2 as xmlN2 } from '../data/parsers/OsmXMLParser.sample';
 
 export const osmJSONResponse = { elements: [jsonN1, jsonN2] };
 

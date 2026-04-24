@@ -1,6 +1,6 @@
 import { select as d3_select } from 'd3-selection';
 
-import { uiSection } from '../section.js';
+import { uiSection } from '../section';
 
 
 export function uiSectionGridDisplayOptions(context) {

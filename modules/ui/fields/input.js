@@ -3,7 +3,7 @@ import { select as d3_select } from 'd3-selection';
 import { iso1A2Code } from '@rapideditor/country-coder';
 
 import { utilGetSetValue, utilNoAuto, utilRebind } from '../../util/index.ts';
-import { uiIcon } from '../icon.js';
+import { uiIcon } from '../icon';
 
 export {
   uiFieldText as uiFieldUrl,

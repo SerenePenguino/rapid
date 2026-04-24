@@ -1,8 +1,8 @@
-import { uiPane } from '../pane.js';
-import { uiSectionPrivacy } from '../sections/privacy.js';
-//import { uiSectionColorSelection } from '../sections/color_selection.js';
-//import { uiSectionColorblindModeOptions } from '../sections/colorblind_mode_options.js';
-import { uiSectionMapInteractionOptions } from '../sections/map_interaction_options.js';
+import { uiPane } from '../pane';
+import { uiSectionPrivacy } from '../sections/privacy';
+//import { uiSectionColorSelection } from '../sections/color_selection';
+//import { uiSectionColorblindModeOptions } from '../sections/colorblind_mode_options';
+import { uiSectionMapInteractionOptions } from '../sections/map_interaction_options';
 
 
 export function uiPanePreferences(context) {

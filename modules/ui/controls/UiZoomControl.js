@@ -1,7 +1,7 @@
 import { select, selection } from 'd3-selection';
 
-import { uiIcon } from '../icon.js';
-import { uiTooltip } from '../tooltip.js';
+import { uiIcon } from '../icon';
+import { uiTooltip } from '../tooltip';
 import { utilCmd, utilKeybinding } from '../../util/index.ts';
 
 

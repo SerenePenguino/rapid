@@ -1,8 +1,8 @@
 import { selection } from 'd3-selection';
 import { interpolateRgb } from 'd3-interpolate';
 
-import { uiIcon } from '../icon.js';
-import { uiTooltip } from '../tooltip.js';
+import { uiIcon } from '../icon';
+import { uiTooltip } from '../tooltip';
 import { utilCmd } from '../../util/cmd.ts';
 
 

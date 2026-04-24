@@ -1,10 +1,10 @@
 import { select as d3_select } from 'd3-selection';
 
 import { JXON } from '../../util/jxon.ts';
-import { actionDiscardTags } from '../../actions/discard_tags.js';
+import { actionDiscardTags } from '../../actions/discard_tags';
 import { OsmChangeset } from '../../data/OsmChangeset.ts';
-import { uiIcon } from '../icon.js';
-import { uiSection } from '../section.js';
+import { uiIcon } from '../icon';
+import { uiSection } from '../section';
 import { utilHighlightEntities } from '../../util/util.ts';
 
 

@@ -1,10 +1,10 @@
 import { select } from 'd3-selection';
 
-import { icon } from './intro/helper.js';
-import { uiIcon } from './icon.js';
-import { uiModal } from './modal.js';
-import { uiRapidColorpicker } from './rapid_colorpicker.js';
-import { UiRapidCatalog } from './UiRapidCatalog.js';
+import { icon } from './intro/helper';
+import { uiIcon } from './icon';
+import { uiModal } from './modal';
+import { uiRapidColorpicker } from './rapid_colorpicker';
+import { UiRapidCatalog } from './UiRapidCatalog';
 import { utilCmd } from '../util/cmd.ts';
 
 

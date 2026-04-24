@@ -1,9 +1,9 @@
 import { select as d3_select } from 'd3-selection';
 
-import { uiTooltip } from '../tooltip.js';
-import { uiIcon } from '../icon.js';
-import { uiSection } from '../section.js';
-import { uiSettingsCustomData } from '../settings/custom_data.js';
+import { uiTooltip } from '../tooltip';
+import { uiIcon } from '../icon';
+import { uiSection } from '../section';
+import { uiSettingsCustomData } from '../settings/custom_data';
 import { utilCmd } from '../../util/cmd.ts';
 
 

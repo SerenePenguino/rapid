@@ -1,7 +1,7 @@
 import { describe, it } from 'bun:test';
 import { strict as assert } from 'bun:assert';
-import * as Rapid from '../../../modules/headless.js';
-import * as sample from './fetch_response.sample.js';
+import * as Rapid from '../../../modules/headless';
+import * as sample from './fetch_response.sample';
 
 
 describe('utilFetchResponse', () => {

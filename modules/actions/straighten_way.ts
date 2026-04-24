@@ -1,4 +1,4 @@
-import { actionDeleteNode } from './delete_node.js';
+import { actionDeleteNode } from './delete_node';
 import { utilArrayDifference } from '@rapid-sdk/util';
 import { Vec2, vecDot, vecInterp, vecLength, Viewport } from '@rapid-sdk/math';
 

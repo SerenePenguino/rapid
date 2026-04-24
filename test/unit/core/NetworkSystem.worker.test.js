@@ -2,7 +2,7 @@ import { afterEach, describe, it, mock } from 'bun:test';
 import { assert } from 'chai';
 
 import * as WORKER from '../../../modules/core/NetworkSystem.worker.ts';
-import * as sample from './NetworkSystem.sample.js';
+import * as sample from './NetworkSystem.sample';
 
 
 describe('NetworkSystem.worker listeners', () => {

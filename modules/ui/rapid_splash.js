@@ -1,6 +1,6 @@
-import { icon } from './intro/helper.js';
-import { uiIntro } from './intro/intro.js';
-import { uiModal } from './modal.js';
+import { icon } from './intro/helper';
+import { uiIntro } from './intro/intro';
+import { uiModal } from './modal';
 
 
 /**

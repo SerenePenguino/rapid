@@ -1,6 +1,6 @@
 import { select as d3_select } from 'd3-selection';
 
-import { uiPopover } from './popover.js';
+import { uiPopover } from './popover';
 import { utilCmd, utilFunctor } from '../util/index.ts';
 
 

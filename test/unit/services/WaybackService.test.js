@@ -1,8 +1,8 @@
 import { afterAll, beforeAll, beforeEach, describe, it } from 'bun:test';
 import { assert } from 'chai';
 import fetchMock from 'fetch-mock';
-import * as Rapid from '../../../modules/headless.js';
-import * as sample from './WaybackService.sample.js';
+import * as Rapid from '../../../modules/headless';
+import * as sample from './WaybackService.sample';
 
 
 describe('WaybackService', () => {

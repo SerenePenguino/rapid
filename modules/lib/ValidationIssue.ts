@@ -3,7 +3,7 @@ import { Extent } from '@rapid-sdk/math';
 import type { Context } from '../Context.ts';
 import type { D3Selection } from 'd3-selection';
 import type { Vec2 } from '../data/types.ts';
-import type { Graph } from './Graph.js';
+import type { Graph } from './Graph';
 import { ValidationFix } from './ValidationFix.ts';
 import { utilTotalExtent } from '../util/util.ts';
 

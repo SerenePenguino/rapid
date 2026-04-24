@@ -1,4 +1,4 @@
-import { uiIcon } from './icon.js';
+import { uiIcon } from './icon';
 
 
 export function uiNoteHeader(context) {

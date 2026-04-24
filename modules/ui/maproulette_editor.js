@@ -1,10 +1,10 @@
 import { dispatch as d3_dispatch } from 'd3-dispatch';
 import { select as d3_select } from 'd3-selection';
 
-import { uiIcon } from './icon.js';
-import { uiMapRouletteDetails } from './maproulette_details.js';
-import { uiMapRouletteHeader } from './maproulette_header.js';
-import { UiViewOn } from './UiViewOn.js';
+import { uiIcon } from './icon';
+import { uiMapRouletteDetails } from './maproulette_details';
+import { uiMapRouletteHeader } from './maproulette_header';
+import { UiViewOn } from './UiViewOn';
 import { utilNoAuto, utilRebind } from '../util/index.ts';
 
 

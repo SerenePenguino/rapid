@@ -1,7 +1,7 @@
 import { marked } from 'marked';
 
-import { icon } from './intro/helper.js';
-import { uiModal } from './modal.js';
+import { icon } from './intro/helper';
+import { uiModal } from './modal';
 
 
 /**

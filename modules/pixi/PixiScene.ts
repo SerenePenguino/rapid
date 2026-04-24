@@ -1,25 +1,25 @@
 import * as PIXI from 'pixi.js';
 import { EventEmitter } from 'tseep';
 
-import { PixiLayerBackgroundTiles } from './PixiLayerBackgroundTiles.js';
-import { PixiLayerCustomData } from './PixiLayerCustomData.js';
+import { PixiLayerBackgroundTiles } from './PixiLayerBackgroundTiles';
+import { PixiLayerCustomData } from './PixiLayerCustomData';
 import { PixiLayerDebug } from './PixiLayerDebug.ts';
 import { PixiLayerEditBlocks } from './PixiLayerEditBlocks.ts';
 import { PixiLayerKartaPhotos } from './PixiLayerKartaPhotos.ts';
 import { PixiLayerKeepRight } from './PixiLayerKeepRight.ts';
-import { PixiLayerLabels } from './PixiLayerLabels.js';
+import { PixiLayerLabels } from './PixiLayerLabels';
 import { PixiLayerMapillaryDetections } from './PixiLayerMapillaryDetections.ts';
 import { PixiLayerMapillaryPhotos } from './PixiLayerMapillaryPhotos.ts';
 import { PixiLayerMapillarySigns } from './PixiLayerMapillarySigns.ts';
 import { PixiLayerMapRoulette } from './PixiLayerMapRoulette.ts';
 import { PixiLayerMapUI } from './PixiLayerMapUI.ts';
-import { PixiLayerOsm } from './PixiLayerOsm.js';
+import { PixiLayerOsm } from './PixiLayerOsm';
 import { PixiLayerOsmNotes } from './PixiLayerOsmNotes.ts';
 import { PixiLayerOsmose } from './PixiLayerOsmose.ts';
-import { PixiLayerRapid } from './PixiLayerRapid.js';
-import { PixiLayerRapidOverlay } from './PixiLayerRapidOverlay.js';
+import { PixiLayerRapid } from './PixiLayerRapid';
+import { PixiLayerRapidOverlay } from './PixiLayerRapidOverlay';
 import { PixiLayerStreetsidePhotos } from './PixiLayerStreetsidePhotos.ts';
-import { PixiLayerGeoScribble } from './PixiLayerGeoScribble.js';
+import { PixiLayerGeoScribble } from './PixiLayerGeoScribble';
 import { utilIterable, type OneOrMore } from '../util/iterable.ts';
 
 import type { AbstractPixiFeature } from './AbstractPixiFeature.ts';

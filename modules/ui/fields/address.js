@@ -4,8 +4,8 @@ import { Extent, geoSphericalDistance } from '@rapid-sdk/math';
 import { utilArrayUniqBy } from '@rapid-sdk/util';
 import { iso1A2Code } from '@rapideditor/country-coder';
 
-import { geoChooseEdge } from '../../geo/geom.js';
-import { uiCombobox } from '../combobox.js';
+import { geoChooseEdge } from '../../geo/geom';
+import { uiCombobox } from '../combobox';
 import { utilGetSetValue, utilNoAuto, utilRebind } from '../../util/index.ts';
 
 

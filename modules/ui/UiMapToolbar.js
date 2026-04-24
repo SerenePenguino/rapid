@@ -2,7 +2,7 @@ import { selection, select } from 'd3-selection';
 
 import {
   UiDownloadTool, UiDrawModesTool, UiRapidTool, UiSaveTool, UiUndoRedoTool
-} from './tools/index.js';
+} from './tools/index';
 
 
 /**

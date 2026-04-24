@@ -1,7 +1,7 @@
 import { utilGetAllNodes } from '@rapid-sdk/util';
 
-import { actionOrthogonalize } from '../actions/orthogonalize.js';
-import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior.js';
+import { actionOrthogonalize } from '../actions/orthogonalize';
+import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
 import { utilTotalExtent } from '../util/util.ts';
 
 

@@ -4,9 +4,9 @@ import geojsonRewind from '@mapbox/geojson-rewind';
 import { Extent, geoSphericalDistance } from '@rapid-sdk/math';
 import { utilGetAllNodes } from '@rapid-sdk/util';
 
-import { AbstractUiCard } from './AbstractUiCard.js';
+import { AbstractUiCard } from './AbstractUiCard';
 import { MarkerData } from '../../data/MarkerData.ts';
-import { uiIcon } from '../icon.js';
+import { uiIcon } from '../icon';
 import { utilCmd } from '../../util/cmd.ts';
 
 

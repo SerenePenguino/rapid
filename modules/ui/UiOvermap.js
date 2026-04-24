@@ -1,13 +1,13 @@
 import { selection } from 'd3-selection';
 
-import { UiAttribution } from './UiAttribution.js';
-import { UiInfoCards } from './UiInfoCards.js';
-import { UiMap3dViewer } from './UiMap3dViewer.js';
-import { UiMapControls } from './UiMapControls.js';
-import { UiMapPanes } from './UiMapPanes.js';
-import { UiMinimap } from './UiMinimap.js';
-import { UiPhotoViewer } from './UiPhotoViewer.js';
-import { UiSpector } from './UiSpector.js';
+import { UiAttribution } from './UiAttribution';
+import { UiInfoCards } from './UiInfoCards';
+import { UiMap3dViewer } from './UiMap3dViewer';
+import { UiMapControls } from './UiMapControls';
+import { UiMapPanes } from './UiMapPanes';
+import { UiMinimap } from './UiMinimap';
+import { UiPhotoViewer } from './UiPhotoViewer';
+import { UiSpector } from './UiSpector';
 
 
 /**

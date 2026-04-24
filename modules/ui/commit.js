@@ -4,12 +4,12 @@ import { utilArrayGroupBy, utilUniqueString } from '@rapid-sdk/util';
 import deepEqual from 'fast-deep-equal';
 
 import { OsmChangeset } from '../data/OsmChangeset.ts';
-import { uiIcon } from './icon.js';
-import { uiTooltip } from './tooltip.js';
-import { uiChangesetEditor } from './changeset_editor.js';
-import { uiSectionChanges } from './sections/changes.js';
-import { uiCommitWarnings } from './commit_warnings.js';
-import { uiSectionRawTagEditor } from './sections/raw_tag_editor.js';
+import { uiIcon } from './icon';
+import { uiTooltip } from './tooltip';
+import { uiChangesetEditor } from './changeset_editor';
+import { uiSectionChanges } from './sections/changes';
+import { uiCommitWarnings } from './commit_warnings';
+import { uiSectionRawTagEditor } from './sections/raw_tag_editor';
 import { utilDetect, utilRebind } from '../util/index.ts';
 
 

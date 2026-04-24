@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, beforeEach, afterEach, describe, it, mock } from 'bun:test';
 import { assert } from 'chai';
-import * as Rapid from '../../../modules/headless.js';
-import * as sample from './StyleSystem.sample.js';
+import * as Rapid from '../../../modules/headless';
+import * as sample from './StyleSystem.sample';
 import osmRulesets from '../../../data/osm_rulesets.json5';
 
 

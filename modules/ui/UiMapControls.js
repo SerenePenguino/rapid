@@ -2,7 +2,7 @@ import { selection, select } from 'd3-selection';
 
 import {
   UiBearingControl, UiGeolocateControl, UiZoomControl, UiZoomToControl
-} from './controls/index.js';
+} from './controls/index';
 
 
 /**

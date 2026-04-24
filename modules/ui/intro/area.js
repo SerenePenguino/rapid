@@ -4,7 +4,7 @@ import { dispatch as d3_dispatch } from 'd3-dispatch';
 import { interpolateNumber as d3_interpolateNumber } from 'd3-interpolate';
 
 import { utilRebind } from '../../util/rebind.ts';
-import { delayAsync, eventCancel, helpHtml, icon, transitionTime } from './helper.js';
+import { delayAsync, eventCancel, helpHtml, icon, transitionTime } from './helper';
 
 
 export function uiIntroArea(context, curtain) {

@@ -2,7 +2,7 @@ import { EventEmitter } from 'tseep';
 import { selection, select } from 'd3-selection';
 import { numClamp } from '@rapid-sdk/math';
 
-import { uiIcon } from './icon.js';
+import { uiIcon } from './icon';
 
 const [minW, minH] = [320, 240];
 const [trimW, trimH] = [45, 105];  // trim amounts to allow for toolbars

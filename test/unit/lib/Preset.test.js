@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, beforeEach, describe, it, mock } from 'bun:test';
 import { assert } from 'chai';
-import * as Rapid from '../../../modules/headless.js';
-import * as sample from './Preset.sample.js';
+import * as Rapid from '../../../modules/headless';
+import * as sample from './Preset.sample';
 
 
 describe('Preset', () => {

@@ -2,8 +2,8 @@ import { dispatch as d3_dispatch } from 'd3-dispatch';
 import { select as d3_select } from 'd3-selection';
 import { resolveStrings } from 'osm-community-index';
 
-import { uiIcon } from './icon.js';
-import { uiDisclosure } from '../ui/disclosure.js';
+import { uiIcon } from './icon';
+import { uiDisclosure } from '../ui/disclosure';
 import { utilRebind } from '../util/rebind.ts';
 
 

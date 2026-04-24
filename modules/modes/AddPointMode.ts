@@ -2,7 +2,7 @@ import { AbstractMode } from './AbstractMode.ts';
 import { actionAddEntity } from '../actions/add_entity.ts';
 import { actionChangeTags } from '../actions/change_tags.ts';
 import { actionAddMidpoint } from '../actions/add_midpoint.ts';
-import { geoChooseEdge } from '../geo/geom.js';
+import { geoChooseEdge } from '../geo/geom';
 import { OsmNode } from '../data/OsmNode.ts';
 
 import type { Context } from '../Context.ts';

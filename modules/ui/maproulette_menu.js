@@ -2,7 +2,7 @@ import { dispatch as d3_dispatch } from 'd3-dispatch';
 import { select as d3_select } from 'd3-selection';
 import { vecAdd } from '@rapid-sdk/math';
 
-import { uiIcon } from './icon.js';
+import { uiIcon } from './icon';
 import { utilRebind } from '../util/rebind.ts';
 
 /**

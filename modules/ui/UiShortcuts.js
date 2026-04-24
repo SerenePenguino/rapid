@@ -1,8 +1,8 @@
 import { select } from 'd3-selection';
 import { utilArrayUniq } from '@rapid-sdk/util';
 
-import { uiIcon } from './icon.js';
-import { uiModal } from './modal.js';
+import { uiIcon } from './icon';
+import { uiModal } from './modal';
 import { utilCmd, utilDetect } from '../util/index.ts';
 
 

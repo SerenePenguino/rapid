@@ -2,8 +2,8 @@ import { afterAll, beforeAll, beforeEach, describe, it, mock } from 'bun:test';
 import { assert } from 'chai';
 import { promisify } from 'bun:util';
 import fetchMock from 'fetch-mock';
-import * as Rapid from '../../../modules/headless.js';
-import * as sample from './OsmWikibaseService.sample.js';
+import * as Rapid from '../../../modules/headless';
+import * as sample from './OsmWikibaseService.sample';
 
 
 function parseQueryString(url) {

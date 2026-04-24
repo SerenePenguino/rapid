@@ -2,8 +2,8 @@ import { select as d3_select } from 'd3-selection';
 import { dispatch as d3_dispatch } from 'd3-dispatch';
 import { vecAdd } from '@rapid-sdk/math';
 
-import { uiTooltip } from './tooltip.js';
-import { uiIcon } from './icon.js';
+import { uiTooltip } from './tooltip';
+import { uiIcon } from './icon';
 import { utilHighlightEntities, utilRebind } from '../util/index.ts';
 
 

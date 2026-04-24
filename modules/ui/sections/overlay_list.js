@@ -1,8 +1,8 @@
 import { descending as d3_descending, ascending as d3_ascending } from 'd3-array';
 import { select as d3_select } from 'd3-selection';
 
-import { uiTooltip } from '../tooltip.js';
-import { uiSection } from '../section.js';
+import { uiTooltip } from '../tooltip';
+import { uiSection } from '../section';
 
 
 /** uiSectionOverlayList

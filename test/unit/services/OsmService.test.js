@@ -2,8 +2,8 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, it, mock } from '
 import { promisify } from 'bun:util';
 import { assert } from 'chai';
 import fetchMock from 'fetch-mock';
-import * as Rapid from '../../../modules/headless.js';
-import * as sample from './OsmService.sample.js';
+import * as Rapid from '../../../modules/headless';
+import * as sample from './OsmService.sample';
 
 
 describe('OsmService', () => {

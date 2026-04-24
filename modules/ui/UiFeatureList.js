@@ -4,7 +4,7 @@ import * as sexagesimal from '@mapbox/sexagesimal';
 
 import { Graph } from '../lib/Graph.ts';
 import { createOsmEntity } from '../data/index.ts';
-import { uiIcon } from './icon.js';
+import { uiIcon } from './icon';
 import { utilCmd, utilHighlightEntities, utilIsColorValid, utilNoAuto } from '../util/index.ts';
 
 

@@ -1,6 +1,6 @@
 import * as PIXI from 'pixi.js';
 
-import { uiIcon } from './icon.js';
+import { uiIcon } from './icon';
 
 
 export function uiKeepRightHeader(context) {

@@ -1,7 +1,7 @@
 import { utilArrayIdentical } from '@rapid-sdk/util';
 
-import { actionChangePreset } from '../actions/change_preset.js';
-import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior.js';
+import { actionChangePreset } from '../actions/change_preset';
+import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
 
 let _lastSelectedIDs = [];
 

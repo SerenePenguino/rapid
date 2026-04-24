@@ -1,5 +1,5 @@
-import { uiTooltip } from '../tooltip.js';
-import { uiSection } from '../section.js';
+import { uiTooltip } from '../tooltip';
+import { uiSection } from '../section';
 
 
 export function uiSectionMapStyleOptions(context) {

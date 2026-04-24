@@ -2,8 +2,8 @@ import { EventEmitter } from 'tseep';
 import { select } from 'd3-selection';
 import { marked } from 'marked';
 
-import { uiIcon } from './icon.js';
-import { uiCombobox} from './combobox.js';
+import { uiIcon } from './icon';
+import { uiCombobox} from './combobox';
 import { utilKeybinding, utilNoAuto } from '../util/index.ts';
 
 const MAXRESULTS = 100;

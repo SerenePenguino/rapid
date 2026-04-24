@@ -3,11 +3,11 @@
 //import { Extent, Viewport, vecScale, vecSubtract } from '@rapid-sdk/math';
 //import { utilEntitySelector } from '@rapid-sdk/util';
 //
-//import { actionRestrictTurn } from '../../actions/restrict_turn.js';
-//import { actionUnrestrictTurn } from '../../actions/unrestrict_turn.js';
-//import { OsmWay } from '../../data/OsmWay.js';
+//import { actionRestrictTurn } from '../../actions/restrict_turn';
+//import { actionUnrestrictTurn } from '../../actions/unrestrict_turn';
+//import { OsmWay } from '../../data/OsmWay';
 //import { osmIntersection, osmInferRestriction, osmTurn } from '../../lib/index.ts';
-//import { svgLayers, svgLines, svgTurns, svgVertices } from '../../svg/index.js';
+//import { svgLayers, svgLines, svgTurns, svgVertices } from '../../svg/index';
 //import { utilFunctor, utilRebind } from '../../util/index.ts';
 //import { utilGetDimensions, utilSetDimensions } from '../../util/dimensions.ts';
 //

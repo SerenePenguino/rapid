@@ -1,5 +1,5 @@
 import { Extent } from '@rapid-sdk/math';
-import { operationDelete } from '../operations/delete.js';
+import { operationDelete } from '../operations/delete';
 import { ValidationIssue } from '../lib/ValidationIssue.ts';
 import { ValidationFix } from '../lib/ValidationFix.ts';
 

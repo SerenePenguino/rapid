@@ -1,6 +1,6 @@
 import { selection, select } from 'd3-selection';
 
-import { uiIcon } from './icon.js';
+import { uiIcon } from './icon';
 
 const MAXUSERS = 4;
 

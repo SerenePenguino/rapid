@@ -1,6 +1,6 @@
-import { uiTooltip } from '../tooltip.js';
-import { uiCombobox } from '../combobox.js';
-import { uiSection } from '../section.js';
+import { uiTooltip } from '../tooltip';
+import { uiCombobox } from '../combobox';
+import { uiSection } from '../section';
 import { utilNoAuto } from '../../util/util.ts';
 
 

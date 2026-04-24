@@ -1,9 +1,9 @@
 import { selection } from 'd3-selection';
 
-import { UiBackgroundCard } from './cards/UiBackgroundCard.js';
-import { UiHistoryCard } from './cards/UiHistoryCard.js';
-import { UiLocationCard } from './cards/UiLocationCard.js';
-import { UiMeasurementCard } from './cards/UiMeasurementCard.js';
+import { UiBackgroundCard } from './cards/UiBackgroundCard';
+import { UiHistoryCard } from './cards/UiHistoryCard';
+import { UiLocationCard } from './cards/UiLocationCard';
+import { UiMeasurementCard } from './cards/UiMeasurementCard';
 import { utilCmd } from '../util/cmd.ts';
 
 

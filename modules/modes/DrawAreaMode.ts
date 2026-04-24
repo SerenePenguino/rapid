@@ -5,7 +5,7 @@ import { actionAddEntity } from '../actions/add_entity.ts';
 import { actionAddMidpoint } from '../actions/add_midpoint.ts';
 import { actionAddVertex } from '../actions/add_vertex.ts';
 import { actionMoveNode } from '../actions/move_node.ts';
-import { geoChooseEdge } from '../geo/geom.js';
+import { geoChooseEdge } from '../geo/geom';
 import { OsmNode, OsmWay } from '../data/index.ts';
 
 import type { Context } from '../Context.ts';

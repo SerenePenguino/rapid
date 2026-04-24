@@ -2,7 +2,7 @@ import { afterAll, beforeAll, beforeEach, describe, it } from 'bun:test';
 import { assert } from 'chai';
 import fetchMock from 'fetch-mock';
 import { promisify } from 'bun:util';
-import * as Rapid from '../../../modules/headless.js';
+import * as Rapid from '../../../modules/headless';
 
 
 function parseQueryString(url) {

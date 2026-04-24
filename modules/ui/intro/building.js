@@ -2,9 +2,9 @@ import { Extent } from '@rapid-sdk/math';
 import { dispatch as d3_dispatch } from 'd3-dispatch';
 import { utilArrayUniq } from '@rapid-sdk/util';
 
-import { actionChangePreset } from '../../actions/change_preset.js';
+import { actionChangePreset } from '../../actions/change_preset';
 import { utilRebind } from '../../util/rebind.ts';
-import { delayAsync, eventCancel, helpHtml, isMostlySquare, transitionTime } from './helper.js';
+import { delayAsync, eventCancel, helpHtml, isMostlySquare, transitionTime } from './helper';
 
 
 export function uiIntroBuilding(context, curtain) {

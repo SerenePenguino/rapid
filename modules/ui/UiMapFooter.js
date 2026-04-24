@@ -3,7 +3,7 @@ import { selection } from 'd3-selection';
 import {
   UiAccount, UiContributors, UiFilterStatus, UiProjectLinks,
   UiScale, UiSourceSwitch, UiValidatorStatus, UiVersionInfo
-} from './index.js';
+} from './index';
 
 
 /**
