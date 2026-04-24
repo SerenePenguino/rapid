@@ -124,7 +124,7 @@ export class UiBackgroundCard extends AbstractUiCard {
     // Empty out the DOM content and rebuild from scratch..
     $content.html('');
 
-    let $list = $content
+    const $list = $content
       .append('ul')
       .attr('class', 'background-info');
 

@@ -11,21 +11,21 @@ export function uiFieldRoadspeed(context, uifield) {
     const l10n = context.systems.l10n;
     const dispatch = d3_dispatch('change');
 
-    var unitInput = d3_select(null);
-    var input = d3_select(null);
-    var _tags;
-    var _isImperial;
+    let unitInput = d3_select(null);
+    let input = d3_select(null);
+    let _tags;
+    let _isImperial;
 
-    var speedCombo = uiCombobox(context, 'roadspeed');
-    var unitCombo = uiCombobox(context, 'roadspeed-unit')
+    const speedCombo = uiCombobox(context, 'roadspeed');
+    const unitCombo = uiCombobox(context, 'roadspeed-unit')
             .data(['km/h', 'mph'].map(comboValues));
 
-    var metricValues = [20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120];
-    var imperialValues = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80];
+    const metricValues = [20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120];
+    const imperialValues = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80];
 
 
     function roadspeed(selection) {
-        var wrap = selection.selectAll('.form-field-input-wrap')
+        let wrap = selection.selectAll('.form-field-input-wrap')
             .data([0]);
 
         wrap = wrap.enter()
@@ -50,7 +50,7 @@ export function uiFieldRoadspeed(context, uifield) {
             .on('change', change)
             .on('blur', change);
 
-        var loc = uifield.entityExtent.center();
+        const loc = uifield.entityExtent.center();
         _isImperial = roadSpeedUnit(loc) === 'mph';
 
         unitInput = wrap.selectAll('input.roadspeed-unit')
@@ -92,9 +92,9 @@ export function uiFieldRoadspeed(context, uifield) {
 
 
     function change() {
-        var tag = {};
-        var value = utilGetSetValue(input).trim();
-        let key = uifield.key;
+        const tag = {};
+        const value = utilGetSetValue(input).trim();
+        const key = uifield.key;
 
         // don't override multiple values with blank string
         if (!value && Array.isArray(_tags[key])) return;
@@ -113,10 +113,10 @@ export function uiFieldRoadspeed(context, uifield) {
 
     roadspeed.tags = function(tags) {
         _tags = tags;
-        let key = uifield.key;
+        const key = uifield.key;
 
-        var value = tags[key];
-        var isMixed = Array.isArray(value);
+        let value = tags[key];
+        const isMixed = Array.isArray(value);
 
         if (!isMixed) {
             if (value && value.indexOf('mph') >= 0) {

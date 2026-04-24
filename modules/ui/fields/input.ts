@@ -65,7 +65,7 @@ export function uiFieldText(context, uifield) {
     const presetField = uifield.presetField;
 
     calcLocked();
-    let isLocked = uifield.locked();
+    const isLocked = uifield.locked();
 
     let wrap = selection.selectAll('.form-field-input-wrap')
       .data([0]);
@@ -101,7 +101,7 @@ export function uiFieldText(context, uifield) {
       input.attr('type', 'text');
 
       const inc = +(presetField.props.increment || 1);
-      let buttons = wrap.selectAll('.increment, .decrement')
+      const buttons = wrap.selectAll('.increment, .decrement')
         .data(l10n.isRTL ? [inc, -inc] : [-inc, inc]);
 
       buttons.enter()
@@ -210,7 +210,7 @@ export function uiFieldText(context, uifield) {
   function change(onInput) {
     return function() {
       const key = uifield.key;
-      let tagChange = {};
+      const tagChange = {};
       let val = utilGetSetValue(input);
       if (!onInput) val = context.cleanTagValue(val);
 

@@ -46,7 +46,7 @@ export function uiSectionOverlayList(context) {
    * Render the overlay list
    */
   function render(selection) {
-    let container = selection.selectAll('.layer-overlay-list')
+    const container = selection.selectAll('.layer-overlay-list')
       .data([0]);
 
     _overlayList = container.enter()
@@ -95,20 +95,20 @@ export function uiSectionOverlayList(context) {
 
 
   function drawListItems(selection) {
-    let sources = imagery
+    const sources = imagery
       .visibleSources()
       .filter(isOverlay);
 
-    let layerLinks = selection.selectAll('li')
+    const layerLinks = selection.selectAll('li')
       .data(sources, d => d.name);
 
     layerLinks.exit()
       .remove();
 
-    let enter = layerLinks.enter()
+    const enter = layerLinks.enter()
       .append('li');
 
-    let label = enter
+    const label = enter
       .append('label');
 
     label

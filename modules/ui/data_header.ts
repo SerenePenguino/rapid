@@ -18,7 +18,7 @@ export function uiDataHeader(context) {
 
 
   function dataHeader($selection) {
-    let $header = $selection.selectAll('.data-header')
+    const $header = $selection.selectAll('.data-header')
       .data((_datum ? [_datum] : []), d => d.key );
 
     $header.exit()

@@ -27,7 +27,7 @@ export function uiCommitWarnings(context) {
       container.exit()
         .remove();
 
-      let containerEnter = container.enter()
+      const containerEnter = container.enter()
         .append('div')
         .attr('class', 'modal-section ' + section + ' fillL2');
 
@@ -49,11 +49,11 @@ export function uiCommitWarnings(context) {
       items.exit()
         .remove();
 
-      let itemsEnter = items.enter()
+      const itemsEnter = items.enter()
         .append('li')
         .attr('class', issueClass);
 
-      let buttons = itemsEnter
+      const buttons = itemsEnter
         .append('button')
 //        .on('mouseover', (d3_event, d) => {
 //// todo replace legacy surface css class .hover

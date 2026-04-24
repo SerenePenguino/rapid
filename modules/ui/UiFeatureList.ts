@@ -159,7 +159,7 @@ export class UiFeatureList {
     const $list = this.$list;
     $list.classed('filtered', value.length);
 
-    let $$resultsItem = $list.selectAll('.no-results-item')
+    const $$resultsItem = $list.selectAll('.no-results-item')
       .data([0])
       .enter()
       .append('button')
@@ -197,17 +197,17 @@ export class UiFeatureList {
       .data([-1])
       .remove();
 
-    let $items = $list.selectAll('.feature-list-item')
+    const $items = $list.selectAll('.feature-list-item')
       .data(results, d => d.id);
 
-    let $$items = $items.enter()
+    const $$items = $items.enter()
       .insert('button', '.geocode-item')
       .attr('class', 'feature-list-item')
       .on('mouseover', this._mouseover)
       .on('mouseout', this._mouseout)
       .on('click', this._click);
 
-    let $$label = $$items
+    const $$label = $$items
       .append('div')
       .attr('class', 'label');
 
@@ -458,7 +458,7 @@ export class UiFeatureList {
     const ids = new Set([...base.keys(), ...local.keys()]);
 
     let localResults = [];
-    for (let id of ids) {
+    for (const id of ids) {
       if (local.has(id) && local.get(id) === undefined) continue;  // deleted locally
       const entity = graph.hasEntity(id);
       if (!entity) continue;

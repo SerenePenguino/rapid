@@ -86,14 +86,14 @@ export class UiRapidCatalog extends EventEmitter {
 
       this.$parentModal.close = origClose;  // restore close handler
 
-      let keybinding = utilKeybinding('modal');
+      const keybinding = utilKeybinding('modal');
       keybinding.on(['⌫', '⎋'], origClose);
       select(document).call(keybinding);
       this.emit('done');
     };
 
 
-    let keybinding = utilKeybinding('modal');
+    const keybinding = utilKeybinding('modal');
     keybinding.on(['⌫', '⎋'], this._myClose);
     select(document).call(keybinding);
 

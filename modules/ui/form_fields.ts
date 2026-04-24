@@ -7,7 +7,7 @@ import { utilGetSetValue, utilNoAuto } from '../util/index.ts';
 
 export function uiFormFields(context) {
   const l10n = context.systems.l10n;
-  let moreCombo = uiCombobox(context, 'more-fields').minItems(1);
+  const moreCombo = uiCombobox(context, 'more-fields').minItems(1);
   let _uifields = [];
   let _lastPlaceholder = '';
   let _state = '';
@@ -50,8 +50,8 @@ export function uiFormFields(context) {
       });
 
 
-    let labels = [];
-    let moreFields = notShown.map(uifield => {
+    const labels = [];
+    const moreFields = notShown.map(uifield => {
       const label = uifield.label;
       labels.push(label);
 
@@ -69,7 +69,7 @@ export function uiFormFields(context) {
     });
 
 
-    let placeholder = labels.slice(0,3).join(', ') + ((labels.length > 3) ? '…' : '');
+    const placeholder = labels.slice(0,3).join(', ') + ((labels.length > 3) ? '…' : '');
 
     let $more = $selection.selectAll('.more-fields')
       .data((_state === 'hover' || moreFields.length === 0) ? [] : [0]);

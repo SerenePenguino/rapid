@@ -28,10 +28,10 @@ export function uiSectionValidationStatus(context) {
 
 
   function renderContent(selection) {
-    let box = selection.selectAll('.box')
+    const box = selection.selectAll('.box')
       .data([0]);
 
-    let boxEnter = box.enter()
+    const boxEnter = box.enter()
       .append('div')
       .attr('class', 'box');
 
@@ -39,7 +39,7 @@ export function uiSectionValidationStatus(context) {
       .append('div')
       .call(uiIcon('#rapid-icon-apply', 'pre-text'));
 
-    let noIssuesMessage = boxEnter
+    const noIssuesMessage = boxEnter
       .append('span');
 
     noIssuesMessage
@@ -59,7 +59,7 @@ export function uiSectionValidationStatus(context) {
 
 
   function renderIgnoredIssuesReset(selection) {
-    let ignoredIssues = validator
+    const ignoredIssues = validator
       .getIssues({ what: 'all', where: 'all', includeDisabledRules: true, includeIgnored: 'only' });
 
     let resetIgnored = selection.selectAll('.reset-ignored')
@@ -70,7 +70,7 @@ export function uiSectionValidationStatus(context) {
       .remove();
 
     // enter
-    let resetIgnoredEnter = resetIgnored.enter()
+    const resetIgnoredEnter = resetIgnored.enter()
       .append('div')
       .attr('class', 'reset-ignored section-footer');
 
@@ -94,10 +94,10 @@ export function uiSectionValidationStatus(context) {
 
 // todo: check this code, seems very inefficient
   function setNoIssuesText(selection) {
-    let opts = getOptions();
+    const opts = getOptions();
 
     function checkForHiddenIssues(cases) {
-      for (let type in cases) {
+      for (const type in cases) {
         const hiddenOpts = cases[type];
         const hiddenIssues = validator.getIssues(hiddenOpts);
         if (hiddenIssues.length) {

@@ -30,7 +30,7 @@ export function operationContinue(context, selectedIDs) {
   }
 
 
-  let operation = function() {
+  const operation = function() {
     if (!candidates.length) return;
 
     context.enter('draw-line', { continueWayID: candidates[0].id, continueNodeID: continueFromNode.id });

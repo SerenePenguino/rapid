@@ -101,7 +101,7 @@ export class UiRapidTool {
       .data([this.RapidModal]);
 
     // enter
-    let $$rapidButton = $rapidButton.enter()
+    const $$rapidButton = $rapidButton.enter()
       .append('button')
       .attr('class', 'bar-button rapid-features')
       .on('click', this.choose)
@@ -122,7 +122,7 @@ export class UiRapidTool {
 
 
     // Poweruser Button
-    let $poweruserButton = $joined.selectAll('button.rapid-poweruser-features')
+    const $poweruserButton = $joined.selectAll('button.rapid-poweruser-features')
       .data(isPowerUser ? [this.PowerUserModal] : []);
 
     $poweruserButton.exit()

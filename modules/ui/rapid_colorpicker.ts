@@ -48,11 +48,11 @@ export function uiRapidColorpicker(context, parentModal) {
 
 
   function render(selection) {
-    let colorpicker = selection.selectAll('.rapid-colorpicker')
+    const colorpicker = selection.selectAll('.rapid-colorpicker')
       .data(d => [d], d => d.id);   // retain data from parent
 
     // enter
-    let colorpickerEnter = colorpicker.enter()
+    const colorpickerEnter = colorpicker.enter()
       .append('div')
       .attr('class', 'rapid-colorpicker')
       .on('click', togglePopup);
@@ -95,7 +95,7 @@ export function uiRapidColorpicker(context, parentModal) {
 
       parentModal.close = origClose;  // restore close handler
 
-      let keybinding = utilKeybinding('modal');
+      const keybinding = utilKeybinding('modal');
       keybinding.on(['⌫', '⎋'], origClose);
       d3_select(document).call(keybinding);
       d3_select(document).on('click.colorpicker', null);
@@ -103,12 +103,12 @@ export function uiRapidColorpicker(context, parentModal) {
       dispatch.call('done');
     };
 
-    let keybinding = utilKeybinding('modal');
+    const keybinding = utilKeybinding('modal');
     keybinding.on(['⌫', '⎋'], _close);
     d3_select(document).call(keybinding);
     d3_select(document).on('click.colorpicker', handleClick);
 
-    let popup = selection
+    const popup = selection
       .append('div')
       .attr('class', 'colorpicker-popup')
       .style('opacity', 0)
@@ -121,7 +121,7 @@ export function uiRapidColorpicker(context, parentModal) {
       .attr('class', 'colorpicker-arrow')
       .style('left', arrowLeft + 'px');
 
-    let content = popup
+    const content = popup
       .append('div')
       .attr('class', 'colorpicker-content');
 
@@ -137,7 +137,7 @@ export function uiRapidColorpicker(context, parentModal) {
       .data(context.systems.rapid.colors);
 
     // enter
-    let colorItemsEnter = colorItems.enter()
+    const colorItemsEnter = colorItems.enter()
       .append('div')
       .attr('class', 'colorpicker-option')
       .style('color', d => d)

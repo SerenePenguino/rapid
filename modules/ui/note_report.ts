@@ -14,7 +14,7 @@ export function uiNoteReport(context) {
       url = osm.noteReportURL(_note);
     }
 
-    let $link = $selection.selectAll('.note-report')
+    const $link = $selection.selectAll('.note-report')
       .data(url ? [url] : []);
 
     $link.exit()

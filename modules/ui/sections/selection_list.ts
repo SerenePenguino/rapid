@@ -38,7 +38,7 @@ export function uiSectionSelectionList(context) {
   }
 
   function deselectEntity(d3_event, entity) {
-    let selectedIDs = _selectedIDs.slice();
+    const selectedIDs = _selectedIDs.slice();
     const index = selectedIDs.indexOf(entity.id);
     if (index > -1) {
       selectedIDs.splice(index, 1);
@@ -69,7 +69,7 @@ export function uiSectionSelectionList(context) {
       .remove();
 
     // Enter
-    let enter = items.enter()
+    const enter = items.enter()
       .append('li')
       .attr('class', 'feature-list-item')
       .each((d, i, nodes) => {
@@ -78,7 +78,7 @@ export function uiSectionSelectionList(context) {
           .on('mouseout', () => utilHighlightEntities(context, [d.id], false));
       });
 
-    let label = enter
+    const label = enter
       .append('button')
       .attr('class', 'label')
       .on('click', selectEntity);

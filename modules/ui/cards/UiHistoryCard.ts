@@ -111,7 +111,7 @@ export class UiHistoryCard extends AbstractUiCard {
 
 
     // Decide what to show info about
-    let selected = context.selectedData();
+    const selected = context.selectedData();
 //    if (!selected.size && hovered?.data) {  // if nothing selected, fallback to hover target - Rapid#1575
 //      selected = new Map().set(hovered.dataID, hovered.data);
 //    }

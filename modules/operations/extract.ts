@@ -34,7 +34,7 @@ export function operationExtract(context, selectedIDs) {
   }).filter(Boolean);
 
 
-  let operation = function() {
+  const operation = function() {
     if (!actions.length) return;
 
     const extractedNodeIDs = [];

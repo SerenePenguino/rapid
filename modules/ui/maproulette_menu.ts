@@ -52,7 +52,7 @@ export function uiMapRouletteMenu(context) {
     const isTouchMenu = _triggerType.includes('touch') || _triggerType.includes('pen');
     _menuTop = isTouchMenu;
 
-    let showLabels = true;
+    const showLabels = true;
     const actionTitles = [
       l10n.t('map_data.layers.maproulette.fixed'),
       l10n.t('map_data.layers.maproulette.cantComplete'),
@@ -75,7 +75,7 @@ export function uiMapRouletteMenu(context) {
     $menu = $menu
       .merge($$menu);
 
-    let $buttons = $menu.selectAll('.maproulette-menu-item')
+    const $buttons = $menu.selectAll('.maproulette-menu-item')
       .data(['fixed', 'cantComplete', 'alreadyFixed', 'notAnIssue']);
 
     const $$buttons = $buttons.enter()
@@ -160,7 +160,7 @@ export function uiMapRouletteMenu(context) {
     }
 
     const menuLeft = displayOnLeft(surfaceRect);
-    let offset = [0, 0];
+    const offset = [0, 0];
 
     offset[0] = menuLeft ? -1 * (MENU_SIDE_MARGIN + _menuWidth) : MENU_SIDE_MARGIN;
 

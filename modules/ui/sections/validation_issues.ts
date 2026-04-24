@@ -145,11 +145,11 @@ export function uiSectionValidationIssues(context, severity) {
       .remove();
 
     // enter
-    let autoFixAllEnter = autoFixAll.enter()
+    const autoFixAllEnter = autoFixAll.enter()
       .insert('div', '.issues-list')
       .attr('class', 'autofix-all');
 
-    let linkEnter = autoFixAllEnter
+    const linkEnter = autoFixAllEnter
       .append('a')
       .attr('class', 'autofix-all-link')
       .attr('href', '#');

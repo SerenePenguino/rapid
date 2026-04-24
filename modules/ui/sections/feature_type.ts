@@ -18,7 +18,7 @@ export function uiSectionFeatureType(context) {
   let _presets = [];
   let _tagReference;
 
-  let section = uiSection(context, 'feature-type')
+  const section = uiSection(context, 'feature-type')
     .label(l10n.t('inspector.feature_type'))
     .disclosureContent(renderDisclosureContent);
 
@@ -27,14 +27,14 @@ export function uiSectionFeatureType(context) {
     selection.classed('preset-list-item', true);
     selection.classed('mixed-types', _presets.length > 1);
 
-    let presetButtonWrap = selection
+    const presetButtonWrap = selection
       .selectAll('.preset-list-button-wrap')
       .data([0])
       .enter()
       .append('div')
       .attr('class', 'preset-list-button-wrap');
 
-    let presetButton = presetButtonWrap
+    const presetButton = presetButtonWrap
       .append('button')
       .attr('class', 'preset-list-button preset-reset')
       .call(uiTooltip(context)
@@ -84,20 +84,20 @@ export function uiSectionFeatureType(context) {
         d3_event.stopPropagation();
       });
 
-    let geometries = entityGeometries();
+    const geometries = entityGeometries();
     selection.select('.preset-list-item button')
       .call(uiPresetIcon(context)
         .geometry(geometries.length === 1 ? geometries[0] : geometries)
         .preset(_presets.length === 1 ? _presets[0] : _presets)
       );
 
-    let names = _presets.length === 1 ? [
+    const names = _presets.length === 1 ? [
       _presets[0].name,
       _presets[0].subtitle()
     ].filter(Boolean) : [l10n.t('inspector.multiple_types')];
 
-    let label = selection.select('.label-inner');
-    let nameparts = label.selectAll('.namepart')
+    const label = selection.select('.label-inner');
+    const nameparts = label.selectAll('.namepart')
       .data(names, d => d);
 
     nameparts.exit()
@@ -133,7 +133,7 @@ export function uiSectionFeatureType(context) {
 
 
   function entityGeometries() {
-    let counts = {};
+    const counts = {};
 
     const graph = editor.staging.graph;
     for (const entityID of _entityIDs) {

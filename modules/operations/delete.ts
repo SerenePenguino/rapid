@@ -23,7 +23,7 @@ export function operationDelete(context, selectedIDs) {
   const extent = utilTotalExtent(entities, graph);
 
 
-  let operation = function() {
+  const operation = function() {
     const graph = editor.staging.graph;
     let nextNode;
     let nextLoc;

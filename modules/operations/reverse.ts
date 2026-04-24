@@ -40,7 +40,7 @@ export function operationReverse(context, selectedIDs) {
 
 
 
-  let operation = function() {
+  const operation = function() {
     if (!actions.length) return;
 
     const combinedAction = function(graph) {

@@ -53,7 +53,7 @@ export function uiMapRouletteEditor(context) {
       .attr('class', 'body')
       .merge($body);
 
-    let $editor = $body.selectAll('.mr-editor')
+    const $editor = $body.selectAll('.mr-editor')
       .data([0]);
 
     $editor.enter()
@@ -222,7 +222,7 @@ export function uiMapRouletteEditor(context) {
     osm.getUserDetailsAsync()
       .then(user => {
         _user = user;
-        let $userLink = d3_select(document.createElement('div'));
+        const $userLink = d3_select(document.createElement('div'));
 
         const href = user?.img?.href;
         if (href) {

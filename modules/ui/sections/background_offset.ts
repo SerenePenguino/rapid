@@ -50,7 +50,7 @@ export function uiSectionBackgroundOffset(context) {
 
 
   function inputOffset(d3_event) {
-    let input = d3_select(d3_event.target);
+    const input = d3_select(d3_event.target);
     let val = input.node().value;
 
     if (val === '') return resetOffset();
@@ -72,7 +72,7 @@ export function uiSectionBackgroundOffset(context) {
 
   function pointerdown(d3_event) {
     if (d3_event.button !== 0) return;
-    let input = context.container().selectAll('.nudge-inner-rect > input').node();
+    const input = context.container().selectAll('.nudge-inner-rect > input').node();
     if (d3_event.target === input) return;   // we are dragging in the input field, not the outer rect
 
     let origin = [d3_event.clientX, d3_event.clientY];
@@ -115,10 +115,10 @@ export function uiSectionBackgroundOffset(context) {
 
 
   function renderDisclosureContent(selection) {
-    let container = selection.selectAll('.nudge-container')
+    const container = selection.selectAll('.nudge-container')
       .data([0]);
 
-    let containerEnter = container.enter()
+    const containerEnter = container.enter()
       .append('div')
       .attr('class', 'nudge-container');
 
@@ -127,11 +127,11 @@ export function uiSectionBackgroundOffset(context) {
       .attr('class', 'nudge-instructions')
       .text(l10n.t('background.offset'));
 
-    let nudgeWrapEnter = containerEnter
+    const nudgeWrapEnter = containerEnter
       .append('div')
       .attr('class', 'nudge-controls-wrap');
 
-    let nudgeEnter = nudgeWrapEnter
+    const nudgeEnter = nudgeWrapEnter
       .append('div')
       .attr('class', 'nudge-outer-rect')
       .on('pointerdown', pointerdown);

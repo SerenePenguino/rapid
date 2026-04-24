@@ -24,19 +24,19 @@ export function uiSectionRawMembershipEditor(context) {
     const taginfo = context.services.taginfo;
     const viewport = context.viewport;
 
-    var section = uiSection(context, 'raw-membership-editor')
+    const section = uiSection(context, 'raw-membership-editor')
         .shouldDisplay(function() {
             return _entityIDs && _entityIDs.length;
         })
         .label(function() {
-            var parents = getSharedParentRelations();
-            var gt = parents.length > MAX_MEMBERSHIPS ? '>' : '';
-            var count = gt + parents.slice(0, MAX_MEMBERSHIPS).length;
+            const parents = getSharedParentRelations();
+            const gt = parents.length > MAX_MEMBERSHIPS ? '>' : '';
+            const count = gt + parents.slice(0, MAX_MEMBERSHIPS).length;
             return l10n.t('inspector.title_count', { title: l10n.t('inspector.relations'), count: count });
         })
         .disclosureContent(renderDisclosureContent);
 
-    var nearbyCombo = uiCombobox(context, 'parent-relation')
+    const nearbyCombo = uiCombobox(context, 'parent-relation')
         .minItems(1)
         .fetcher(fetchNearbyRelations)
         .itemsMouseEnter(function(d3_event, d) {
@@ -45,15 +45,15 @@ export function uiSectionRawMembershipEditor(context) {
         .itemsMouseLeave(function(d3_event, d) {
             if (d.relation) utilHighlightEntities(context, [d.relation.id], false);
         });
-    var _inChange = false;
+    let _inChange = false;
     var _entityIDs = [];
-    var _showBlank;
+    let _showBlank;
 
     function getSharedParentRelations() {
-        var parents = [];
-        for (var i = 0; i < _entityIDs.length; i++) {
+        let parents = [];
+        for (let i = 0; i < _entityIDs.length; i++) {
             const graph = editor.staging.graph;
-            var entity = graph.hasEntity(_entityIDs[i]);
+            const entity = graph.hasEntity(_entityIDs[i]);
             if (!entity) continue;
 
             if (i === 0) {
@@ -67,12 +67,12 @@ export function uiSectionRawMembershipEditor(context) {
     }
 
     function getMemberships() {
-        var memberships = [];
-        var relations = getSharedParentRelations().slice(0, MAX_MEMBERSHIPS);
+        const memberships = [];
+        const relations = getSharedParentRelations().slice(0, MAX_MEMBERSHIPS);
 
-        var isMultiselect = _entityIDs.length > 1;
+        const isMultiselect = _entityIDs.length > 1;
 
-        var i, relation, membership, index, member, indexedMember;
+        let i, relation, membership, index, member, indexedMember;
         for (i = 0; i < relations.length; i++) {
             relation = relations[i];
             membership = {
@@ -105,7 +105,7 @@ export function uiSectionRawMembershipEditor(context) {
 
         memberships.forEach(function(membership) {
             membership.uid = utilUniqueString('membership-' + membership.relation.id);
-            var roles = [];
+            const roles = [];
             membership.members.forEach(function(member) {
                 if (roles.indexOf(member.role) === -1) roles.push(member.role);
             });
@@ -147,11 +147,11 @@ export function uiSectionRawMembershipEditor(context) {
         if (d === 0) return;    // called on newrow (shouldn't happen)
         if (_inChange) return;  // avoid accidental recursive call iD#5731
 
-        var newRole = context.cleanRelationRole(d3_select(this).property('value'));
+        const newRole = context.cleanRelationRole(d3_select(this).property('value'));
 
         if (!newRole.trim() && typeof d.role !== 'string') return;
 
-        var membersToUpdate = d.members.filter(function(member) {
+        const membersToUpdate = d.members.filter(function(member) {
             return member.role !== newRole;
         });
 
@@ -183,8 +183,8 @@ export function uiSectionRawMembershipEditor(context) {
 
         function actionAddMembers(relationId, ids, role) {
             return function(graph) {
-                for (var i in ids) {
-                    var member = { id: ids[i], type: graph.entity(ids[i]).type, role: role };
+                for (const i in ids) {
+                    const member = { id: ids[i], type: graph.entity(ids[i]).type, role: role };
                     graph = actionAddMember(relationId, member)(graph);
                 }
                 return graph;
@@ -199,7 +199,7 @@ export function uiSectionRawMembershipEditor(context) {
             });
 
         } else {
-            var relation = new OsmRelation(context);
+            const relation = new OsmRelation(context);
             editor.perform(
               actionAddEntity(relation),
               actionAddMembers(relation.id, _entityIDs, role)
@@ -220,7 +220,7 @@ export function uiSectionRawMembershipEditor(context) {
         // remove the hover-highlight styling
         utilHighlightEntities(context, [d.relation.id], false);
 
-        var indexes = d.members.map(function(member) {
+        const indexes = d.members.map(function(member) {
             return member.index;
         });
 
@@ -233,28 +233,28 @@ export function uiSectionRawMembershipEditor(context) {
 
 
     function fetchNearbyRelations(q, callback) {
-        var newRelation = {
+        const newRelation = {
             relation: null,
             value: l10n.t('inspector.new_relation'),
             display: l10n.t('inspector.new_relation')
         };
 
-        var entityID = _entityIDs[0];
-        var result = [];
-        var graph = editor.staging.graph;
+        const entityID = _entityIDs[0];
+        const result = [];
+        const graph = editor.staging.graph;
 
         function baseDisplayValue(entity) {
-            var preset = schema.match(entity, graph);
-            var presetName = preset?.name || l10n.t('inspector.relation');
-            var entityName = l10n.displayName(entity.tags) || '';
+            const preset = schema.match(entity, graph);
+            const presetName = preset?.name || l10n.t('inspector.relation');
+            const entityName = l10n.displayName(entity.tags) || '';
             return presetName + ' ' + entityName;
         }
 
         function baseDisplayLabel(entity) {
-            var preset = schema.match(entity, graph);
-            var presetName = preset?.name || l10n.t('inspector.relation');
-            var entityName = l10n.displayName(entity.tags) || '';
-            var color = _getColor(entity);
+            const preset = schema.match(entity, graph);
+            const presetName = preset?.name || l10n.t('inspector.relation');
+            const entityName = l10n.displayName(entity.tags) || '';
+            const color = _getColor(entity);
 
             return selection => {
                 selection
@@ -268,7 +268,7 @@ export function uiSectionRawMembershipEditor(context) {
             };
         }
 
-        var explicitRelation = q && graph.hasEntity(q.toLowerCase());
+        const explicitRelation = q && graph.hasEntity(q.toLowerCase());
         if (explicitRelation && explicitRelation.type === 'relation' && explicitRelation.id !== entityID) {
             // loaded relation is specified explicitly, only show that
             result.push({
@@ -282,7 +282,7 @@ export function uiSectionRawMembershipEditor(context) {
             editor.intersects(extent).forEach(function(entity) {
                 if (entity.type !== 'relation' || entity.id === entityID) return;
 
-                var value = baseDisplayValue(entity);
+                const value = baseDisplayValue(entity);
                 if (q && (value + ' ' + entity.id).toLowerCase().indexOf(q.toLowerCase()) === -1) return;
 
                 result.push({
@@ -297,7 +297,7 @@ export function uiSectionRawMembershipEditor(context) {
             });
 
             // Dedupe identical names by appending relation id - see iD#2891
-            var dupeGroups = Object.values(utilArrayGroupBy(result, 'value'))
+            const dupeGroups = Object.values(utilArrayGroupBy(result, 'value'))
                 .filter(function(v) { return v.length > 1; });
 
             dupeGroups.forEach(function(group) {
@@ -319,8 +319,8 @@ export function uiSectionRawMembershipEditor(context) {
     function renderDisclosureContent(selection) {
         const graph = editor.staging.graph;
 
-        var memberships = getMemberships();
-        var list = selection.selectAll('.member-list')
+        const memberships = getMemberships();
+        let list = selection.selectAll('.member-list')
             .data([0]);
 
         list = list.enter()
@@ -329,7 +329,7 @@ export function uiSectionRawMembershipEditor(context) {
             .merge(list);
 
 
-        var items = list.selectAll('li.member-row-normal')
+        const items = list.selectAll('li.member-row-normal')
             .data(memberships, function(d) {
                 return d.hash;
             });
@@ -339,7 +339,7 @@ export function uiSectionRawMembershipEditor(context) {
             .remove();
 
         // Enter
-        var itemsEnter = items.enter()
+        const itemsEnter = items.enter()
             .append('li')
             .attr('class', 'member-row member-row-normal form-field');
 
@@ -352,12 +352,12 @@ export function uiSectionRawMembershipEditor(context) {
                 utilHighlightEntities(context, [d.relation.id], false);
             });
 
-        var labelEnter = itemsEnter
+        const labelEnter = itemsEnter
             .append('label')
             .attr('class', 'field-label')
             .attr('for', d => d.uid);
 
-        var labelLink = labelEnter
+        const labelLink = labelEnter
             .append('span')
             .attr('class', 'label-text')
             .append('a')
@@ -397,7 +397,7 @@ export function uiSectionRawMembershipEditor(context) {
             .call(uiIcon('#rapid-icon-framed-dot', 'monochrome'))
             .on('click', zoomToRelation);
 
-        var wrapEnter = itemsEnter
+        const wrapEnter = itemsEnter
             .append('div')
             .attr('class', 'form-field-input-wrap form-field-input-member');
 
@@ -428,7 +428,7 @@ export function uiSectionRawMembershipEditor(context) {
             wrapEnter.each(bindTypeahead);
         }
 
-        var newMembership = list.selectAll('.member-row-new')
+        let newMembership = list.selectAll('.member-row-new')
             .data(_showBlank ? [0] : []);
 
         // Exit
@@ -436,11 +436,11 @@ export function uiSectionRawMembershipEditor(context) {
             .remove();
 
         // Enter
-        var newMembershipEnter = newMembership.enter()
+        const newMembershipEnter = newMembership.enter()
             .append('li')
             .attr('class', 'member-row member-row-new form-field');
 
-        var newLabelEnter = newMembershipEnter
+        const newLabelEnter = newMembershipEnter
             .append('label')
             .attr('class', 'field-label');
 
@@ -460,7 +460,7 @@ export function uiSectionRawMembershipEditor(context) {
                     .remove();
             });
 
-        var newWrapEnter = newMembershipEnter
+        const newWrapEnter = newMembershipEnter
             .append('div')
             .attr('class', 'form-field-input-wrap form-field-input-member');
 
@@ -484,15 +484,15 @@ export function uiSectionRawMembershipEditor(context) {
 
 
         // Container for the Add button
-        var addRow = selection.selectAll('.add-row')
+        let addRow = selection.selectAll('.add-row')
             .data([0]);
 
         // enter
-        var addRowEnter = addRow.enter()
+        const addRowEnter = addRow.enter()
             .append('div')
             .attr('class', 'add-row');
 
-        var addRelationButton = addRowEnter
+        const addRelationButton = addRowEnter
             .append('button')
             .attr('class', 'add-relation');
 
@@ -532,13 +532,13 @@ export function uiSectionRawMembershipEditor(context) {
             // remove hover-higlighting
             if (d.relation) utilHighlightEntities(context, [d.relation.id], false);
 
-            var role = context.cleanRelationRole(list.selectAll('.member-row-new .member-role').property('value'));
+            const role = context.cleanRelationRole(list.selectAll('.member-row-new .member-role').property('value'));
             addMembership(d, role);
         }
 
 
         function cancelEntity() {
-            var input = newMembership.selectAll('.member-entity-input');
+            const input = newMembership.selectAll('.member-entity-input');
             input.property('value', '');
 
             // remove hover-higlighting
@@ -549,9 +549,9 @@ export function uiSectionRawMembershipEditor(context) {
 
 
         function bindTypeahead(d) {
-            var row = d3_select(this);
-            var role = row.selectAll('input.member-role');
-            var origValue = role.property('value');
+            const row = d3_select(this);
+            const role = row.selectAll('input.member-role');
+            const origValue = role.property('value');
 
             function sort(value, data) {
               const sameletter = [];
@@ -589,7 +589,7 @@ export function uiSectionRawMembershipEditor(context) {
 
 
         function unbind() {
-            var row = d3_select(this);
+            const row = d3_select(this);
 
             row.selectAll('input.member-role')
                 .call(uiCombobox.off, context);

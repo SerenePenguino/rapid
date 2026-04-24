@@ -16,10 +16,10 @@ export function uiSectionColorSelection(context) {
   colors.off('colorsloaded', loadComboBoxData);
   colors.on('colorsloaded', loadComboBoxData);
 
-  let comboData = [];
+  const comboData = [];
 
   function loadComboBoxData(){
-    let colorSchemeKeys = Object.keys(colors.getAllColorSchemes());
+    const colorSchemeKeys = Object.keys(colors.getAllColorSchemes());
 
     for (const k of colorSchemeKeys) {
       comboData.push({
@@ -38,11 +38,11 @@ export function uiSectionColorSelection(context) {
   const colorCombo = uiCombobox(context, 'color-selection');
 
   let _colorSelectedId = null;
-  let _checkboxState = false;
+  const _checkboxState = false;
 
   function renderDisclosureContent(selection) {
     // enter
-    let colorOptionsListEnter = selection.selectAll('.preferences-color-selection-list')
+    const colorOptionsListEnter = selection.selectAll('.preferences-color-selection-list')
       .data([0])
       .enter()
       .append('div')
@@ -51,7 +51,7 @@ export function uiSectionColorSelection(context) {
         .title(l10n.tHtml('preferences.color_selection.tooltip')));
 
 
-    let pickerCombo = colorOptionsListEnter.append('div');
+    const pickerCombo = colorOptionsListEnter.append('div');
 
     pickerCombo.append('input')
       .attr('class', 'color-select')
@@ -64,7 +64,7 @@ export function uiSectionColorSelection(context) {
         const data = colorCombo.data();
         if (data.some(item => item.value === val)) {
           _colorSelectedId = val;
-          let colorSchemeName = getColorSchemeName(_colorSelectedId);
+          const colorSchemeName = getColorSchemeName(_colorSelectedId);
 
           if (colors.currentColorScheme !== colorSchemeName) {
             colors.setColorScheme(colorSchemeName);

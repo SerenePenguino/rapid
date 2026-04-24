@@ -15,7 +15,7 @@ export function uiSectionMapInteractionOptions(context) {
 
 
   function renderDisclosureContent(selection) {
-    let container = selection.selectAll('.mouse-wheel-options')
+    const container = selection.selectAll('.mouse-wheel-options')
       .data([0]);
 
     // Enter
@@ -41,7 +41,7 @@ export function uiSectionMapInteractionOptions(context) {
 
 
   function drawListItems(selection) {
-    let items = selection.selectAll('li')
+    const items = selection.selectAll('li')
       .data(MOUSE_WHEEL_OPTIONS);
 
     // Exit
@@ -49,14 +49,14 @@ export function uiSectionMapInteractionOptions(context) {
       .remove();
 
     // Enter
-    let enter = items.enter()
+    const enter = items.enter()
       .append('li')
       .call(uiTooltip(context)
         .title(d => l10n.t(`preferences.map_interaction.mouse_wheel.${d}.tooltip`))
         .placement('top')
       );
 
-    let label = enter
+    const label = enter
       .append('label');
 
     label

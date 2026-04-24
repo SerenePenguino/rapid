@@ -46,7 +46,7 @@ export function uiConflicts(context) {
   function conflicts(selection) {
     keybindingOn();
 
-    let headerEnter = selection.selectAll('.header')
+    const headerEnter = selection.selectAll('.header')
       .data([0])
       .enter()
       .append('div')
@@ -62,27 +62,27 @@ export function uiConflicts(context) {
       .append('h3')
       .html(l10n.tHtml('save.conflict.header'));
 
-    let bodyEnter = selection.selectAll('.body')
+    const bodyEnter = selection.selectAll('.body')
       .data([0])
       .enter()
       .append('div')
       .attr('class', 'body fillL');
 
-    let conflictsHelpEnter = bodyEnter
+    const conflictsHelpEnter = bodyEnter
       .append('div')
       .attr('class', 'conflicts-help')
       .html(l10n.tHtml('save.conflict.help'));
 
 
     // Download changes link
-    let changeset = new OsmChangeset(context);
+    const changeset = new OsmChangeset(context);
     delete changeset.id;  // Export without changeset_id
 
     const data = JXON.stringify(changeset.osmChangeJXON(_origChanges));
     const blob = new Blob([data], { type: 'text/xml;charset=utf-8;' });
     const fileName = 'changes.osc';
 
-    let linkEnter = conflictsHelpEnter.selectAll('.download-changes')
+    const linkEnter = conflictsHelpEnter.selectAll('.download-changes')
       .append('a')
       .attr('class', 'download-changes');
 
@@ -108,7 +108,7 @@ export function uiConflicts(context) {
       .style('display', 'none')
       .html(l10n.tHtml('save.conflict.done'));
 
-    let buttonsEnter = bodyEnter
+    const buttonsEnter = bodyEnter
       .append('div')
       .attr('class','buttons col12 joined conflicts-buttons');
 
@@ -146,14 +146,14 @@ export function uiConflicts(context) {
       }, { ms: 250 });
     }
 
-    let conflict = selection
+    const conflict = selection
       .selectAll('.conflict')
       .data([_conflictList[index]]);
 
     conflict.exit()
       .remove();
 
-    let conflictEnter = conflict.enter()
+    const conflictEnter = conflict.enter()
       .append('div')
       .attr('class', 'conflict');
 
@@ -172,7 +172,7 @@ export function uiConflicts(context) {
         showEntityID(d.id);
       });
 
-    let details = conflictEnter
+    const details = conflictEnter
       .append('div')
       .attr('class', 'conflict-detail-container');
 
@@ -220,18 +220,18 @@ export function uiConflicts(context) {
 
 
   function addChoices(selection) {
-    let choices = selection
+    const choices = selection
       .append('ul')
       .attr('class', 'layer-list')
       .selectAll('li')
       .data(d => d.choices || []);
 
     // enter
-    let choicesEnter = choices.enter()
+    const choicesEnter = choices.enter()
       .append('li')
       .attr('class', 'layer');
 
-    let labelEnter = choicesEnter
+    const labelEnter = choicesEnter
       .append('label');
 
     labelEnter

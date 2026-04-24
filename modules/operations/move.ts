@@ -19,7 +19,7 @@ export function operationMove(context, selectedIDs) {
   const extent = utilTotalExtent(entities, graph);
 
 
-  let operation = function() {
+  const operation = function() {
     context.enter('move', { selection: { osm: selectedIDs }} );
   };
 

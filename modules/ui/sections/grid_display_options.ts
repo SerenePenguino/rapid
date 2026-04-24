@@ -9,7 +9,7 @@ export function uiSectionGridDisplayOptions(context) {
   const l10n = context.systems.l10n;
   const rapid = context.systems.rapid;
 
-  let section = uiSection(context, 'grid-display-options')
+  const section = uiSection(context, 'grid-display-options')
     .label(l10n.t('background.grid.grids'))
     .disclosureContent(gridDisplayOptions);
 
@@ -29,22 +29,22 @@ export function uiSectionGridDisplayOptions(context) {
 
 
   function render(selection) {
-    let container = selection.selectAll('.layer-grid-list')
+    const container = selection.selectAll('.layer-grid-list')
       .data([0]);
 
-    let gridList = container.enter()
+    const gridList = container.enter()
       .append('ul')
       .attr('class', 'layer-list layer-grid-list')
       .merge(container);
 
-    let gridItems = gridList.selectAll('li')
+    const gridItems = gridList.selectAll('li')
       .data(gridData, d => d.name);
 
-    let enter = gridItems.enter()
+    const enter = gridItems.enter()
       .insert('li', '.custom-gridsopt')
       .attr('class', 'gridsopt');
 
-    let label = enter.append('label');
+    const label = enter.append('label');
 
     label.append('input')
       .attr('type', 'radio')
@@ -61,7 +61,7 @@ export function uiSectionGridDisplayOptions(context) {
 
 
   function gridDisplayOptions(selection) {
-    let gridOptionsSection = d3_select('.section-grid-display-options');
+    const gridOptionsSection = d3_select('.section-grid-display-options');
 
     rapid.on('taskchanged', () => {
       if (rapid.isTaskRectangular()) {

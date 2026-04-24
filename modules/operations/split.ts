@@ -30,7 +30,7 @@ export function operationSplit(context, selectedIDs) {
     _splittable = action.ways(graph);
 
     // Check the geometries of the splittable ways (line or area)
-    let geometries = new Set();
+    const geometries = new Set();
     for (const way of _splittable) {
       geometries.add(way.geometry(graph));
     }
@@ -44,12 +44,12 @@ export function operationSplit(context, selectedIDs) {
   }
 
 
-  let operation = function() {
+  const operation = function() {
     const annotation = operation.annotation();
     const difference = editor.perform(action);
     editor.commit({ annotation: annotation, selectedIDs: selectedIDs });
 
-    let idsToSelect = vertexIDs.slice();  // copy
+    const idsToSelect = vertexIDs.slice();  // copy
 
     // select both the nodes and the ways so the mapper can immediately disconnect them if desired
     for (const [entityID, change] of difference.changes) {

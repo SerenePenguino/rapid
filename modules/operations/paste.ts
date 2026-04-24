@@ -13,7 +13,7 @@ export function operationPaste(context) {
   const l10n = context.systems.l10n;
   const map = context.systems.map;
 
-  let operation = function() {
+  const operation = function() {
     // Note: nearly the same code appears in both PasteBehavior and PasteOperation
     const copyGraph = context.copyGraph;
     const copyIDs = context.copyIDs;
@@ -36,7 +36,7 @@ export function operationPaste(context) {
     }
 
     let extent = new Extent();
-    let newIDs = [];
+    const newIDs = [];
     for (const [entityID, newEntity] of Object.entries(copies)) {
       const oldEntity = copyGraph.entity(entityID);
 

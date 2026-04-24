@@ -28,7 +28,7 @@ export function uiEditMenu(context) {
   // but needed later if the menu is repositioned
   let _menu = d3_select(null);
   let _operations = [];
-  let _tooltips = new Map;   // Map(id -> tooltip)
+  const _tooltips = new Map;   // Map(id -> tooltip)
   let _anchorLoc = [0, 0];   // Array [lon,lat] wgs84 coordinate where the menu should be anchored
   let _oldz = 0;
   let _triggerType = '';     // 'touch', 'pen', or 'rightclick'
@@ -38,7 +38,7 @@ export function uiEditMenu(context) {
 
 
   /* this is the render function */
-  let editMenu = function(selection) {
+  const editMenu = function(selection) {
     if (_triggerType === undefined) {
       _triggerType = 'rightclick';
     }
@@ -53,7 +53,7 @@ export function uiEditMenu(context) {
 
     // Show labels for touch input since there aren't hover tooltips
     // bhousel 8/10/22 - show always, this menu just looks better with labels
-    let showLabels = true; // isTouchMenu;
+    const showLabels = true; // isTouchMenu;
 
     const buttonHeight = showLabels ? 32 : 34;
     if (showLabels) {
@@ -225,7 +225,7 @@ export function uiEditMenu(context) {
     }
 
     const menuLeft = displayOnLeft(surfaceRect);
-    let offset = [0, 0];
+    const offset = [0, 0];
 
     offset[0] = menuLeft ? -1 * (MENU_SIDE_MARGIN + _menuWidth) : MENU_SIDE_MARGIN;
 

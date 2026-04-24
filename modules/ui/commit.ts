@@ -283,7 +283,7 @@ export function uiCommit(context) {
     const osmose = context.services.osmose;
     if (osmose) {
       const osmoseClosed = osmose.getClosedCounts();
-      for (let itemType in osmoseClosed) {
+      for (const itemType in osmoseClosed) {
         tags[`closed:osmose:${itemType}`] = context.cleanTagValue(osmoseClosed[itemType].toString());
       }
     }
@@ -304,13 +304,13 @@ export function uiCommit(context) {
 
 
     function _addIssueCounts(issues, prefix) {
-      let issuesByType = utilArrayGroupBy(issues, 'type');
-      for (let issueType in issuesByType) {
-        let issuesOfType = issuesByType[issueType];
+      const issuesByType = utilArrayGroupBy(issues, 'type');
+      for (const issueType in issuesByType) {
+        const issuesOfType = issuesByType[issueType];
         if (issuesOfType[0].subtype) {
-          let issuesBySubtype = utilArrayGroupBy(issuesOfType, 'subtype');
-          for (let issueSubtype in issuesBySubtype) {
-            let issuesOfSubtype = issuesBySubtype[issueSubtype];
+          const issuesBySubtype = utilArrayGroupBy(issuesOfType, 'subtype');
+          for (const issueSubtype in issuesBySubtype) {
+            const issuesOfSubtype = issuesBySubtype[issueSubtype];
             tags[prefix + ':' + issueType + ':' + issueSubtype] = context.cleanTagValue(issuesOfSubtype.length.toString());
           }
         } else {
@@ -327,10 +327,10 @@ export function uiCommit(context) {
     const osm = context.services.osm;
     if (!osm) return;
 
-    let header = selection.selectAll('.header')
+    const header = selection.selectAll('.header')
       .data([0]);
 
-    let headerTitle = header.enter()
+    const headerTitle = header.enter()
       .append('div')
       .attr('class', 'header fillL');
 
@@ -405,7 +405,7 @@ export function uiCommit(context) {
         if (_userDetails === user) return;  // no change
         _userDetails = user;
 
-        let userLink = d3_select(document.createElement('div'));
+        const userLink = d3_select(document.createElement('div'));
 
         const href = user?.img?.href;
         if (href) {
@@ -432,13 +432,13 @@ export function uiCommit(context) {
       .data([0]);
 
     // Enter
-    let requestReviewEnter = requestReview.enter()
+    const requestReviewEnter = requestReview.enter()
       .append('div')
       .attr('class', 'request-review');
 
-    let requestReviewDomId = utilUniqueString('commit-input-request-review');
+    const requestReviewDomId = utilUniqueString('commit-input-request-review');
 
-    let labelEnter = requestReviewEnter
+    const labelEnter = requestReviewEnter
       .append('label')
       .attr('for', requestReviewDomId);
 
@@ -460,7 +460,7 @@ export function uiCommit(context) {
     requestReview = requestReview
       .merge(requestReviewEnter);
 
-    let requestReviewInput = requestReview.selectAll('input')
+    const requestReviewInput = requestReview.selectAll('input')
       .property('checked', isReviewRequested(uploader.changeset.tags))
       .on('change', toggleRequestReview);
 
@@ -470,7 +470,7 @@ export function uiCommit(context) {
       .data([0]);
 
     // enter
-    let buttonEnter = buttonSection.enter()
+    const buttonEnter = buttonSection.enter()
       .append('div')
       .attr('class', 'buttons fillL');
 
@@ -481,7 +481,7 @@ export function uiCommit(context) {
       .attr('class', 'label')
       .html(l10n.tHtml('commit.cancel'));
 
-    let uploadButton = buttonEnter
+    const uploadButton = buttonEnter
       .append('button')
       .attr('class', 'action button save-button');
 
@@ -489,7 +489,7 @@ export function uiCommit(context) {
       .attr('class', 'label')
       .html(l10n.tHtml('commit.save'));
 
-    let uploadBlockerTooltipText = getUploadBlockerMessage();
+    const uploadBlockerTooltipText = getUploadBlockerMessage();
 
     // update
     buttonSection = buttonSection
@@ -621,7 +621,7 @@ export function uiCommit(context) {
       detectedHashtags = detectedHashtags.concat(hashtagHashtags());
     }
 
-    let allLowerCase = new Set();
+    const allLowerCase = new Set();
     return detectedHashtags.filter(hashtag => {
       // Compare tags as lowercase strings, but keep original case tags
       const lowerCase = hashtag.toLowerCase();
@@ -634,7 +634,7 @@ export function uiCommit(context) {
 
     // Extract hashtags from `comment`
     function commentHashtags() {
-      let matches = (tags.comment || '')
+      const matches = (tags.comment || '')
         .replace(/http\S*/g, '')  // drop anything that looks like a URL - iD#4289
         .match(hashtagRegex);
 
@@ -643,11 +643,11 @@ export function uiCommit(context) {
 
     // Extract and clean hashtags from `hashtags`
     function hashtagHashtags() {
-      let matches = (tags.hashtags || '')
+      const matches = (tags.hashtags || '')
         .split(/[,;\s]+/)
         .map(function (s) {
           if (s[0] !== '#') { s = '#' + s; }    // prepend '#'
-          let matched = s.match(hashtagRegex);
+          const matched = s.match(hashtagRegex);
           return matched && matched[0];
         }).filter(Boolean);                     // exclude falsy
 
@@ -665,10 +665,10 @@ export function uiCommit(context) {
 
 
   function updateChangeset(changed, onInput) {
-    let tags = { ...uploader.changeset.tags };   // shallow copy
+    const tags = { ...uploader.changeset.tags };   // shallow copy
 
     Object.keys(changed).forEach(function(k) {
-      let v = changed[k];
+      const v = changed[k];
       k = context.cleanTagKey(k);
       if (readOnlyTags.indexOf(k) !== -1) return;
 

@@ -656,7 +656,7 @@ export function uiPresetList(context) {
   // They will be sorted so that the most represented geometries appear earlier in the list.
   function _gatherGeometries() {
     const graph = editor.staging.graph;
-    let counts = {};
+    const counts = {};
 
     for (const entityID of _entityIDs) {
       const entity = graph.entity(entityID);

@@ -13,7 +13,7 @@ export function operationMerge(context, selectedIDs) {
   const schema = context.systems.schema;
   const storage = context.systems.storage;
 
-  let action = chooseAction();
+  const action = chooseAction();
 
   function chooseAction() {
     const graph = editor.staging.graph;
@@ -42,7 +42,7 @@ export function operationMerge(context, selectedIDs) {
   }
 
 
-  let operation = function() {
+  const operation = function() {
     if (operation.disabled()) return;
 
     const annotation = operation.annotation();

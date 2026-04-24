@@ -34,7 +34,7 @@ export function uiFieldAccess(context, uifield) {
       .data(uifield.keys);
 
     // Enter
-    let enter = items.enter()
+    const enter = items.enter()
       .append('li')
       .attr('class', d => `labeled-input preset-access-${d}`);
 
@@ -70,7 +70,7 @@ export function uiFieldAccess(context, uifield) {
 
 
   function change(d3_event, d) {
-    let tagChange = {};
+    const tagChange = {};
     const value = context.cleanTagValue(utilGetSetValue(d3_select(this)));
 
     // don't override multiple values with blank string

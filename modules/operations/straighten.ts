@@ -81,7 +81,7 @@ export function operationStraighten(context, selectedIDs) {
   }
 
 
-  let operation = function() {
+  const operation = function() {
     if (!action) return;
 
     const annotation = operation.annotation();

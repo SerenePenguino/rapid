@@ -19,7 +19,7 @@ export function operationRotate(context, selectedIDs) {
   const coords = nodes.map(node => node.loc);
 
 
-  let operation = function() {
+  const operation = function() {
     context.enter('rotate', { selection: { osm: selectedIDs }} );
   };
 

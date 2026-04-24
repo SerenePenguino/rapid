@@ -49,8 +49,8 @@ export function uiFieldWikipedia(context, uifield) {
       if (!value) {
         value = '';
         const graph = editor.staging.graph;
-        for (let i in _entityIDs) {
-          let entity = graph.hasEntity(_entityIDs[i]);
+        for (const i in _entityIDs) {
+          const entity = graph.hasEntity(_entityIDs[i]);
           if (entity.tags.name) {
             value = entity.tags.name;
             break;
@@ -150,8 +150,8 @@ export function uiFieldWikipedia(context, uifield) {
   function defaultLanguageInfo(skipEnglishFallback) {
     const langCode = l10n.languageCode.toLowerCase();
 
-    for (let i in _dataWikipedia) {
-      let d = _dataWikipedia[i];
+    for (const i in _dataWikipedia) {
+      const d = _dataWikipedia[i];
       // default to the language of Rapid's current locale
       if (d[2] === langCode) return d;
     }
@@ -164,8 +164,8 @@ export function uiFieldWikipedia(context, uifield) {
   function language(skipEnglishFallback) {
     const value = utilGetSetValue(_langInput).toLowerCase();
 
-    for (let i in _dataWikipedia) {
-      let d = _dataWikipedia[i];
+    for (const i in _dataWikipedia) {
+      const d = _dataWikipedia[i];
       // return the language already set in the UI, if supported
       if (d[0].toLowerCase() === value ||
         d[1].toLowerCase() === value ||
@@ -187,7 +187,7 @@ export function uiFieldWikipedia(context, uifield) {
     let value = utilGetSetValue(_titleInput);
     const m = value.match(/https?:\/\/([-a-z]+)\.wikipedia\.org\/(?:wiki|\1-[-a-z]+)\/([^#]+)(?:#(.+))?/);
     const langInfo = m && _dataWikipedia.find(d => m[1] === d[2]);
-    let syncTags = {};
+    const syncTags = {};
 
     if (langInfo) {
       const nativeLangName = langInfo[1];
@@ -254,14 +254,14 @@ export function uiFieldWikipedia(context, uifield) {
   };
 
   function updateForTags(tags) {
-    let key = uifield.key;
+    const key = uifield.key;
     const value = typeof tags[key] === 'string' ? tags[key] : '';
     // Expect tag format of `tagLang:tagArticleTitle`, e.g. `fr:Paris`, with
     // optional suffix of `#anchor`
     const m = value.match(/([^:]+):([^#]+)(?:#(.+))?/);
     const tagLang = m && m[1];
     const tagArticleTitle = m && m[2];
-    let anchor = m && m[3];
+    const anchor = m && m[3];
     const tagLangInfo = tagLang && _dataWikipedia.find(d => tagLang === d[2]);
 
     // value in correct format

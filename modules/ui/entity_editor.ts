@@ -315,7 +315,7 @@ export function uiEntityEditor(context) {
       const current = currGraph.entity(entityID);
       let tags = { ...current.tags };   // shallow copy
 
-      let changed = {};
+      const changed = {};
       for (const key of keys) {
         changed[key] = original?.tags[key] ?? undefined;
       }

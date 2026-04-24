@@ -21,7 +21,7 @@ export function uiSectionValidationRules(context) {
     .label(l10n.t('issues.rules'));
 
 
-  let _validatorIDs = validator.getValidatorIDs()
+  const _validatorIDs = validator.getValidatorIDs()
     .sort((key1, key2) => {
       // alphabetize by localized title
       return l10n.t(`issues.${key1}.title`) < l10n.t(`issues.${key2}.title`) ? -1 : 1;
@@ -32,7 +32,7 @@ export function uiSectionValidationRules(context) {
     let container = selection.selectAll('.issues-rulelist-container')
       .data([0]);
 
-    let containerEnter = container.enter()
+    const containerEnter = container.enter()
       .append('div')
       .attr('class', 'issues-rulelist-container');
 
@@ -40,7 +40,7 @@ export function uiSectionValidationRules(context) {
       .append('ul')
       .attr('class', 'layer-list issue-rules-list');
 
-    let ruleLinks = containerEnter
+    const ruleLinks = containerEnter
       .append('div')
       .attr('class', 'issue-rules-links section-footer');
 
@@ -82,14 +82,14 @@ export function uiSectionValidationRules(context) {
       .remove();
 
     // Enter
-    let enter = items.enter()
+    const enter = items.enter()
       .append('li')
       .call(uiTooltip(context)
         .title(d => l10n.t(`issues.${d}.tip`))
         .placement('top')
       );
 
-    let label = enter
+    const label = enter
       .append('label');
 
     label
@@ -101,7 +101,7 @@ export function uiSectionValidationRules(context) {
     label
       .append('span')
       .html(d => {
-        let params = {};
+        const params = {};
         if (d === 'unsquare_way') {
           params.val = '<span class="square-degrees"></span>';
         }
@@ -125,8 +125,8 @@ export function uiSectionValidationRules(context) {
       degStr = DEFAULTSQUARE.toString();
     }
 
-    let span = items.selectAll('.square-degrees');
-    let input = span.selectAll('.square-degrees-input')
+    const span = items.selectAll('.square-degrees');
+    const input = span.selectAll('.square-degrees-input')
       .data([0]);
 
     // enter / update

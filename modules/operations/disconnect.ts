@@ -16,9 +16,9 @@ export function operationDisconnect(context, selectedIDs) {
   const entities = selectedIDs.map(entityID => graph.hasEntity(entityID)).filter(Boolean);
   const isNew = entities.every(entity => entity.isNew());
 
-  let _vertexIDs = [];
-  let _wayIDs = [];
-  let _otherIDs = [];
+  const _vertexIDs = [];
+  const _wayIDs = [];
+  const _otherIDs = [];
   let _actions = [];
 
   for (const entity of entities) {
@@ -78,17 +78,17 @@ export function operationDisconnect(context, selectedIDs) {
     _coords = nodes.map(node => node.loc);
 
     // actions for connected nodes shared by at least two selected ways
-    let sharedActions = [];
-    let sharedNodes = [];
+    const sharedActions = [];
+    const sharedNodes = [];
     // actions for connected nodes
-    let unsharedActions = [];
-    let unsharedNodes = [];
+    const unsharedActions = [];
+    const unsharedNodes = [];
 
     nodes.forEach(node => {
       const action = actionDisconnect(node.id).limitWays(_wayIDs);
       if (action.disabled(graph) !== 'not_connected') {
         let count = 0;
-        for (let i in ways) {
+        for (const i in ways) {
           const way = ways[i];
           if (way.nodes.indexOf(node.id) !== -1) {
             count += 1;
@@ -131,7 +131,7 @@ export function operationDisconnect(context, selectedIDs) {
   const extent = utilTotalExtent(_disconnectingVertexIDs, graph);
 
 
-  let operation = function() {
+  const operation = function() {
 
     const combinedAction = (graph) => {
       for (const action of _actions) {

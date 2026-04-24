@@ -23,7 +23,7 @@ export function uiRapidSplash(context) {
     modalSelection.select('.modal')
       .attr('class', 'modal rapid-modal modal-splash');   // Rapid styling
 
-    let introModal = modalSelection.select('.content');
+    const introModal = modalSelection.select('.content');
 
     introModal
       .append('div')
@@ -40,11 +40,11 @@ export function uiRapidSplash(context) {
         edit: icon('#rapid-logo-features', 'logo-features')
       }));
 
-    let buttonWrap = introModal
+    const buttonWrap = introModal
       .append('div')
       .attr('class', 'modal-actions');
 
-    let walkthrough = buttonWrap
+    const walkthrough = buttonWrap
       .append('button')
       .attr('class', 'walkthrough')
       .on('click', () => {
@@ -62,7 +62,7 @@ export function uiRapidSplash(context) {
       .append('div')
       .text(l10n.t('rapid_splash.walkthrough'));
 
-    let rapidWalkthrough = buttonWrap
+    const rapidWalkthrough = buttonWrap
       .append('button')
       .attr('class', 'rapid-walkthrough')
       .on('click', () => {
@@ -80,7 +80,7 @@ export function uiRapidSplash(context) {
       .append('div')
       .text(l10n.t('rapid_splash.skip_to_rapid'));
 
-    let startEditing = buttonWrap
+    const startEditing = buttonWrap
       .append('button')
       .attr('class', 'start-editing')
       .on('click', () => {

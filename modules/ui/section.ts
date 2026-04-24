@@ -21,7 +21,7 @@ export function uiSection(context, sectionID) {
   let _disclosureContent;
   let _disclosureExpandOverride;
 
-  let section = {
+  const section = {
     id: sectionID
   };
 

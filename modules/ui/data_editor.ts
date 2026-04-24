@@ -14,7 +14,7 @@ export function uiDataEditor(context) {
 
 
   function dataEditor($selection) {
-    let $header = $selection.selectAll('.header')
+    const $header = $selection.selectAll('.header')
       .data([0]);
 
     const $$header = $header.enter()
@@ -40,7 +40,7 @@ export function uiDataEditor(context) {
       .attr('class', 'body')
       .merge($body);
 
-    let $editor = $body.selectAll('.data-editor')
+    const $editor = $body.selectAll('.data-editor')
       .data([0]);
 
     // enter/update
@@ -50,7 +50,7 @@ export function uiDataEditor(context) {
       .merge($editor)
       .call(dataHeader.datum(_datum));
 
-    let $rawTagEditor = $body.selectAll('.data-tag-editor')
+    const $rawTagEditor = $body.selectAll('.data-tag-editor')
       .data([0]);
 
     // enter/update

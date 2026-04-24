@@ -15,19 +15,19 @@ export function uiFieldRadio(context, uifield) {
     const scope = schema.getScope('osm');
 
     const dispatch = d3_dispatch('change');
-    var placeholder = d3_select(null);
-    var wrap = d3_select(null);
-    var labels = d3_select(null);
-    var radios = d3_select(null);
-    var radioData = (uifield.presetField.props.options || uifield.keys).slice();  // shallow copy
-    var typeField;
-    var layerField;
-    var _oldType = {};
-    var _entityIDs = [];
+    let placeholder = d3_select(null);
+    let wrap = d3_select(null);
+    let labels = d3_select(null);
+    let radios = d3_select(null);
+    const radioData = (uifield.presetField.props.options || uifield.keys).slice();  // shallow copy
+    let typeField;
+    let layerField;
+    let _oldType = {};
+    let _entityIDs = [];
 
 
     function selectedKey() {
-        var node = wrap.selectAll('.form-field-input-radio label.active input');
+        const node = wrap.selectAll('.form-field-input-radio label.active input');
         return !node.empty() && node.datum();
     }
 
@@ -38,7 +38,7 @@ export function uiFieldRadio(context, uifield) {
         wrap = selection.selectAll('.form-field-input-wrap')
             .data([0]);
 
-        var enter = wrap.enter()
+        let enter = wrap.enter()
             .append('div')
             .attr('class', 'form-field-input-wrap form-field-input-radio');
 
@@ -80,12 +80,12 @@ export function uiFieldRadio(context, uifield) {
 
 
     function structureExtras(selection, tags) {
-        var selected = selectedKey() || tags.layer !== undefined;
-        var type = scope?.fields.get(selected);
-        var layer = scope?.fields.get('layer');
-        var showLayer = (selected === 'bridge' || selected === 'tunnel' || tags.layer !== undefined);
+        const selected = selectedKey() || tags.layer !== undefined;
+        const type = scope?.fields.get(selected);
+        const layer = scope?.fields.get('layer');
+        const showLayer = (selected === 'bridge' || selected === 'tunnel' || tags.layer !== undefined);
 
-        var extrasWrap = selection.selectAll('.structure-extras-wrap')
+        let extrasWrap = selection.selectAll('.structure-extras-wrap')
             .data(selected ? [0] : []);
 
         extrasWrap.exit()
@@ -96,7 +96,7 @@ export function uiFieldRadio(context, uifield) {
             .attr('class', 'structure-extras-wrap')
             .merge(extrasWrap);
 
-        var list = extrasWrap.selectAll('ul')
+        let list = extrasWrap.selectAll('ul')
             .data([0]);
 
         list = list.enter()
@@ -116,7 +116,7 @@ export function uiFieldRadio(context, uifield) {
             typeField = null;
         }
 
-        var typeItem = list.selectAll('.structure-type-item')
+        let typeItem = list.selectAll('.structure-type-item')
             .data(typeField ? [typeField] : [], function(d) { return d.id; });
 
         // Exit
@@ -124,7 +124,7 @@ export function uiFieldRadio(context, uifield) {
             .remove();
 
         // Enter
-        var typeEnter = typeItem.enter()
+        const typeEnter = typeItem.enter()
             .insert('li', ':first-child')
             .attr('class', 'labeled-input structure-type-item');
 
@@ -161,7 +161,7 @@ export function uiFieldRadio(context, uifield) {
             uifield.keys = uifield.keys.filter(function(k) { return k !== 'layer'; });
         }
 
-        var layerItem = list.selectAll('.structure-layer-item')
+        let layerItem = list.selectAll('.structure-layer-item')
             .data(layerField ? [layerField] : []);
 
         // Exit
@@ -169,7 +169,7 @@ export function uiFieldRadio(context, uifield) {
             .remove();
 
         // Enter
-        var layerEnter = layerItem.enter()
+        const layerEnter = layerItem.enter()
             .append('li')
             .attr('class', 'labeled-input structure-layer-item');
 
@@ -195,10 +195,10 @@ export function uiFieldRadio(context, uifield) {
 
 
     function changeType(t, onInput) {
-        var key = selectedKey();
+        const key = selectedKey();
         if (!key) return;
 
-        var val = t[key];
+        const val = t[key];
         if (val !== 'no') {
             _oldType[key] = val;
         }
@@ -234,21 +234,21 @@ export function uiFieldRadio(context, uifield) {
 
 
     function changeRadio() {
-        var t = {};
-        var activeKey;
+        const t = {};
+        let activeKey;
 
         if (uifield.key) {
             t[uifield.key] = undefined;
         }
 
         radios.each(function(d) {
-            var active = d3_select(this).property('checked');
+            const active = d3_select(this).property('checked');
             if (active) activeKey = d;
 
             if (uifield.key) {
                 if (active) t[uifield.key] = d;
             } else {
-                var val = _oldType[activeKey] || 'yes';
+                const val = _oldType[activeKey] || 'yes';
                 t[d] = active ? val : undefined;
             }
         });
@@ -297,7 +297,7 @@ export function uiFieldRadio(context, uifield) {
             });
 
 
-        var selection = radios.filter(function() { return this.checked; });
+        const selection = radios.filter(function() { return this.checked; });
 
         if (selection.empty()) {
             placeholder.html(l10n.tHtml('inspector.none'));

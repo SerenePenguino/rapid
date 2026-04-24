@@ -25,10 +25,10 @@ export function operationCopy(context, selectedIDs) {
 
   let _point;
 
-  let operation = function() {
+  const operation = function() {
     const graph = editor.staging.graph;
-    let selected = Object.assign({ relation: [], way: [], node: [] }, utilArrayGroupBy(entities, 'type'));
-    let canCopy = [];
+    const selected = Object.assign({ relation: [], way: [], node: [] }, utilArrayGroupBy(entities, 'type'));
+    const canCopy = [];
     let skip = {};
     let entity;
     let i;
@@ -66,7 +66,7 @@ export function operationCopy(context, selectedIDs) {
 
 
   function getDescendants(id, graph, descendants) {
-    let entity = graph.entity(id);
+    const entity = graph.entity(id);
     let children;
 
     descendants = descendants || {};

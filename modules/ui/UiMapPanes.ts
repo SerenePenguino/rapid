@@ -57,7 +57,7 @@ export class UiMapPanes {
       return;   // no parent - called too early?
     }
 
-    let $panes = $parent.selectAll('.map-panes')
+    const $panes = $parent.selectAll('.map-panes')
       .data([0]);
 
     // enter

@@ -40,7 +40,7 @@ export function uiSectionValidationOptions(context) {
       { key: 'where', values: ['visible', 'all'] }
     ];
 
-    let $options = $wrap.selectAll('.issues-option')
+    const $options = $wrap.selectAll('.issues-option')
       .data(data, d => d.key);
 
     const $$options = $options.enter()

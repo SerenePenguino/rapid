@@ -51,7 +51,7 @@ export class UiSpector {
     }
 
     // add .spector wrapper
-    let $wrap = $parent.selectAll('.spector')
+    const $wrap = $parent.selectAll('.spector')
       .data([0]);
 
     const $$wrap = $wrap.enter()

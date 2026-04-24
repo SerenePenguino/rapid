@@ -95,13 +95,13 @@ export function uiFieldCheck(context, uifield) {
   }
 
 
-  let check = function(selection) {
+  const check = function(selection) {
     checkImpliedYes();
 
     label = selection.selectAll('.form-field-input-wrap')
       .data([0]);
 
-    let enter = label.enter()
+    const enter = label.enter()
       .append('label')
       .attr('class', 'form-field-input-wrap form-field-input-check');
 
@@ -132,7 +132,7 @@ export function uiFieldCheck(context, uifield) {
       .on('click', function(d3_event) {
         d3_event.stopPropagation();
         const key = uifield.key;
-        let tagChange = {};
+        const tagChange = {};
 
         if (Array.isArray(_tags[key])) {
           if (values.indexOf('yes') !== -1) {
@@ -206,7 +206,7 @@ export function uiFieldCheck(context, uifield) {
     }
 
     checkImpliedYes();
-    let isMixed = Array.isArray(tags[key]);
+    const isMixed = Array.isArray(tags[key]);
     _value = !isMixed && tags[key] && tags[key].toLowerCase();
 
     if (uifield.type === 'onewayCheck' && (_value === '1' || _value === '-1')) {

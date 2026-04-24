@@ -26,7 +26,7 @@ export function uiNoteEditor(context) {
   function render($selection) {
     const osm = context.services.osm;
 
-    let $header = $selection.selectAll('.header')
+    const $header = $selection.selectAll('.header')
       .data([0]);
 
     const $$header = $header.enter()
@@ -52,7 +52,7 @@ export function uiNoteEditor(context) {
       .attr('class', 'body')
       .merge($body);
 
-    let $editor = $body.selectAll('.note-editor')
+    const $editor = $body.selectAll('.note-editor')
       .data([0]);
 
     $editor.enter()
@@ -134,10 +134,10 @@ export function uiNoteEditor(context) {
     function keydown(d3_event) {
       if (!(d3_event.keyCode === 13 && d3_event.metaKey)) return; // ↩ Return
 
-      let osm = context.services.osm;
+      const osm = context.services.osm;
       if (!osm) return;
 
-      let hasAuth = osm.authenticated();
+      const hasAuth = osm.authenticated();
       if (!hasAuth) return;
 
       if (!_note.props.newComment) return;
@@ -161,13 +161,13 @@ export function uiNoteEditor(context) {
 
 
     function changeInput() {
-      let input = d3_select(this);
-      let val = input.property('value').trim() || undefined;
+      const input = d3_select(this);
+      const val = input.property('value').trim() || undefined;
 
       // store the unsaved comment with the note itself
       _note = _note.update({ newComment: val });
 
-      let osm = context.services.osm;
+      const osm = context.services.osm;
       if (osm) {
         osm.replaceNote(_note);  // update note cache
       }
@@ -192,7 +192,7 @@ export function uiNoteEditor(context) {
 
     // Add warning if user is not logged in
     const hasAuth = osm.authenticated();
-    let $auth = $detail.selectAll('.auth-warning')
+    const $auth = $detail.selectAll('.auth-warning')
       .data(hasAuth ? [] : [0]);
 
     $auth.exit()
@@ -244,7 +244,7 @@ export function uiNoteEditor(context) {
 
     osm.getUserDetailsAsync()
       .then(user => {
-        let $userLink = d3_select(document.createElement('div'));
+        const $userLink = d3_select(document.createElement('div'));
 
         const href = user?.img?.href;
         if (href) {

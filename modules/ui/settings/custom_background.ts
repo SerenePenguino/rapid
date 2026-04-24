@@ -14,10 +14,10 @@ export function uiSettingsCustomBackground(context) {
 
   function render(selection) {
     // keep separate copies of original and current settings
-    let _origSettings = { template: storage.getItem('background-custom-template') };
-    let _currSettings = { ..._origSettings };  // shallow copy
+    const _origSettings = { template: storage.getItem('background-custom-template') };
+    const _currSettings = { ..._origSettings };  // shallow copy
 
-    let modal = uiConfirm(context, selection).okButton();
+    const modal = uiConfirm(context, selection).okButton();
 
     modal
       .classed('settings-modal settings-custom-background', true);
@@ -65,7 +65,7 @@ ${info}
 `);
 
 
-    let textSection = modal.select('.modal-section.message-text');
+    const textSection = modal.select('.modal-section.message-text');
 
     textSection
       .append('div')
@@ -81,7 +81,7 @@ ${info}
 
 
     // insert a cancel button
-    let buttonSection = modal.select('.modal-section.buttons');
+    const buttonSection = modal.select('.modal-section.buttons');
 
     buttonSection
       .insert('button', '.ok-button')

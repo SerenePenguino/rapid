@@ -21,7 +21,7 @@ export function uiSectionEntityIssues(context) {
   let _activeIssueID;
 
 
-  let section = uiSection(context, 'entity-issues')
+  const section = uiSection(context, 'entity-issues')
     .shouldDisplay(() => _issues.length)
     .label(() => {
       return l10n.t('inspector.title_count', { title: l10n.t('issues.title'), count: _issues.length });
@@ -53,12 +53,12 @@ export function uiSectionEntityIssues(context) {
       .remove();
 
     // Enter
-    let containersEnter = containers.enter()
+    const containersEnter = containers.enter()
       .append('div')
       .attr('class', 'issue-container');
 
 
-    let itemsEnter = containersEnter
+    const itemsEnter = containersEnter
       .append('div')
       .attr('class', d => `issue severity-${d.severity}`)
       .on('mouseover.highlight', function(d3_event, d) {
@@ -71,11 +71,11 @@ export function uiSectionEntityIssues(context) {
         utilHighlightEntities(context, otherIDs, false);
       });
 
-    let labelsEnter = itemsEnter
+    const labelsEnter = itemsEnter
       .append('div')
       .attr('class', 'issue-label');
 
-    let textEnter = labelsEnter
+    const textEnter = labelsEnter
       .append('button')
       .attr('class', 'issue-text')
       .on('click', function(d3_event, d) {
@@ -99,7 +99,7 @@ export function uiSectionEntityIssues(context) {
       .attr('class', 'issue-message');
 
 
-    let infoButton = labelsEnter
+    const infoButton = labelsEnter
       .append('button')
       .attr('class', 'issue-info-button')
       .attr('title', l10n.t('icons.information'))
@@ -163,19 +163,19 @@ export function uiSectionEntityIssues(context) {
       .html(d => d.message(context));
 
     // fixes
-    let fixLists = containers.selectAll('.issue-fix-list');
+    const fixLists = containers.selectAll('.issue-fix-list');
 
-    let fixes = fixLists.selectAll('.issue-fix-item')
+    const fixes = fixLists.selectAll('.issue-fix-item')
       .data(d => (d.fixes ? d.fixes() : []), d => d.id);
 
     fixes.exit()
       .remove();
 
-    let fixesEnter = fixes.enter()
+    const fixesEnter = fixes.enter()
       .append('li')
       .attr('class', 'issue-fix-item');
 
-    let buttons = fixesEnter
+    const buttons = fixesEnter
       .append('button')
       .on('click', function(d3_event, d) {
         // not all fixes are actionable

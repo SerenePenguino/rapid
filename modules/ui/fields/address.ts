@@ -157,7 +157,7 @@ export function uiFieldAddress(context, uifield) {
       });
     }
 
-    let rows = _wrap.selectAll('.addr-row')
+    const rows = _wrap.selectAll('.addr-row')
       .data(addressFormat.format, d => d.toString());
 
     rows.exit()
@@ -234,7 +234,7 @@ export function uiFieldAddress(context, uifield) {
 
   function change(onInput) {
     return function() {
-      let tagChange = {};
+      const tagChange = {};
       _wrap.selectAll('input')
         .each((subfield, i, nodes) => {
           const node = nodes[i];
@@ -306,7 +306,7 @@ export function uiFieldAddress(context, uifield) {
 
 
   address.focus = function() {
-    let node = _wrap.selectAll('input').node();
+    const node = _wrap.selectAll('input').node();
     if (node) node.focus();
   };
 

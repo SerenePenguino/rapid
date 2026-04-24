@@ -174,7 +174,7 @@ function slugify(text) {
 }
 
 
-export let missingStrings = {};
+export const missingStrings = {};
 
 /**
  * _checkKey
@@ -202,7 +202,7 @@ export function localize(context, obj) {
   let key;
 
   // Assign name if entity has one..
-  let name = obj.tags && obj.tags.name;
+  const name = obj.tags && obj.tags.name;
   if (name) {
     key = 'intro.graph.name.' + slugify(name);
     obj.tags.name = l10n.t(key, { default: name });
@@ -210,7 +210,7 @@ export function localize(context, obj) {
   }
 
   // Assign street name if entity has one..
-  let street = obj.tags && obj.tags['addr:street'];
+  const street = obj.tags && obj.tags['addr:street'];
   if (street) {
     key = 'intro.graph.name.' + slugify(street);
     obj.tags['addr:street'] = l10n.t(key, { default: street });

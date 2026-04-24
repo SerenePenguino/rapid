@@ -15,11 +15,11 @@ export function uiChangesetEditor(context) {
     const scope = schema.getScope('osm');
 
     const dispatch = d3_dispatch('change');
-    var formFields = uiFormFields(context);
-    var commentCombo = uiCombobox(context, 'comment').caseSensitive(true);
-    var _uifields;
-    var _tags;
-    var _changesetID;
+    const formFields = uiFormFields(context);
+    const commentCombo = uiCombobox(context, 'comment').caseSensitive(true);
+    let _uifields;
+    let _tags;
+    let _changesetID;
 
 
     function changesetEditor(selection) {
@@ -58,8 +58,8 @@ export function uiChangesetEditor(context) {
 
 
         if (initial) {
-            var commentField = selection.select('.form-field-comment textarea');
-            var commentNode = commentField.node();
+            const commentField = selection.select('.form-field-comment textarea');
+            const commentNode = commentField.node();
 
             if (commentNode) {
                 commentNode.focus();
@@ -90,8 +90,8 @@ export function uiChangesetEditor(context) {
         }
 
         // Add warning if comment mentions Google
-        var hasGoogle = _tags.comment.match(/google/i);
-        var commentWarning = selection.select('.form-field-comment').selectAll('.comment-warning')
+        const hasGoogle = _tags.comment.match(/google/i);
+        const commentWarning = selection.select('.form-field-comment').selectAll('.comment-warning')
             .data(hasGoogle ? [0] : []);
 
         commentWarning.exit()
@@ -100,7 +100,7 @@ export function uiChangesetEditor(context) {
             .style('opacity', 0)
             .remove();
 
-        var commentEnter = commentWarning.enter()
+        const commentEnter = commentWarning.enter()
             .insert('div', '.tag-reference-body')
             .attr('class', 'field-warning comment-warning')
             .style('opacity', 0);

@@ -39,7 +39,7 @@ export function uiSectionDataLayers(context) {
   const settingsCustomData = uiSettingsCustomData(context)
     .on('change', customChanged);
 
-  let _previousLayerStates = new Map();
+  const _previousLayerStates = new Map();
   let _keys = null;
 
 
@@ -97,7 +97,7 @@ export function uiSectionDataLayers(context) {
    * Render the data layer list and the checkboxes below it
    */
   function render(selection) {
-    let container = selection.selectAll('.data-layer-container')
+    const container = selection.selectAll('.data-layer-container')
       .data([0]);
 
     container.enter()
@@ -175,17 +175,17 @@ export function uiSectionDataLayers(context) {
       .attr('class', 'layer-list layer-list-osm')
       .merge(ul);
 
-    let li = ul.selectAll('.list-item')
+    const li = ul.selectAll('.list-item')
       .data(items);
 
     li.exit()
       .remove();
 
-    let liEnter = li.enter()
+    const liEnter = li.enter()
       .append('li')
       .attr('class', d => `list-item list-item-${d.id}`);
 
-    let labelEnter = liEnter
+    const labelEnter = liEnter
       .append('label')
       .each((d, i, nodes) => {
         d3_select(nodes[i])
@@ -234,11 +234,11 @@ export function uiSectionDataLayers(context) {
     li.exit()
       .remove();
 
-    let liEnter = li.enter()
+    const liEnter = li.enter()
       .append('li')
       .attr('class', d => `list-item list-item-${d.id}`);
 
-    let labelEnter = liEnter
+    const labelEnter = liEnter
       .append('label')
       .attr('class', 'content-label');
 
@@ -288,15 +288,15 @@ export function uiSectionDataLayers(context) {
       .remove();
 
     // Enter
-    let ulEnter = ul.enter()
+    const ulEnter = ul.enter()
       .append('ul')
       .attr('class', 'layer-list layer-list-data');
 
-    let liEnter = ulEnter
+    const liEnter = ulEnter
       .append('li')
       .attr('class', 'list-item-data');
 
-    let labelEnter = liEnter
+    const labelEnter = liEnter
       .append('label')
       .call(uiTooltip(context)
         .title(l10n.t('map_data.layers.custom.tooltip'))
@@ -390,13 +390,13 @@ export function uiSectionDataLayers(context) {
     const HistoryCard = ui.InfoCards.HistoryCard;
     const MeasurementCard = ui.InfoCards.MeasurementCard;
 
-    let panelsListEnter = selection.selectAll('.md-extras-list')
+    const panelsListEnter = selection.selectAll('.md-extras-list')
       .data([0])
       .enter()
       .append('ul')
       .attr('class', 'layer-list md-extras-list');
 
-    let historyPanelLabelEnter = panelsListEnter
+    const historyPanelLabelEnter = panelsListEnter
       .append('li')
       .attr('class', 'history-panel-toggle-item')
       .append('label')
@@ -415,7 +415,7 @@ export function uiSectionDataLayers(context) {
       .append('span')
       .text(l10n.t('map_data.history_panel.title'));
 
-    let measurementPanelLabelEnter = panelsListEnter
+    const measurementPanelLabelEnter = panelsListEnter
       .append('li')
       .attr('class', 'measurement-panel-toggle-item')
       .append('label')

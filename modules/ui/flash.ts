@@ -2,12 +2,12 @@
 import { timeout as d3_timeout } from 'd3-timer';
 
 export function uiFlash(context) {
-    var _flashTimer;
+    let _flashTimer;
 
-    var _duration = 2000;
-    var _iconName = '#rapid-icon-no';
-    var _iconClass = 'disabled';
-    var _label = '';
+    let _duration = 2000;
+    let _iconName = '#rapid-icon-no';
+    let _iconClass = 'disabled';
+    let _label = '';
 
     function flash() {
         if (_flashTimer) {
@@ -21,15 +21,15 @@ export function uiFlash(context) {
             .classed('map-footer-hide', false)
             .classed('map-footer-show', true);
 
-        var content = context.container().select('.flash-wrap').selectAll('.flash-content')
+        let content = context.container().select('.flash-wrap').selectAll('.flash-content')
             .data([0]);
 
         // Enter
-        var contentEnter = content.enter()
+        const contentEnter = content.enter()
             .append('div')
             .attr('class', 'flash-content');
 
-        var iconEnter = contentEnter
+        const iconEnter = contentEnter
             .append('svg')
             .attr('class', 'flash-icon icon')
             .append('g')

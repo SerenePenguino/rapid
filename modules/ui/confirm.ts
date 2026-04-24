@@ -4,12 +4,12 @@ import { uiModal } from './modal';
 
 export function uiConfirm(context, selection) {
   const l10n = context.systems.l10n;
-  let modalSelection = uiModal(selection);
+  const modalSelection = uiModal(selection);
 
   modalSelection.select('.modal')
     .classed('modal-alert', true);
 
-  let section = modalSelection.select('.content');
+  const section = modalSelection.select('.content');
 
   section.append('div')
     .attr('class', 'modal-section header');
@@ -17,7 +17,7 @@ export function uiConfirm(context, selection) {
   section.append('div')
     .attr('class', 'modal-section message-text');
 
-  let buttons = section.append('div')
+  const buttons = section.append('div')
     .attr('class', 'modal-section buttons cf');
 
 

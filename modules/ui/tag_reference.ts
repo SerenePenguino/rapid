@@ -17,7 +17,7 @@ import { uiIcon } from './icon';
 export function uiTagReference(context, what) {
   const l10n = context.systems.l10n;
   const wikibase = context.services[what.qid ? 'wikidata' : 'osmwikibase'];
-  let tagReference = {};
+  const tagReference = {};
 
   let _button = d3_select(null);
   let _body = d3_select(null);
@@ -121,7 +121,7 @@ export function uiTagReference(context, what) {
 
     _button.selectAll('svg.icon use')
       .each((d, i, nodes) => {
-        let iconUse = d3_select(nodes[i]);
+        const iconUse = d3_select(nodes[i]);
         if (iconUse.attr('href') === '#rapid-icon-info') {
           iconUse.attr('href', '#rapid-icon-info-filled');
         }
@@ -143,7 +143,7 @@ export function uiTagReference(context, what) {
 
     _button.selectAll('svg.icon use')
       .each((d, i, nodes) => {
-        let iconUse = d3_select(nodes[i]);
+        const iconUse = d3_select(nodes[i]);
         if (iconUse.attr('href') === '#rapid-icon-info-filled') {
           iconUse.attr('href', '#rapid-icon-info');
         }
@@ -179,7 +179,7 @@ export function uiTagReference(context, what) {
 
 
   tagReference.body = function(selection) {
-    let itemID = what.qid || (what.key + '-' + (what.value || ''));
+    const itemID = what.qid || (what.key + '-' + (what.value || ''));
     _body = selection.selectAll('.tag-reference-body')
       .data([itemID], d => d);
 

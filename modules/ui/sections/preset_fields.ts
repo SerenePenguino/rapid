@@ -14,7 +14,7 @@ export function uiSectionPresetFields(context) {
   const schema = context.systems.schema;
   const scope = schema.getScope('osm');
 
-  let section = uiSection(context, 'preset-fields')
+  const section = uiSection(context, 'preset-fields')
     .label(l10n.t('inspector.fields'))
     .disclosureContent(renderDisclosureContent);
 

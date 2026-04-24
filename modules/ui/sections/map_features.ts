@@ -16,7 +16,7 @@ export function uiSectionMapFeatures(context) {
     let container = selection.selectAll('.layer-feature-list-container')
       .data([0]);
 
-    let containerEnter = container.enter()
+    const containerEnter = container.enter()
       .append('div')
       .attr('class', 'layer-feature-list-container');
 
@@ -24,7 +24,7 @@ export function uiSectionMapFeatures(context) {
       .append('ul')
       .attr('class', 'layer-list layer-feature-list');
 
-    let footer = containerEnter
+    const footer = containerEnter
       .append('div')
       .attr('class', 'feature-list-links section-footer');
 
@@ -66,14 +66,14 @@ export function uiSectionMapFeatures(context) {
       .remove();
 
     // Enter
-    let enter = items.enter()
+    const enter = items.enter()
       .append('li')
       .call(uiTooltip(context)
         .title(d => l10n.t(`filters.${d}.tooltip`))
         .placement('top')
       );
 
-    let label = enter
+    const label = enter
       .append('label');
 
     label

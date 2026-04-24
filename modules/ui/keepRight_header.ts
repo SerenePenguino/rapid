@@ -12,7 +12,7 @@ export function uiKeepRightHeader(context) {
   function issueTitle(d) {
     const { itemType, parentIssueType } = d.props;
     const unknown = l10n.t('inspector.unknown');
-    let replacements = d.props.replacements || {};
+    const replacements = d.props.replacements || {};
     replacements.default = unknown;  // special key `default` works as a fallback string
 
     let title = l10n.t(`QA.keepRight.errorTypes.${itemType}.title`, replacements);

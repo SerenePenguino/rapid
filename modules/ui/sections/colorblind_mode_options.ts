@@ -15,7 +15,7 @@ export function uiSectionColorblindModeOptions(context) {
   const gfx = context.systems.gfx;
 
   const mapDataContainer = gfx.scene.groups.get('basemap');
-  let comboData = [{ title: 'default', value: l10n.t('preferences.colorblind_options.default') }];
+  const comboData = [{ title: 'default', value: l10n.t('preferences.colorblind_options.default') }];
 
   // colorblind filters
   const protanopiaFilter = new PIXI.ColorMatrixFilter();
@@ -57,11 +57,11 @@ export function uiSectionColorblindModeOptions(context) {
 
   const colorblindCombo = uiCombobox(context, 'colorblind-mode-options');
 
-  let _checkboxState = false;
+  const _checkboxState = false;
 
   function renderDisclosureContent(selection) {
     // enter
-    let colorOptionsListEnter = selection.selectAll('.preferences-colorblind-mode-options-list')
+    const colorOptionsListEnter = selection.selectAll('.preferences-colorblind-mode-options-list')
       .data([0])
       .enter()
       .append('div')
@@ -70,7 +70,7 @@ export function uiSectionColorblindModeOptions(context) {
         .title(l10n.tHtml('preferences.colorblind_options.tooltip')));
 
 
-    let pickerCombo = colorOptionsListEnter.append('div');
+    const pickerCombo = colorOptionsListEnter.append('div');
 
     pickerCombo.append('input')
       .attr('class', 'color-select')
@@ -81,7 +81,7 @@ export function uiSectionColorblindModeOptions(context) {
         const element = d3_event.currentTarget;
         const val = element.value;
         if (val in filtersObject && val !== 'Default') {
-          let filterToApply = filtersObject[val];
+          const filterToApply = filtersObject[val];
           mapDataContainer.filters = [filterToApply];
         } else {
           mapDataContainer.filters = [];

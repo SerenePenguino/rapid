@@ -10,7 +10,7 @@ export function operationDowngrade(context, selectedIDs) {
   const schema = context.systems.schema;
 
   let _affectedFeatureCount = 0;
-  let _downgradeType = downgradeTypeForEntityIDs(selectedIDs);
+  const _downgradeType = downgradeTypeForEntityIDs(selectedIDs);
 
 
   function downgradeTypeForEntityIDs(entityIDs) {
@@ -18,7 +18,7 @@ export function operationDowngrade(context, selectedIDs) {
     _affectedFeatureCount = 0;
 
     for (const entityID of entityIDs) {
-      let type = downgradeTypeForEntityID(entityID);
+      const type = downgradeTypeForEntityID(entityID);
       if (type) {
         _affectedFeatureCount += 1;
         if (downgradeType && type !== downgradeType) {
@@ -62,9 +62,9 @@ export function operationDowngrade(context, selectedIDs) {
 
 
   const buildingKeysToRetain = /architect|building|height|layer|nycdoitt:bin|source|type|wheelchair|roof/i;
-  let addressKeysToKeep = ['source'];
+  const addressKeysToKeep = ['source'];
 
-  let operation = function() {
+  const operation = function() {
 
     const combinedAction = (graph) => {
       for (const entityID of selectedIDs) {
@@ -72,7 +72,7 @@ export function operationDowngrade(context, selectedIDs) {
         if (!type) continue;
 
         const tags = { ...graph.entity(entityID).tags };  // shallow copy
-        for (let key in tags) {
+        for (const key in tags) {
           if (type === 'address' && addressKeysToKeep.indexOf(key) !== -1) continue;
           if (type === 'building' && buildingKeysToRetain.test(key)) continue;
           if (type !== 'generic') {

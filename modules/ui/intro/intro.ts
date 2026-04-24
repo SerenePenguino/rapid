@@ -53,8 +53,8 @@ export function uiIntro(context, skipToRapid) {
   const urlhash = context.systems.urlhash;
   const ui = context.systems.ui;
 
-  let _introGraph = {};
-  let _rapidGraph = {};
+  const _introGraph = {};
+  const _rapidGraph = {};
   let _original = {};
   let _resume = {};
   let _progress = [];

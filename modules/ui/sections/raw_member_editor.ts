@@ -123,7 +123,7 @@ export function uiSectionRawMemberEditor(context) {
     const graph = editor.staging.graph;  // the current graph
     const entityID = _entityIDs[0];
     const entity = graph.entity(entityID);
-    let memberships = [];
+    const memberships = [];
 
     entity.members.slice(0, MAX_MEMBERS).forEach((member, index) => {
       memberships.push({
@@ -157,7 +157,7 @@ export function uiSectionRawMemberEditor(context) {
       .each(_unbindCombo)
       .remove();
 
-    let itemsEnter = items.enter()
+    const itemsEnter = items.enter()
       .append('li')
       .attr('class', 'member-row form-field')
       .classed('member-incomplete', d => !d.member);
@@ -166,7 +166,7 @@ export function uiSectionRawMemberEditor(context) {
       .each((d, i, nodes) => {
         const item = d3_select(nodes[i]);
 
-        let label = item
+        const label = item
           .append('label')
           .attr('class', 'field-label')
           .attr('for', d.uid);
@@ -176,7 +176,7 @@ export function uiSectionRawMemberEditor(context) {
             .on('mouseover', () => utilHighlightEntities(context, [d.id], true))
             .on('mouseout', () => utilHighlightEntities(context, [d.id], false));
 
-          let labelLink = label
+          const labelLink = label
             .append('span')
             .attr('class', 'label-text')
             .append('a')
@@ -212,7 +212,7 @@ export function uiSectionRawMemberEditor(context) {
             .on('click', zoomToMember);
 
         } else {   // if the child has not yet loaded
-          let labelText = label
+          const labelText = label
             .append('span')
             .attr('class', 'label-text');
 
@@ -235,7 +235,7 @@ export function uiSectionRawMemberEditor(context) {
         }
       });
 
-    let wrapEnter = itemsEnter
+    const wrapEnter = itemsEnter
       .append('div')
       .attr('class', 'form-field-input-wrap form-field-input-member');
 
@@ -279,7 +279,7 @@ export function uiSectionRawMemberEditor(context) {
         // don't display drag until dragging beyond a distance threshold
         if (!d3_select(this).classed('dragging') && vecLength([dx, dy]) <= 5) return;
 
-        let index = items.nodes().indexOf(this);
+        const index = items.nodes().indexOf(this);
 
         d3_select(this)
           .classed('dragging', true);
@@ -288,7 +288,7 @@ export function uiSectionRawMemberEditor(context) {
 
         selection.selectAll('li.member-row')
           .style('transform', function(d2, index2) {
-            let node = d3_select(this).node();
+            const node = d3_select(this).node();
             if (index === index2) {
               return `translate(${dx}px, ${dy}px)`;
             } else if (index2 > index && y1 > node.offsetTop) {
@@ -308,7 +308,7 @@ export function uiSectionRawMemberEditor(context) {
       .on('end', function(d3_event, d) {
         if (!d3_select(this).classed('dragging')) return;
 
-        let index = items.nodes().indexOf(this);
+        const index = items.nodes().indexOf(this);
 
         d3_select(this)
           .classed('dragging', false);
@@ -342,13 +342,13 @@ export function uiSectionRawMemberEditor(context) {
 
 
   function _bindCombo(d, i, nodes) {
-    let row = d3_select(nodes[i]);
-    let role = row.selectAll('input.member-role');
-    let origValue = role.property('value');
+    const row = d3_select(nodes[i]);
+    const role = row.selectAll('input.member-role');
+    const origValue = role.property('value');
 
     function sort(value, data) {
-      let sameletter = [];
-      let other = [];
+      const sameletter = [];
+      const other = [];
       for (const item of data) {
         if (item.value.substring(0, value.length) === value) {
           sameletter.push(item);

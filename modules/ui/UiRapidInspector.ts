@@ -492,7 +492,7 @@ export class UiRapidInspector {
    * @param  {NodeList}  nodes - the nodes in the selection
    */
   renderChoice(d, i, nodes) {
-    let $choice = select(nodes[i]);
+    const $choice = select(nodes[i]);
 
     const context = this.context;
     const l10n = context.systems.l10n;

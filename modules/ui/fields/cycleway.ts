@@ -10,9 +10,9 @@ export function uiFieldCycleway(context, uifield) {
     const l10n = context.systems.l10n;
     const dispatch = d3_dispatch('change');
 
-    var items = d3_select(null);
-    var wrap = d3_select(null);
-    var _tags;
+    let items = d3_select(null);
+    let wrap = d3_select(null);
+    let _tags;
 
     function cycleway(selection) {
 
@@ -30,7 +30,7 @@ export function uiFieldCycleway(context, uifield) {
             .merge(wrap);
 
 
-        var div = wrap.selectAll('ul')
+        let div = wrap.selectAll('ul')
             .data([0]);
 
         div = div.enter()
@@ -38,12 +38,12 @@ export function uiFieldCycleway(context, uifield) {
             .attr('class', 'rows rows-table')
             .merge(div);
 
-        var keys = ['cycleway:left', 'cycleway:right'];
+        const keys = ['cycleway:left', 'cycleway:right'];
 
         items = div.selectAll('li')
             .data(keys);
 
-        var enter = items.enter()
+        const enter = items.enter()
             .append('li')
             .attr('class', function(d) { return 'labeled-input preset-cycleway-' + stripcolon(d); });
 
@@ -78,22 +78,22 @@ export function uiFieldCycleway(context, uifield) {
 
 
     function change(d3_event, key) {
-        var newValue = context.cleanTagValue(utilGetSetValue(d3_select(this)));
+        let newValue = context.cleanTagValue(utilGetSetValue(d3_select(this)));
 
         // don't override multiple values with blank string
         if (!newValue && (Array.isArray(_tags.cycleway) || Array.isArray(_tags[key]))) return;
 
         if (newValue === 'none' || newValue === '') { newValue = undefined; }
 
-        var otherKey = key === 'cycleway:left' ? 'cycleway:right' : 'cycleway:left';
-        var otherValue = typeof _tags.cycleway === 'string' ? _tags.cycleway : _tags[otherKey];
+        const otherKey = key === 'cycleway:left' ? 'cycleway:right' : 'cycleway:left';
+        let otherValue = typeof _tags.cycleway === 'string' ? _tags.cycleway : _tags[otherKey];
         if (otherValue && Array.isArray(otherValue)) {
             // we must always have an explicit value for comparison
             otherValue = otherValue[0];
         }
         if (otherValue === 'none' || otherValue === '') { otherValue = undefined; }
 
-        var tag;
+        let tag;
 
         // If the left and right tags match, use the cycleway tag to tag both
         // sides the same way
@@ -132,7 +132,7 @@ export function uiFieldCycleway(context, uifield) {
         _tags = tags;
 
         // If cycleway is set, use that instead of individual values
-        var commonValue = typeof tags.cycleway === 'string' && tags.cycleway;
+        const commonValue = typeof tags.cycleway === 'string' && tags.cycleway;
 
         utilGetSetValue(items.selectAll('.preset-input-cycleway'), function(d) {
                 if (commonValue) return commonValue;
@@ -140,7 +140,7 @@ export function uiFieldCycleway(context, uifield) {
             })
             .attr('title', function(d) {
                 if (Array.isArray(tags.cycleway) || Array.isArray(tags[d])) {
-                    var vals = [];
+                    let vals = [];
                     if (Array.isArray(tags.cycleway)) {
                         vals = vals.concat(tags.cycleway);
                     }
@@ -164,7 +164,7 @@ export function uiFieldCycleway(context, uifield) {
 
 
     cycleway.focus = function() {
-        var node = wrap.selectAll('input').node();
+        const node = wrap.selectAll('input').node();
         if (node) node.focus();
     };
 

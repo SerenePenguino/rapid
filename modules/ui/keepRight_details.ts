@@ -19,7 +19,7 @@ export function uiKeepRightDetails(context) {
   function issueDetailHTML(d) {
     const { itemType, parentIssueType } = d.props;
     const unknown = l10n.t('inspector.unknown');
-    let replacements = d.props.replacements || {};  // some replacements are html linkified
+    const replacements = d.props.replacements || {};  // some replacements are html linkified
     replacements.default = unknown;  // special key `default` works as a fallback string
 
     let detail = l10n.t(`QA.keepRight.errorTypes.${itemType}.description`, replacements);

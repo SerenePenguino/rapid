@@ -269,7 +269,7 @@ export function uiPaneHelp(context) {
 
 
   // For each doc section, squash all the subsections into a single markdown document
-  let docs = [];
+  const docs = [];
   for (const [section, subsections] of docSections) {
     const markdown = subsections.reduce((acc, subsection) => {
       const stringID = `help.${section}.${subsection}`;

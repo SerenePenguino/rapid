@@ -22,7 +22,7 @@ export function uiSectionChanges(context) {
     _discardTags = osmScope.discarded;
   }
 
-  let section = uiSection(context, 'changes-list')
+  const section = uiSection(context, 'changes-list')
     .label(() => {
       const summary = editor.difference().summary();
       return l10n.t('inspector.title_count', { title: l10n.t('commit.changes'), count: summary.size });
@@ -36,7 +36,7 @@ export function uiSectionChanges(context) {
     let container = selection.selectAll('.commit-section')
       .data([0]);
 
-    let containerEnter = container.enter()
+    const containerEnter = container.enter()
       .append('div')
       .attr('class', 'commit-section');
 
@@ -51,11 +51,11 @@ export function uiSectionChanges(context) {
     let items = container.select('ul').selectAll('li')
       .data(summary);
 
-    let itemsEnter = items.enter()
+    const itemsEnter = items.enter()
       .append('li')
       .attr('class', 'change-item');
 
-    let buttons = itemsEnter
+    const buttons = itemsEnter
       .append('button')
       .on('mouseover', (e, d) => utilHighlightEntities(context, [d.entity.id], true))
       .on('mouseout', () => utilHighlightEntities(context, false, false))
@@ -107,7 +107,7 @@ export function uiSectionChanges(context) {
     const blob = new Blob([data], {type: 'text/xml;charset=utf-8;'});
     const fileName = 'changes.osc';
 
-    let linkEnter = container.selectAll('.download-changes')
+    const linkEnter = container.selectAll('.download-changes')
       .data([0])
       .enter()
       .append('a')

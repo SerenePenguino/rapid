@@ -27,25 +27,25 @@ export function uiFieldCombo(context, uifield) {
   const dispatch = d3_dispatch('change');
   const presetField = uifield.presetField;
 
-    var _isMulti = (uifield.type === 'multiCombo' || uifield.type === 'manyCombo');
-    var _isNetwork = (uifield.type === 'networkCombo');
-    var _isSemi = (uifield.type === 'semiCombo');
-    var _optarray = presetField.props.options;
-    var _showTagInfoSuggestions = uifield.type !== 'manyCombo' && presetField.props.autoSuggestions !== false;
-    var _allowCustomValues = uifield.type !== 'manyCombo' && presetField.props.customValues !== false;
-    var _snake_case = (presetField.props.snake_case || (presetField.props.snake_case === undefined));
-    var _combobox = uiCombobox(context, 'combo-' + uifield.safeid)
+    const _isMulti = (uifield.type === 'multiCombo' || uifield.type === 'manyCombo');
+    const _isNetwork = (uifield.type === 'networkCombo');
+    const _isSemi = (uifield.type === 'semiCombo');
+    const _optarray = presetField.props.options;
+    const _showTagInfoSuggestions = uifield.type !== 'manyCombo' && presetField.props.autoSuggestions !== false;
+    const _allowCustomValues = uifield.type !== 'manyCombo' && presetField.props.customValues !== false;
+    const _snake_case = (presetField.props.snake_case || (presetField.props.snake_case === undefined));
+    const _combobox = uiCombobox(context, 'combo-' + uifield.safeid)
         .caseSensitive(presetField.props.caseSensitive)
         .minItems(_isMulti || _isSemi ? 1 : 2);
-    var _container = d3_select(null);
-    var _inputWrap = d3_select(null);
-    var _input = d3_select(null);
-    var _comboData = [];
-    var _multiData = [];
-    var _entityIDs = [];
-    var _tags;
-    var _countryCode;
-    var _staticPlaceholder;
+    let _container = d3_select(null);
+    let _inputWrap = d3_select(null);
+    let _input = d3_select(null);
+    let _comboData = [];
+    let _multiData = [];
+    let _entityIDs = [];
+    let _tags;
+    let _countryCode;
+    let _staticPlaceholder;
 
 
     // ensure multiCombo field.key ends with a ':'
@@ -68,7 +68,7 @@ export function uiFieldCombo(context, uifield) {
     function tagValue(dval) {
         dval = clean(dval || '');
 
-        var found = _comboData.find(function(o) {
+        const found = _comboData.find(function(o) {
             return o.key && clean(o.value) === dval;
         });
         if (found) return found.key;
@@ -158,14 +158,14 @@ export function uiFieldCombo(context, uifield) {
           return;
         }
 
-        var fn = _isMulti ? taginfo.multikeys : taginfo.values;
-        var query = (_isMulti ? uifield.key : '') + q;
-        var hasCountryPrefix = _isNetwork && _countryCode && _countryCode.indexOf(q.toLowerCase()) === 0;
+        const fn = _isMulti ? taginfo.multikeys : taginfo.values;
+        let query = (_isMulti ? uifield.key : '') + q;
+        const hasCountryPrefix = _isNetwork && _countryCode && _countryCode.indexOf(q.toLowerCase()) === 0;
         if (hasCountryPrefix) {
             query = _countryCode + ':';
         }
 
-        var params = {
+        const params = {
             debounce: (q !== ''),
             key: uifield.key,
             query: query
@@ -190,7 +190,7 @@ export function uiFieldCombo(context, uifield) {
             });
 
             // don't suggest deprecated tag values
-            var deprecatedValues = schema.getScope('osm').deprecatedValues[uifield.key];
+            const deprecatedValues = schema.getScope('osm').deprecatedValues[uifield.key];
             if (deprecatedValues) {
                 data = data.filter(function(d) {
                     return deprecatedValues.indexOf(d.value) === -1;
@@ -230,11 +230,11 @@ export function uiFieldCombo(context, uifield) {
         if (_isMulti || _isSemi) {
             _staticPlaceholder = uifield.placeholder || l10n.t('inspector.add');
         } else {
-            var vals = values
+            const vals = values
                 .map(function(d) { return d.value; })
                 .filter(function(s) { return s.length < 20; });
 
-            var placeholders = vals.length > 1 ? vals : values.map(function(d) { return d.key; });
+            const placeholders = vals.length > 1 ? vals : values.map(function(d) { return d.key; });
             _staticPlaceholder = uifield.placeholder || placeholders.slice(0, 3).join(', ');
         }
 
@@ -242,7 +242,7 @@ export function uiFieldCombo(context, uifield) {
             _staticPlaceholder += '…';
         }
 
-        var ph;
+        let ph;
         if (!_isMulti && !_isSemi && _tags && Array.isArray(_tags[uifield.key])) {
             ph = l10n.t('inspector.multiple_values');
         } else {
@@ -255,24 +255,24 @@ export function uiFieldCombo(context, uifield) {
 
 
     function change() {
-        var t = {};
-        var val;
+        const t = {};
+        let val;
 
         if (_isMulti || _isSemi) {
             val = tagValue(utilGetSetValue(_input)) || '';
             _container.classed('active', false);
             utilGetSetValue(_input, '');
 
-            var vals = val.split(';').filter(Boolean);
+            const vals = val.split(';').filter(Boolean);
             if (!vals.length) return;
 
             if (_isMulti) {
                 utilArrayUniq(vals).forEach(function(v) {
-                    var key = (uifield.key || '') + v;
+                    let key = (uifield.key || '') + v;
                     if (_tags) {
                         // don't set a multicombo value to 'yes' if it already has a non-'no' value
                         // e.g. `language:de=main`
-                        var old = _tags[key];
+                        const old = _tags[key];
                         if (typeof old === 'string' && old.toLowerCase() !== 'no') return;
                     }
                     key = context.cleanTagKey(key);
@@ -281,7 +281,7 @@ export function uiFieldCombo(context, uifield) {
                 });
 
             } else if (_isSemi) {
-                var arr = _multiData.map(function(d) { return d.key; });
+                let arr = _multiData.map(function(d) { return d.key; });
                 arr = arr.concat(vals);
                 t[uifield.key] = context.cleanTagValue(utilArrayUniq(arr).filter(Boolean).join(';'));
             }
@@ -289,7 +289,7 @@ export function uiFieldCombo(context, uifield) {
             scheduler.setTimeout('ui-combo-focus', function () { _input.node().focus(); }, { ms: 10 });
 
         } else {
-            var rawValue = utilGetSetValue(_input);
+            const rawValue = utilGetSetValue(_input);
 
             // don't override multiple values with blank string
             if (!rawValue && Array.isArray(_tags[uifield.key])) return;
@@ -318,11 +318,11 @@ export function uiFieldCombo(context, uifield) {
         // Don't allow user to remove source of a rapid feature
         if (key === 'source' && _isRapidFeature()) return;
 
-        var t = {};
+        const t = {};
         if (_isMulti) {
             t[d.key] = undefined;
         } else if (_isSemi) {
-            var arr = _multiData.map(function(md) {
+            let arr = _multiData.map(function(md) {
                 return md.key === d.key ? null : md.key;
             }).filter(Boolean);
 
@@ -337,7 +337,7 @@ export function uiFieldCombo(context, uifield) {
         _container = selection.selectAll('.form-field-input-wrap')
             .data([0]);
 
-        var type = (_isMulti || _isSemi) ? 'multicombo': 'combo';
+        const type = (_isMulti || _isSemi) ? 'multicombo': 'combo';
         _container = _container.enter()
             .append('div')
             .attr('class', 'form-field-input-wrap form-field-input-' + type)
@@ -347,7 +347,7 @@ export function uiFieldCombo(context, uifield) {
             _container = _container.selectAll('.chiplist')
                 .data([0]);
 
-            var listClass = 'chiplist';
+            let listClass = 'chiplist';
 
             // Use a separate line for each value in the Destinations and Via fields
             // to mimic highway exit signs
@@ -388,8 +388,8 @@ export function uiFieldCombo(context, uifield) {
             .merge(_input);
 
         if (_isNetwork) {
-            var extent = uifield.entityExtent;
-            var countryCode = extent && iso1A2Code(extent.center());
+            const extent = uifield.entityExtent;
+            const countryCode = extent && iso1A2Code(extent.center());
             _countryCode = countryCode && countryCode.toLowerCase();
         }
 
@@ -422,24 +422,24 @@ export function uiFieldCombo(context, uifield) {
 
     combo.tags = function(tags) {
         _tags = tags;
-        let key = uifield.key;
+        const key = uifield.key;
         let keys = uifield.keys;
 
         if (_isMulti || _isSemi) {
             _multiData = [];
 
-            var maxLength;
+            let maxLength;
 
             if (_isMulti) {
                 // Build _multiData array containing keys already set..
-                for (var k in tags) {
+                for (const k in tags) {
                     if (key && k.indexOf(key) !== 0) continue;
                     if (!key && keys.indexOf(k) === -1) continue;
 
-                    var v = tags[k];
+                    const v = tags[k];
                     if (!v || (typeof v === 'string' && v.toLowerCase() === 'no')) continue;
 
-                    var suffix = key ? k.slice(key.length) : k;
+                    const suffix = key ? k.slice(key.length) : k;
                     _multiData.push({
                         key: k,
                         value: displayValue(suffix),
@@ -459,12 +459,12 @@ export function uiFieldCombo(context, uifield) {
 
             } else if (_isSemi) {
 
-                var allValues = [];
-                var commonValues;
+                let allValues = [];
+                let commonValues;
                 if (Array.isArray(tags[key])) {
 
                     tags[key].forEach(function(tagVal) {
-                        var thisVals = utilArrayUniq((tagVal || '').split(';')).filter(Boolean);
+                        const thisVals = utilArrayUniq((tagVal || '').split(';')).filter(Boolean);
                         allValues = allValues.concat(thisVals);
                         if (!commonValues) {
                             commonValues = thisVals;
@@ -487,7 +487,7 @@ export function uiFieldCombo(context, uifield) {
                     };
                 });
 
-                var currLength = utilUnicodeCharsCount(commonValues.join(';'));
+                const currLength = utilUnicodeCharsCount(commonValues.join(';'));
 
                 // limit the input length to the remaining available characters
                 maxLength = context.maxCharsForTagValue - currLength;
@@ -500,29 +500,29 @@ export function uiFieldCombo(context, uifield) {
             // a negative maxlength doesn't make sense
             maxLength = Math.max(0, maxLength);
 
-            var allowDragAndDrop = _isSemi // only semiCombo values are ordered
+            const allowDragAndDrop = _isSemi // only semiCombo values are ordered
                 && !Array.isArray(tags[key]);
 
             // Exclude existing multikeys from combo options..
-            var available = objectDifference(_comboData, _multiData);
+            const available = objectDifference(_comboData, _multiData);
             _combobox.data(available);
 
             // Hide 'Add' button if this field uses fixed set of
             // options and they're all currently used,
             // or if the field is already at its character limit
-            var hideAdd = (!_allowCustomValues && !available.length) || maxLength <= 0;
+            const hideAdd = (!_allowCustomValues && !available.length) || maxLength <= 0;
             _container.selectAll('.chiplist .input-wrap')
                 .style('display', hideAdd ? 'none' : null);
 
 
             // Render chips
-            var chips = _container.selectAll('.chip')
+            let chips = _container.selectAll('.chip')
                 .data(_multiData);
 
             chips.exit()
                 .remove();
 
-            var enter = chips.enter()
+            const enter = chips.enter()
                 .insert('li', '.input-wrap')
                 .attr('class', 'chip');
 
@@ -566,11 +566,11 @@ export function uiFieldCombo(context, uifield) {
             const isMixed = Array.isArray(v);
             const mixedValues = isMixed && v.map(val => displayValue(val)).filter(Boolean);
 
-            var showsValue = !isMixed && v && !(uifield.type === 'typeCombo' && v === 'yes');
+            const showsValue = !isMixed && v && !(uifield.type === 'typeCombo' && v === 'yes');
             const stringID = `_tagging.presets.fields.${uifield.id}.placeholders.options.${v}`;
-            var isRawValue = showsValue && !l10n.hasTextForStringID(stringID);
-            var isKnownValue = showsValue && !isRawValue;
-            var isReadOnly = !_allowCustomValues || isKnownValue;
+            const isRawValue = showsValue && !l10n.hasTextForStringID(stringID);
+            const isKnownValue = showsValue && !isRawValue;
+            const isReadOnly = !_allowCustomValues || isKnownValue;
 
             utilGetSetValue(_input, !isMixed ? displayValue(v) : '')
                 .classed('raw-value', isRawValue)
@@ -588,7 +588,7 @@ export function uiFieldCombo(context, uifield) {
                         d3_event.preventDefault();
                         d3_event.stopPropagation();
 
-                        var t = {};
+                        const t = {};
                         t[key] = undefined;
                         dispatch.call('change', this, t);
                     }
@@ -598,9 +598,9 @@ export function uiFieldCombo(context, uifield) {
 
 
     function registerDragAndDrop(selection) {
-        let key = uifield.key;
+        const key = uifield.key;
         // allow drag and drop re-ordering of chips
-        var dragOrigin, targetIndex;
+        let dragOrigin, targetIndex;
         selection.call(d3_drag()
             .on('start', function(d3_event) {
                 dragOrigin = {
@@ -610,26 +610,26 @@ export function uiFieldCombo(context, uifield) {
                 targetIndex = null;
             })
             .on('drag', function(d3_event) {
-                var x = d3_event.x - dragOrigin.x,
+                const x = d3_event.x - dragOrigin.x,
                     y = d3_event.y - dragOrigin.y;
 
                 if (!d3_select(this).classed('dragging') &&
                     // don't display drag until dragging beyond a distance threshold
                     Math.sqrt(Math.pow(x, 2) + Math.pow(y, 2)) <= 5) return;
 
-                var index = selection.nodes().indexOf(this);
+                const index = selection.nodes().indexOf(this);
 
                 d3_select(this)
                     .classed('dragging', true);
 
                 targetIndex = null;
-                var targetIndexOffsetTop = null;
-                var draggedTagWidth = d3_select(this).node().offsetWidth;
+                let targetIndexOffsetTop = null;
+                const draggedTagWidth = d3_select(this).node().offsetWidth;
 
                 if (key === 'destination' || key === 'via') { // meaning tags are full width
                     _container.selectAll('.chip')
                         .style('transform', function(d2, index2) {
-                            var node = d3_select(this).node();
+                            const node = d3_select(this).node();
 
                             if (index === index2) {
                                 return 'translate(' + x + 'px, ' + y + 'px)';
@@ -651,7 +651,7 @@ export function uiFieldCombo(context, uifield) {
                 } else {
                     _container.selectAll('.chip')
                         .each(function(d2, index2) {
-                            var node = d3_select(this).node();
+                            const node = d3_select(this).node();
 
                             // check the cursor is in the bounding box
                             if (
@@ -666,7 +666,7 @@ export function uiFieldCombo(context, uifield) {
                             }
                         })
                         .style('transform', function(d2, index2) {
-                            var node = d3_select(this).node();
+                            const node = d3_select(this).node();
 
                             if (index === index2) {
                                 return 'translate(' + x + 'px, ' + y + 'px)';
@@ -688,7 +688,7 @@ export function uiFieldCombo(context, uifield) {
                 if (!d3_select(this).classed('dragging')) {
                     return;
                 }
-                var index = selection.nodes().indexOf(this);
+                const index = selection.nodes().indexOf(this);
 
                 d3_select(this)
                     .classed('dragging', false);
@@ -697,11 +697,11 @@ export function uiFieldCombo(context, uifield) {
                     .style('transform', null);
 
                 if (typeof targetIndex === 'number') {
-                    var element = _multiData[index];
+                    const element = _multiData[index];
                     _multiData.splice(index, 1);
                     _multiData.splice(targetIndex, 0, element);
 
-                    var t = {};
+                    const t = {};
 
                     if (_multiData.length) {
                         t[key] = _multiData.map(function(element) {

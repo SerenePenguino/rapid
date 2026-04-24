@@ -13,7 +13,7 @@ export function uiSectionMapStyleOptions(context) {
 
 
   function renderDisclosureContent(selection) {
-    let container = selection.selectAll('.layer-fill-list')
+    const container = selection.selectAll('.layer-fill-list')
       .data([0]);
 
     container.enter()
@@ -22,7 +22,7 @@ export function uiSectionMapStyleOptions(context) {
       .merge(container)
       .call(drawListItems, map.areaFillOptions, 'radio', 'area_fill', setFill, isActiveFill);
 
-    let container2 = selection.selectAll('.layer-visual-diff-list')
+    const container2 = selection.selectAll('.layer-visual-diff-list')
       .data([0]);
 
     container2.enter()
@@ -42,7 +42,7 @@ export function uiSectionMapStyleOptions(context) {
       .remove();
 
     // Enter
-    let enter = items.enter()
+    const enter = items.enter()
       .append('li')
       .call(uiTooltip(context)
         .title(d => l10n.t(`${name}.${d}.tooltip`))
@@ -54,7 +54,7 @@ export function uiSectionMapStyleOptions(context) {
         .placement('top')
       );
 
-    let label = enter
+    const label = enter
       .append('label');
 
     label

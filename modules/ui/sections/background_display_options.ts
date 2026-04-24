@@ -14,12 +14,12 @@ export function uiSectionBackgroundDisplayOptions(context) {
     .label(l10n.t('background.display_options'))
     .disclosureContent(renderDisclosureContent);
 
-  let _storedOpacity = storage.getItem('background-opacity');
+  const _storedOpacity = storage.getItem('background-opacity');
   const MINVAL = 0;
   const MAXVAL = 3;
   const settings = ['brightness', 'contrast', 'saturation', 'sharpness'];
 
-  let _options = {
+  const _options = {
     brightness: (_storedOpacity !== null ? (+_storedOpacity) : 1),
     contrast: 1,
     saturation: 1,
@@ -50,12 +50,12 @@ export function uiSectionBackgroundDisplayOptions(context) {
     let container = selection.selectAll('.display-options-container')
       .data([0]);
 
-    let containerEnter = container.enter()
+    const containerEnter = container.enter()
       .append('div')
       .attr('class', 'display-options-container controls-list');
 
     // add slider controls
-    let slidersEnter = containerEnter.selectAll('.display-control')
+    const slidersEnter = containerEnter.selectAll('.display-control')
       .data(settings)
       .enter()
       .append('div')
@@ -67,7 +67,7 @@ export function uiSectionBackgroundDisplayOptions(context) {
       .append('span')
       .attr('class', d => `display-option-value display-option-value-${d}`);
 
-    let sildersControlEnter = slidersEnter
+    const sildersControlEnter = slidersEnter
       .append('div')
       .attr('class', 'control-wrap');
 

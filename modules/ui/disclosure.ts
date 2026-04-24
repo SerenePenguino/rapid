@@ -24,7 +24,7 @@ export function uiDisclosure(context, key) {
   let _content = function () {};
 
 
-  let disclosure = function render(selection) {
+  const disclosure = function render(selection) {
     if (_checkPreference) {   // does user's preference override _isExpanded
       const preferExpanded = storage?.getItem(`disclosure.${key}.expanded`) || 'true';
       _isExpanded = (preferExpanded === 'true');
@@ -38,7 +38,7 @@ export function uiDisclosure(context, key) {
       .data([0]);
 
     // enter
-    let hideToggleEnter = hideToggle.enter()
+    const hideToggleEnter = hideToggle.enter()
       .append('a')
       .attr('href', '#')
       .attr('class', `hide-toggle hide-toggle-${key}`)

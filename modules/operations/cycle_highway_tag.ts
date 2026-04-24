@@ -117,7 +117,7 @@ export function operationCycleHighwayTag(context, selectedIDs) {
   }
 
 
-  let operation = function () {
+  const operation = function () {
     if (!_entities.length || !_presetIDs) return;
 
     // Pick the next preset in the cycle...

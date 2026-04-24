@@ -14,19 +14,19 @@ export function uiFieldWikidata(context, uifield) {
     const wikidata = context.services.wikidata;
     const dispatch = d3_dispatch('change');
 
-    var _selection = d3_select(null);
-    var _searchInput = d3_select(null);
-    var _qid = null;
-    var _wikidataEntity = null;
-    var _wikiURL = '';
-    var _entityIDs = [];
+    let _selection = d3_select(null);
+    let _searchInput = d3_select(null);
+    let _qid = null;
+    let _wikidataEntity = null;
+    let _wikiURL = '';
+    let _entityIDs = [];
 
-    var _wikipediaKey = uifield.keys && uifield.keys.find(function(key) {
+    const _wikipediaKey = uifield.keys && uifield.keys.find(function(key) {
         return key.includes('wikipedia');
     });
-    var _hintKey = uifield.key === 'wikidata' ? 'name' : uifield.key.split(':')[0];
+    const _hintKey = uifield.key === 'wikidata' ? 'name' : uifield.key.split(':')[0];
 
-    var combobox = uiCombobox(context, 'combo-' + uifield.safeid)
+    const combobox = uiCombobox(context, 'combo-' + uifield.safeid)
         .caseSensitive(true)
         .minItems(1);
 
@@ -34,7 +34,7 @@ export function uiFieldWikidata(context, uifield) {
     function wiki(selection) {
         _selection = selection;
 
-        var wrap = selection.selectAll('.form-field-input-wrap')
+        let wrap = selection.selectAll('.form-field-input-wrap')
             .data([0]);
 
         wrap = wrap.enter()
@@ -43,7 +43,7 @@ export function uiFieldWikidata(context, uifield) {
             .merge(wrap);
 
 
-        var list = wrap.selectAll('ul')
+        let list = wrap.selectAll('ul')
             .data([0]);
 
         list = list.enter()
@@ -51,10 +51,10 @@ export function uiFieldWikidata(context, uifield) {
             .attr('class', 'rows')
             .merge(list);
 
-        var searchRow = list.selectAll('li.wikidata-search')
+        let searchRow = list.selectAll('li.wikidata-search')
             .data([0]);
 
-        var searchRowEnter = searchRow.enter()
+        const searchRowEnter = searchRow.enter()
             .append('li')
             .attr('class', 'wikidata-search');
 
@@ -65,7 +65,7 @@ export function uiFieldWikidata(context, uifield) {
             .style('flex', '1')
             .call(utilNoAuto)
             .on('focus', function() {
-                var node = d3_select(this).node();
+                const node = d3_select(this).node();
                 node.setSelectionRange(0, node.value.length);
             })
             .on('blur', function() {
@@ -96,13 +96,13 @@ export function uiFieldWikidata(context, uifield) {
 
         _searchInput = searchRow.select('input');
 
-        var wikidataProperties = ['description', 'identifier'];
+        const wikidataProperties = ['description', 'identifier'];
 
-        var items = list.selectAll('li.labeled-input')
+        const items = list.selectAll('li.labeled-input')
             .data(wikidataProperties);
 
         // Enter
-        var enter = items.enter()
+        const enter = items.enter()
             .append('li')
             .attr('class', function(d) { return 'labeled-input preset-wikidata-' + d; });
 
@@ -138,7 +138,7 @@ export function uiFieldWikidata(context, uifield) {
         if (!q && _hintKey) {
             // other tags may be good search terms
             const graph = editor.staging.graph;
-            for (var i in _entityIDs) {
+            for (const i in _entityIDs) {
                 const entity = graph.hasEntity(_entityIDs[i]);
                 if (entity.tags[_hintKey]) {
                     q = entity.tags[_hintKey];
@@ -150,7 +150,7 @@ export function uiFieldWikidata(context, uifield) {
         wikidata.itemsForSearchQuery(q, function(err, data) {
             if (err) return;
 
-            var result = data.map(function(item) {
+            const result = data.map(function(item) {
                 return {
                     id:    item.id,
                     value: item.label + ' (' + item.id + ')',
@@ -250,7 +250,7 @@ export function uiFieldWikidata(context, uifield) {
 
 
     function setLabelForEntity() {
-        var label = '';
+        let label = '';
         if (_wikidataEntity) {
             label = entityPropertyForDisplay(_wikidataEntity, 'labels');
             if (label.length === 0) {
@@ -262,8 +262,8 @@ export function uiFieldWikidata(context, uifield) {
 
 
     wiki.tags = function(tags) {
-        let key = uifield.key;
-        var isMixed = Array.isArray(tags[key]);
+        const key = uifield.key;
+        const isMixed = Array.isArray(tags[key]);
         _searchInput
             .attr('title', isMixed ? tags[key].filter(Boolean).join('\n') : null)
             .attr('placeholder', isMixed ? l10n.t('inspector.multiple_values') : '')
@@ -287,7 +287,7 @@ export function uiFieldWikidata(context, uifield) {
 
             setLabelForEntity();
 
-            var description = entityPropertyForDisplay(entity, 'descriptions');
+            const description = entityPropertyForDisplay(entity, 'descriptions');
 
             _selection.select('button.wiki-link')
                 .classed('disabled', false);
@@ -331,14 +331,14 @@ export function uiFieldWikidata(context, uifield) {
 
     function entityPropertyForDisplay(wikidataEntity, propKey) {
         if (!wikidataEntity[propKey]) return '';
-        var propObj = wikidataEntity[propKey];
-        var langKeys = Object.keys(propObj);
+        const propObj = wikidataEntity[propKey];
+        const langKeys = Object.keys(propObj);
         if (langKeys.length === 0) return '';
         // sorted by priority, since we want to show the user's language first if possible
-        var langs = wikidata.languagesToQuery();
-        for (var i in langs) {
-            var lang = langs[i];
-            var valueObj = propObj[lang];
+        const langs = wikidata.languagesToQuery();
+        for (const i in langs) {
+            const lang = langs[i];
+            const valueObj = propObj[lang];
             if (valueObj && valueObj.value && valueObj.value.length > 0) return valueObj.value;
         }
         // default to any available value

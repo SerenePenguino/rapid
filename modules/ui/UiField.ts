@@ -212,18 +212,18 @@ export class UiField {
       .data([this]);
 
     // Enter
-    let $$container = $container.enter()
+    const $$container = $container.enter()
       .append('div')
       .attr('class', `form-field form-field-${this.safeid}`)
       .classed('nowrap', !this.options.wrap);
 
     if (this.options.wrap) {
-      let $$label = $$container
+      const $$label = $$container
         .append('label')
         .attr('class', 'field-label')
         .attr('for', this.uid);
 
-      let $$text = $$label
+      const $$text = $$label
         .append('span')
         .attr('class', 'label-text');
 
@@ -267,7 +267,7 @@ export class UiField {
 // kind of a convoluted way to do it.. selection.each over one thing that is just `this`? :-/
     $container
       .each((d, i, nodes) => {
-        let $selection = d3_select(nodes[i]);
+        const $selection = d3_select(nodes[i]);
 
         if (!this._internal) {
           this._createField();
@@ -322,8 +322,8 @@ export class UiField {
       .classed('present', this.tagsContainFieldKey());
 
     // show a tip and lock icon if the field is locked
-    let $annotation = $container.selectAll('.field-label .label-textannotation');
-    let $icon = $annotation.selectAll('.icon')
+    const $annotation = $container.selectAll('.field-label .label-textannotation');
+    const $icon = $annotation.selectAll('.icon')
       .data(this._locked ? [0]: []);
 
     $icon.exit()
@@ -378,7 +378,7 @@ export class UiField {
       this._createField();
     }
     if (this.default && this.key && this._tags[this.key] !== this.default) {
-      let tagChange = {};
+      const tagChange = {};
       tagChange[this.key] = this.default;
       this.dispatch.call('change', this, tagChange);
     }

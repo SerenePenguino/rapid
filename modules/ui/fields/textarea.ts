@@ -45,7 +45,7 @@ export function uiFieldTextarea(context, uifield) {
       // don't override multiple values with blank string
       if (!val && Array.isArray(_tags[key])) return;
 
-      let t = {};
+      const t = {};
       t[key] = val || undefined;
       dispatch.call('change', this, t, onInput);
     };

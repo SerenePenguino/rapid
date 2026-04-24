@@ -47,7 +47,7 @@ export function uiSectionPhotoOverlays(context) {
    * Render the overlay list
    */
   function render(selection) {
-    let container = selection.selectAll('.photo-overlay-container')
+    const container = selection.selectAll('.photo-overlay-container')
       .data([0]);
 
     container.enter()
@@ -100,13 +100,13 @@ export function uiSectionPhotoOverlays(context) {
       .attr('class', 'layer-list layer-list-photos')
       .merge(ul);
 
-    let li = ul.selectAll('.list-item-photos')
+    const li = ul.selectAll('.list-item-photos')
       .data(data);
 
     li.exit()
       .remove();
 
-    let liEnter = li.enter()
+    const liEnter = li.enter()
       .append('li')
       .attr('class', d => {
         let classes = `list-item-photos list-item-${d.id}`;
@@ -116,7 +116,7 @@ export function uiSectionPhotoOverlays(context) {
         return classes;
       });
 
-    let labelEnter = liEnter
+    const labelEnter = liEnter
       .append('label')
       .each((d, i, nodes) => {
         const stringID = d.id.replace(/-/g, '_') + '.tooltip';
@@ -167,17 +167,17 @@ export function uiSectionPhotoOverlays(context) {
       .attr('class', 'layer-list layer-list-photo-types')
       .merge(ul);
 
-    let li = ul.selectAll('.list-item-photo-types')
+    const li = ul.selectAll('.list-item-photo-types')
       .data(photos.shouldFilterByPhotoType() ? photoTypes : []);
 
     li.exit()
       .remove();
 
-    let liEnter = li.enter()
+    const liEnter = li.enter()
       .append('li')
       .attr('class', d => `list-item-photo-types list-item-${d}`);
 
-    let labelEnter = liEnter
+    const labelEnter = liEnter
       .append('label')
       .each(function(d) {
         d3_select(this)
@@ -230,11 +230,11 @@ export function uiSectionPhotoOverlays(context) {
     li.exit()
       .remove();
 
-    let liEnter = li.enter()
+    const liEnter = li.enter()
       .append('li')
       .attr('class', 'list-item-date-filter');
 
-    let labelEnter = liEnter
+    const labelEnter = liEnter
       .append('label')
       .each((d, i, nodes) => {
         d3_select(nodes[i])
@@ -258,7 +258,7 @@ export function uiSectionPhotoOverlays(context) {
         utilGetSetValue(d3_select(nodes[i]), photos.dateFilterValue(d) || '');
       })
       .on('change', function(d3_event, d) {
-        let value = utilGetSetValue(d3_select(this)).trim();
+        const value = utilGetSetValue(d3_select(this)).trim();
         photos.setDateFilter(d, value);
         // reload the displayed dates
         li.selectAll('input')

@@ -18,7 +18,7 @@ export function uiPane(context, id) {
 
   let _paneSelection = d3_select(null);
   let _paneTooltip;
-  let pane = { id: id };
+  const pane = { id: id };
 
   pane.label = function(val) {
     if (!arguments.length) return _label;
@@ -112,7 +112,7 @@ export function uiPane(context, id) {
       .attr('class', `fillL map-pane hide ${id}-pane`)
       .attr('pane', id);
 
-    let heading = _paneSelection
+    const heading = _paneSelection
       .append('div')
       .attr('class', 'pane-heading');
 

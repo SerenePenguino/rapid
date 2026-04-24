@@ -30,7 +30,7 @@ export function operationReflect(context, selectedIDs, axis = 'long') {
   const coords = nodes.map(node => node.loc);
 
 
-  let operation = function() {
+  const operation = function() {
     const annotation = operation.annotation();
     const action = actionReflect(selectedIDs, context.viewport)
       .useLongAxis(Boolean(axis === 'long'));

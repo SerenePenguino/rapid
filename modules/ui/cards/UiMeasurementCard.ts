@@ -165,8 +165,8 @@ export class UiMeasurementCard extends AbstractUiCard {
         const allExtent = new Extent();
 
         for (const entity of selected) {
-          let extent = entity.extent(graph);
-          let geojson = geojsonRewind(entity.asGeoJSON(graph), true);  // true = outer ring clockwise (how D3 wants it)
+          const extent = entity.extent(graph);
+          const geojson = geojsonRewind(entity.asGeoJSON(graph), true);  // true = outer ring clockwise (how D3 wants it)
 
           allExtent.extendSelf(extent);
           geometry = entity.geometry(graph);
@@ -217,7 +217,7 @@ export class UiMeasurementCard extends AbstractUiCard {
         .text(heading);
     }
 
-    let $list = $content.append('ul');
+    const $list = $content.append('ul');
     let $item;
 
     if (geometry) {

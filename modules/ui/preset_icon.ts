@@ -228,7 +228,7 @@ export function uiPresetIcon(context) {
       .merge(container)
       .html('');   // Empty out any existing content and rebuild from scratch..
 
-    let p = _preset;
+    const p = _preset;
     let geom = _geometry;
     if (!p || !geom) return;  // nothing to display
 
@@ -238,7 +238,7 @@ export function uiPresetIcon(context) {
     const isCategory = !isMulti && !isPreset;
 
     const tags = isPreset ? p.setTags({}, geom) : {};
-    for (let k in tags) {
+    for (const k in tags) {
       if (tags[k] === '*') {
         tags[k] = 'yes';
       }
@@ -278,7 +278,7 @@ export function uiPresetIcon(context) {
       const isShrunk = isMulti || isCategory || showLine || showRoute;    // make it smaller
       const isRapidIcon = /^rapid-/.test(picon);
 
-      let klass = [];
+      const klass = [];
       if (isRapidIcon) klass.push('rapid-icon');
       if (isShrunk) klass.push('shrunk');
       if (isRaised) klass.push('raised');

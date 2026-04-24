@@ -16,13 +16,13 @@ export function uiSectionPrivacy(context) {
 
   function renderDisclosureContent(selection) {
     // enter
-    let privacyOptionsListEnter = selection.selectAll('.privacy-options-list')
+    const privacyOptionsListEnter = selection.selectAll('.privacy-options-list')
       .data([0])
       .enter()
       .append('ul')
       .attr('class', 'layer-list privacy-options-list');
 
-    let thirdPartyIconsEnter = privacyOptionsListEnter
+    const thirdPartyIconsEnter = privacyOptionsListEnter
       .append('li')
       .attr('class', 'privacy-third-party-icons-item')
       .append('label')

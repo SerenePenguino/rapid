@@ -24,7 +24,7 @@ export function uiSectionRawTagEditor(context, id) {
     { id: 'text', icon: '#fas-i-cursor' }
   ];
 
-  let section = uiSection(context, id)
+  const section = uiSection(context, id)
     .classes('raw-tag-editor')
     .label(() => {
       const count = Object.keys(_tags).filter(Boolean).length;
@@ -61,7 +61,7 @@ export function uiSectionRawTagEditor(context, id) {
     // Otherwise leave their order alone - iD#5857, iD#5927
     const all = Object.keys(_tags).sort();
     const missingKeys = utilArrayDifference(all, _orderedKeys);
-    for (let i in missingKeys) {
+    for (const i in missingKeys) {
       _orderedKeys.push(missingKeys[i]);
     }
 
@@ -315,7 +315,7 @@ export function uiSectionRawTagEditor(context, id) {
 
 
   function rowsToText(rows) {
-    let str = rows
+    const str = rows
       .filter(row => row.key && row.key.trim() !== '')
       .map(row => {
         let rawVal = row.value;
@@ -443,8 +443,8 @@ export function uiSectionRawTagEditor(context, id) {
 
 
     function sort(value, data) {
-      let sameletter = [];
-      let other = [];
+      const sameletter = [];
+      const other = [];
       for (const d of data) {
         if (d.value.substring(0, value.length) === value) {
           sameletter.push(d);
@@ -500,7 +500,7 @@ export function uiSectionRawTagEditor(context, id) {
     _pendingChange[kNew] = vNew;
 
     // update the ordered key index so this row doesn't change position
-    let existingKeyIndex = _orderedKeys.indexOf(kOld);
+    const existingKeyIndex = _orderedKeys.indexOf(kOld);
     if (existingKeyIndex !== -1) {
       _orderedKeys[existingKeyIndex] = kNew;
     }
