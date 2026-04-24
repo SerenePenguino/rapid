@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { afterAll, afterEach, beforeAll, beforeEach, describe, it } from 'bun:test';
 import { assert } from 'chai';
 import fetchMock from 'fetch-mock';

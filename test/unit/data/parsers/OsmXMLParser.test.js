@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { beforeEach, describe, it } from 'bun:test';
 import { assert } from 'chai';
 import { DOMParser } from '@xmldom/xmldom';

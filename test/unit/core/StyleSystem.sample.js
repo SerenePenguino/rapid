@@ -1,3 +1,4 @@
+// @ts-nocheck
 // Sample data for StyleSystem tests
 
 // Initial style data to add

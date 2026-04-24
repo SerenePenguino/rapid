@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { afterAll, beforeAll, beforeEach, describe, it } from 'bun:test';
 import { strict as assert } from 'bun:assert';
 import * as Rapid from '../../../modules/headless';

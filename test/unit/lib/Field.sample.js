@@ -1,3 +1,4 @@
+// @ts-nocheck
 
 export const field1Props = {
   id: 'first',

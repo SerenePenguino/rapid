@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { afterAll, beforeAll, beforeEach, describe, it } from 'bun:test';
 import { assert } from 'chai';
 import { promisify } from 'bun:util';

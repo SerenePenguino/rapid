@@ -1,3 +1,4 @@
+// @ts-nocheck
 // Sample data for NetworkSystem tests
 import geojsonvt from 'geojson-vt';
 import vtpbf from 'vt-pbf';

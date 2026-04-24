@@ -1,3 +1,4 @@
+// @ts-nocheck
 import geojsonvt from 'geojson-vt';
 import vtpbf from 'vt-pbf';
 

@@ -1,3 +1,4 @@
+// @ts-nocheck
 // Sample data for fetch_response tests
 
 export const json5WithComments = `{

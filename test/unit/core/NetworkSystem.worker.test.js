@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { afterEach, describe, it, mock } from 'bun:test';
 import { assert } from 'chai';
 

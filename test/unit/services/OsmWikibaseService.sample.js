@@ -1,3 +1,4 @@
+// @ts-nocheck
 
 export const keyData = {
   pageid: 205725,

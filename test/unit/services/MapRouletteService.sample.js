@@ -1,3 +1,4 @@
+// @ts-nocheck
 /* eslint-disable @stylistic/quotes */
 
 // data near [10°, 0°]

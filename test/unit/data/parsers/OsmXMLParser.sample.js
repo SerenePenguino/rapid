@@ -1,3 +1,4 @@
+// @ts-nocheck
 
 // ----------------------------------------
 // Elements (nodes, ways, relations, map)

@@ -1,3 +1,4 @@
+// @ts-nocheck
 // Sample data for RapidSystem tests
 
 export const gpxWithPoints = `<?xml version="1.0"?>

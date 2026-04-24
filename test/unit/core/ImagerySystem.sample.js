@@ -1,3 +1,4 @@
+// @ts-nocheck
 // Sample data for ImagerySystem tests
 
 export const njPolygon = {

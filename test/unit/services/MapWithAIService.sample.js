@@ -1,3 +1,4 @@
+// @ts-nocheck
 // data near [10°, 0°]
 export const data10 = `
 <?xml version="1.0" encoding="UTF-8"?>

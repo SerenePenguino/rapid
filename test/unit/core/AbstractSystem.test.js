@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { describe, it, mock } from 'bun:test';
 import { assert } from 'chai';
 import * as Rapid from '../../../modules/headless';

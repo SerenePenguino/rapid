@@ -1,3 +1,4 @@
+// @ts-nocheck
 // Some fields
 export const nameProps = { id: 'name', label: 'Name', key: 'name', type: 'text' };
 export const phoneProps = { id: 'phone', label: 'Phone', key: 'phone', type: 'tel' };
