@@ -758,6 +758,8 @@ export class GraphicsSystem extends AbstractSystem {
     }
 
     // Enable debugging tools
+    // this happens for dist compiled code via main_dev or main_prod and typescript can't see past it.
+    // @ts-ignore
     if ((window.Rapid as any).isDebug) {
       // Register Pixi with the pixi-inspector extension if it is installed
       // https://github.com/bfanger/pixi-inspector
