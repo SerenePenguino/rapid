@@ -91,6 +91,7 @@ const rules = {
     '@stylistic/space-unary-ops': 'error',
 
     // TypeScript
+    '@typescript-eslint/ban-ts-comment': 'off', // @TODO migration only
     '@typescript-eslint/array-type': 'off',
     '@typescript-eslint/class-literal-property-style': 'off',
     '@typescript-eslint/no-empty-function': 'off',
