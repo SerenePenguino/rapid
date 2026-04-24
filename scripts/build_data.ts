@@ -105,13 +105,13 @@ async function buildData() {
 //  }
 
   // Start clean
-  await $`rm -rf ./data/languages.json`;
-  await $`rm -rf ./data/territory_languages.json`;
-  await $`rm -rf ./data/l10n/*.en.json`;
-  await $`rm -rf ./data/modules`;
-  await $`rm -rf ./dist/data/**/*.json{,c,5}`;
-  await $`rm -rf ./dist/data/modules`;
-  await $`rm -rf ./svg/fontawesome/*.svg`;
+  await $`rm -rf ./data/languages.json || true`;
+  await $`rm -rf ./data/territory_languages.json || true`;
+  await $`rm -rf ./data/l10n/*.en.json || true`;
+  await $`rm -rf ./data/modules || true`;
+  await $`rm -rf ./dist/data/**/*.json{,c,5} || true`;
+  await $`rm -rf ./dist/data/modules || true`;
+  await $`rm -rf ./svg/fontawesome/*.svg || true`;
 
   // Create target folders if necessary
   await $`mkdir -p ./data/l10n`;
