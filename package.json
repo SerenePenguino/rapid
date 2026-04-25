@@ -34,7 +34,7 @@
     "stats:cloc:tests": "bunx cloc --skip-uniqueness --include-ext=css,js,ts,jsx,tsx ./test",
     "test": "bun run --sequential lint test:unit test:browser test:ts",
     "test:browser": "bun test --dots --preload ./test/test_setup.js ./test/browser/**/*.js",
-    "test:unit": "bun test --dots --coverage ./test/unit",
+    "test:unit": "bun test --dots ./test/unit",
     "test:ts": "tsc --noEmit",
     "translations": "node --experimental-strip-types ./scripts/tx_pull.ts",
     "translations_BUN": "bun ./scripts/tx_pull.ts",

@@ -85,14 +85,14 @@ export interface Service {
  */
 export class Context extends EventEmitter {
   /** Application version string (semver format) */
-  version: string;
+  readonly version: string;
   /** Version number for the privacy/welcome screen */
-  privacyVersion: number;
+  readonly privacyVersion: number;
   /** Version number for the "what's new" screen */
-  whatsNewVersion: number;
+  readonly whatsNewVersion: number;
 
   /** The url for the main rapid.js bundle. */
-  scriptURL: string | null;
+  readonly scriptURL: string | null;
 
   /** Build identifier from CI/CD */
   buildID: string;
@@ -135,40 +135,40 @@ export class Context extends EventEmitter {
   services: Services;
 
   /** Currently active mode */
-  private _currMode: AbstractMode | null;
+  #currMode: AbstractMode | null;
   /** Promise for prepare phase (construct + configure) */
-  private _preparePromise: Promise<void> | null;
+  #preparePromise: Promise<void> | null;
   /** Promise for init phase */
-  private _initPromise: Promise<void> | null;
+  #initPromise: Promise<void> | null;
   /** Promise for start phase */
-  private _startPromise: Promise<void> | null;
+  #startPromise: Promise<void> | null;
   /** Promise for reset */
-  private _resetPromise: Promise<void> | null;
+  #resetPromise: Promise<void> | null;
 
   /** Last pointer device type used */
   lastPointerType: string;
   /** Keybinding manager */
-  private _keybinding: Keybinding;
+  #keybinding: Keybinding;
 
   /** OAuth/preauth credentials */
-  private _preauth: PreauthOptions | null;
+  #preauth: PreauthOptions | null;
   /** API connections for source switcher */
-  private _apiConnections: ApiConnection[] | null;
+  #apiConnections: ApiConnection[] | null;
   /** Pre-configured locale codes */
-  private _prelocale: string | string[] | null;
+  #prelocale: string | string[] | null;
 
   /** Graph snapshot for copy operations */
-  private _copyGraph: Graph | null;
+  #copyGraph: Graph | null;
   /** Entity IDs for paste operations */
-  private _copyIDs: EntityID[];
+  #copyIDs: EntityID[];
   /** Location for paste operations */
-  private _copyLoc: Vec2 | null;
+  #copyLoc: Vec2 | null;
 
   /** Debug visualization flags */
-  private _debugFlags: DebugFlags;
+  #debugFlags: DebugFlags;
 
   /** Whether embedded mode is enabled */
-  private _embed: boolean | null;
+  #embed: boolean | null;
 
 
   /** Check if entity has hidden connections (set during init) */
@@ -219,7 +219,7 @@ export class Context extends EventEmitter {
     // "Modes" are editing tasks that the user are allowed to perform.
     // Each mode is exclusive, i.e. only one mode can be active at a time.
     this.modes = {};
-    this._currMode = null;
+    this.#currMode = null;
 
     // "Behaviors" are groups of event handlers that we can
     // enable and disable depending on what the user is doing.
@@ -229,30 +229,30 @@ export class Context extends EventEmitter {
     this.services = {};
 
 
-    this._preparePromise = null;
-    this._initPromise = null;
-    this._startPromise = null;
-    this._resetPromise = null;
+    this.#preparePromise = null;
+    this.#initPromise = null;
+    this.#startPromise = null;
+    this.#resetPromise = null;
 
     // User interface and keybinding
     // AFAICT `lastPointerType` is just used to localize the intro? for now - instead get this from pixi?
     // this.lastPointerType = () => _uiSystem.lastPointerType;
     this.lastPointerType = 'mouse';
-    this._keybinding = utilKeybinding('context');
-    d3_select(document).call(this._keybinding);
+    this.#keybinding = utilKeybinding('context');
+    d3_select(document).call(this.#keybinding);
 
     // Connection
-    this._preauth = null;
-    this._apiConnections = null;
-    this._prelocale = null;
+    this.#preauth = null;
+    this.#apiConnections = null;
+    this.#prelocale = null;
 
     // Copy/Paste
-    this._copyGraph = null;
-    this._copyIDs = [];
-    this._copyLoc = null;
+    this.#copyGraph = null;
+    this.#copyIDs = [];
+    this.#copyLoc = null;
 
     // Debug
-    this._debugFlags = {
+    this.#debugFlags = {
       tile: false,        // tile boundaries
       label: false,       // label placement
       imagery: false,     // imagery bounding polygons
@@ -262,7 +262,7 @@ export class Context extends EventEmitter {
 
     // Container (a d3 selection)
     this.$container = d3_select(null);
-    this._embed = null;
+    this.#embed = null;
 
     // true/false whether we are in the intro walkthrough
     this.inIntro = false;
@@ -278,7 +278,7 @@ export class Context extends EventEmitter {
    * @return  Promise resolved when all components are constructed and configured
    */
   prepareAsync(): Promise<void> {
-    if (this._preparePromise) return this._preparePromise;
+    if (this.#preparePromise) return this.#preparePromise;
 
     // Construct all the core classes
     for (const [id, System] of systems.available) {
@@ -293,8 +293,8 @@ export class Context extends EventEmitter {
 
     // LocalizationSystem
     const l10n = this.systems.l10n;
-    if (l10n && this._prelocale) {   // set preferred locale codes, if we have them
-      l10n.preferredLocaleCodes = this._prelocale;
+    if (l10n && this.#prelocale) {   // set preferred locale codes, if we have them
+      l10n.preferredLocaleCodes = this.#prelocale;
     }
 
     // FilterSystem
@@ -310,7 +310,7 @@ export class Context extends EventEmitter {
     // MapSystem
     //const map = this.systems.map;
     this.editable = (): boolean => {
-      const mode = this._currMode;
+      const mode = this.#currMode;
       if (!mode || mode.id === 'save') return false;      // don't allow editing during save
       return true;  // map.editableDataEnabled();  // todo: disallow editing if OSM layer is off
     };
@@ -331,7 +331,7 @@ export class Context extends EventEmitter {
       }
     }
 
-    return this._preparePromise = Promise.resolve();
+    return this.#preparePromise = Promise.resolve();
   }
 
 
@@ -344,9 +344,9 @@ export class Context extends EventEmitter {
    * @return  Promise resolved when all components are initialized
    */
   initAsync(): Promise<void> {
-    if (this._initPromise) return this._initPromise;
+    if (this.#initPromise) return this.#initPromise;
 
-    return this._initPromise = this.prepareAsync()
+    return this.#initPromise = this.prepareAsync()
       .then(() => {
         const allSystems = Object.values(this.systems).filter(s => !!s);
         const allServices = Object.values(this.services).filter(s => !!s);
@@ -355,7 +355,7 @@ export class Context extends EventEmitter {
           .then(() => {
             // Setup the osm connection if we have preauth credentials to use
             const osm = this.services.osm as any;
-            return (osm && this._preauth) ? osm.switchAsync(this._preauth) : Promise.resolve();
+            return (osm && this.#preauth) ? osm.switchAsync(this.#preauth) : Promise.resolve();
           });
       })
       .then(() => {});  // void return
@@ -370,9 +370,9 @@ export class Context extends EventEmitter {
    * @return  Promise resolved when Rapid is running
    */
   startAsync(): Promise<void> {
-    if (this._startPromise) return this._startPromise;
+    if (this.#startPromise) return this.#startPromise;
 
-    return this._startPromise = this.initAsync()
+    return this.#startPromise = this.initAsync()
       .then(() => {
         const allSystems = Object.values(this.systems).filter(s => !!s);
         const allServices = Object.values(this.services).filter(s => !!s);
@@ -401,16 +401,16 @@ export class Context extends EventEmitter {
    * @return  Promise resolved when Rapid is finished resetting
    */
   resetAsync(): Promise<void> {
-    if (this._resetPromise) return this._resetPromise;
+    if (this.#resetPromise) return this.#resetPromise;
 
     const allSystems = Object.values(this.systems).filter(s => !!s);
     const allServices = Object.values(this.services).filter(s => !!s);
 
-    return this._resetPromise = Promise.resolve()
+    return this.#resetPromise = Promise.resolve()
       .then(() => Promise.all( allSystems.map(s => s.resetAsync()) ))
       .then(() => Promise.all( allServices.map(s => s.resetAsync()) ))
       .then(() => {})  // void return
-      .finally(() => { this._resetPromise = null; });
+      .finally(() => { this.#resetPromise = null; });
   }
 
 
@@ -421,7 +421,7 @@ export class Context extends EventEmitter {
    * @return  The keybinding manager
    */
   keybinding(): Keybinding {
-    return this._keybinding;
+    return this.#keybinding;
   }
 
 
@@ -431,18 +431,18 @@ export class Context extends EventEmitter {
    * Set this before calling `initAsync()` to use preauth credentials.
    */
   get preauth(): PreauthOptions | null {
-    return this._preauth;
+    return this.#preauth;
   }
   set preauth(options: PreauthOptions | null) {
-    this._preauth = options ? { ...options } : null;  // copy and remember for init time
+    this.#preauth = options ? { ...options } : null;  // copy and remember for init time
   }
 
   /**
    * apiConnections
    * Connection options for the source switcher (optional).
    */
-  get apiConnections(): ApiConnection[] | null     { return this._apiConnections; }
-  set apiConnections(arr: ApiConnection[] | null)  { this._apiConnections = arr; }
+  get apiConnections(): ApiConnection[] | null     { return this.#apiConnections; }
+  set apiConnections(arr: ApiConnection[] | null)  { this.#apiConnections = arr; }
 
 
 // TODO: For now, this must be set before init, and it will be passed
@@ -458,8 +458,8 @@ export class Context extends EventEmitter {
    * Must be set before `initAsync()` is called.
    * @deprecated  Set locale via urlhash param or LocalizationSystem instead
    */
-  get locale(): string | string[] | null     { return this._prelocale; }  // remember for init time
-  set locale(val: string | string[] | null)  { this._prelocale = val; }
+  get locale(): string | string[] | null     { return this.#prelocale; }  // remember for init time
+  set locale(val: string | string[] | null)  { this.#prelocale = val; }
 
 
   /**
@@ -530,7 +530,7 @@ export class Context extends EventEmitter {
 
 
   // String length limits in Unicode characters, not JavaScript UTF-16 code units
-  private _cleanOsmString(val: unknown, maxChars: number): string {
+  #cleanOsmString(val: unknown, maxChars: number): string {
     // be lenient with input
     let str: string;
     if (val === undefined || val === null) {
@@ -557,7 +557,7 @@ export class Context extends EventEmitter {
    * @return  Cleaned string, truncated to max allowed characters
    */
   cleanTagKey(val: unknown): string {
-    return this._cleanOsmString(val, this.maxCharsForTagKey);
+    return this.#cleanOsmString(val, this.maxCharsForTagKey);
   }
 
   /**
@@ -567,7 +567,7 @@ export class Context extends EventEmitter {
    * @return  Cleaned string, truncated to max allowed characters
    */
   cleanTagValue(val: unknown): string {
-    return this._cleanOsmString(val, this.maxCharsForTagValue);
+    return this.#cleanOsmString(val, this.maxCharsForTagValue);
   }
 
   /**
@@ -577,7 +577,7 @@ export class Context extends EventEmitter {
    * @return  Cleaned string, truncated to max allowed characters
    */
   cleanRelationRole(val: unknown): string {
-    return this._cleanOsmString(val, this.maxCharsForRelationRole);
+    return this.#cleanOsmString(val, this.maxCharsForRelationRole);
   }
 
 
@@ -588,7 +588,7 @@ export class Context extends EventEmitter {
    * @readonly
    */
   get mode(): AbstractMode | null {
-    return this._currMode;
+    return this.#currMode;
   }
 
 
@@ -602,7 +602,7 @@ export class Context extends EventEmitter {
    */
   enter(modeOrModeID: AbstractMode | ModeID, options?: object): AbstractMode {
     const gfx = this.systems.gfx;
-    const currMode = this._currMode;
+    const currMode = this.#currMode;
     let newMode: AbstractMode | undefined;
 
     if (typeof modeOrModeID === 'string') {
@@ -622,17 +622,17 @@ export class Context extends EventEmitter {
     }
 
     // Try to enter the new mode, fallback to 'browse' mode
-    this._currMode = newMode!;
-    const didEnter = this._currMode.enter(options);
+    this.#currMode = newMode!;
+    const didEnter = this.#currMode.enter(options);
     if (!didEnter) {
-      this._currMode = this.modes.browse!;
-      this._currMode.enter();
+      this.#currMode = this.modes.browse!;
+      this.#currMode.enter();
     }
-    this.$container.classed(`mode-${this._currMode.id}`, true);
+    this.$container.classed(`mode-${this.#currMode.id}`, true);
 
     gfx?.immediateRedraw();
-    this.emit('modechange', this._currMode);
-    return this._currMode;
+    this.emit('modechange', this.#currMode);
+    return this.#currMode;
   }
 
 
@@ -643,8 +643,8 @@ export class Context extends EventEmitter {
    * @return  The current selected features as a `Map(datumID -> datum)`
    */
   selectedData(): Map<DataID, any> {
-    if (!this._currMode) return new Map();
-    return this._currMode.selectedData || new Map();
+    if (!this.#currMode) return new Map();
+    return this.#currMode.selectedData || new Map();
   }
 
   /**
@@ -653,8 +653,8 @@ export class Context extends EventEmitter {
    * @return  Array of selected entity IDs
    */
   selectedIDs(): DataID[] {
-    if (!this._currMode) return [];
-    return this._currMode.selectedIDs || [];
+    if (!this.#currMode) return [];
+    return this.#currMode.selectedIDs || [];
   }
 
 
@@ -685,26 +685,26 @@ export class Context extends EventEmitter {
    * copyGraph
    * The graph snapshot used for copy/paste operations.
    */
-  get copyGraph(): Graph | null     { return this._copyGraph; }
-  set copyGraph(val: Graph | null)  { this._copyGraph = val; }
+  get copyGraph(): Graph | null     { return this.#copyGraph; }
+  set copyGraph(val: Graph | null)  { this.#copyGraph = val; }
 
   /**
    * copyIDs
    * Entity IDs that have been copied for paste operations.
    * Setting this also captures the current staging graph as `copyGraph`.
    */
-  get copyIDs(): EntityID[] { return this._copyIDs; }
+  get copyIDs(): EntityID[] { return this.#copyIDs; }
   set copyIDs(val: EntityID[]) {
-    this._copyIDs = val;
-    this._copyGraph = this.systems.editor!.staging.graph!;
+    this.#copyIDs = val;
+    this.#copyGraph = this.systems.editor!.staging.graph!;
   }
 
   /**
    * copyLoc
    * The [lon, lat] location where entities were copied from.
    */
-  get copyLoc(): Vec2 | null     { return this._copyLoc; }
-  set copyLoc(val: Vec2 | null)  { this._copyLoc = val; }
+  get copyLoc(): Vec2 | null     { return this.#copyLoc; }
+  set copyLoc(val: Vec2 | null)  { this.#copyLoc = val; }
 
 
   /**
@@ -713,7 +713,7 @@ export class Context extends EventEmitter {
    * @return  Object containing all debug flags
    */
   debugFlags(): DebugFlags {
-    return this._debugFlags;
+    return this.#debugFlags;
   }
 
   /**
@@ -723,7 +723,7 @@ export class Context extends EventEmitter {
    * @return  True if the flag is enabled
    */
   getDebug(flag: string): boolean {
-    return flag ? this._debugFlags[flag] ?? false : false;
+    return flag ? this.#debugFlags[flag] ?? false : false;
   }
 
   /**
@@ -733,7 +733,7 @@ export class Context extends EventEmitter {
    * @param  val   The value to set (defaults to true)
    */
   setDebug(flag: string, val: boolean = true): void {
-    this._debugFlags[flag] = val;
+    this.#debugFlags[flag] = val;
     const gfx = this.systems.gfx;
     if (gfx && gfx.scene) {
       gfx.scene.dirtyScene();
@@ -775,8 +775,8 @@ export class Context extends EventEmitter {
    * @return  The embed value (if no argument), or `this` for chaining
    */
   embed(val?: boolean): boolean | null | this {
-    if (val === undefined) return this._embed;
-    this._embed = val;
+    if (val === undefined) return this.#embed;
+    this.#embed = val;
     return this;
   }
 
