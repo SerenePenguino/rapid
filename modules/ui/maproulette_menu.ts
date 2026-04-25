@@ -60,7 +60,7 @@ export function uiMapRouletteMenu(context) {
       l10n.t('map_data.layers.maproulette.notAnIssue')
     ];
     const buttonHeight = showLabels ? 32 : 34;
-    _menuWidth = showLabels ? 52 + Math.min(120, 6 * Math.max.apply(Math, actionTitles.map(title => title.length))) : 44;
+    _menuWidth = showLabels ? 52 + Math.min(120, 6 * Math.max(...actionTitles.map(title => title.length))) : 44;
     _menuHeight = VERTICAL_PADDING * 2 + 4 * buttonHeight; // 4 actions
     _oldz = viewport.transform.zoom;
 

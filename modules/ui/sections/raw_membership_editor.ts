@@ -46,7 +46,7 @@ export function uiSectionRawMembershipEditor(context) {
             if (d.relation) utilHighlightEntities(context, [d.relation.id], false);
         });
     let _inChange = false;
-    var _entityIDs = [];
+    let _entityIDs = [];
     let _showBlank;
 
     function getSharedParentRelations() {

@@ -115,9 +115,9 @@ export function uiPopover(context, klass) {
         selection.call(popover.destroy, '.popover');
     };
 
-    function setup() {
+    function setup(...args) {
         const anchor = d3_select(this);
-        const animate = _animation.apply(this, arguments);
+        const animate = _animation.apply(this, args);
         let popoverSelection = anchor.selectAll('.popover-' + _id)
             .data([0]);
 
@@ -125,7 +125,7 @@ export function uiPopover(context, klass) {
         const enter = popoverSelection.enter()
             .append('div')
             .attr('class', 'popover popover-' + _id + ' ' + (klass ? klass : ''))
-            .classed('arrowed', _hasArrow.apply(this, arguments));
+            .classed('arrowed', _hasArrow.apply(this, args));
 
         enter
             .append('div')
@@ -142,11 +142,11 @@ export function uiPopover(context, klass) {
             popoverSelection.classed('fade', true);
         }
 
-        const display = _displayType.apply(this, arguments);
+        const display = _displayType.apply(this, args);
 
         if (display === 'hover') {
             let _lastNonMouseEnterTime;
-            anchor.on('pointerenter.popover', function(d3_event) {
+            anchor.on('pointerenter.popover', function(d3_event, ...args) {
 
                 if (d3_event.pointerType) {
                     if (d3_event.pointerType !== 'mouse') {
@@ -166,17 +166,17 @@ export function uiPopover(context, klass) {
                 // don't show if buttons are pressed, e.g. during click and drag of map
                 if (d3_event.buttons !== 0) return;
 
-                show.apply(this, arguments);
+                show.apply(this, [d3_event, ...args]);
             })
-            .on('pointerleave.popover', function() {
-                hide.apply(this, arguments);
+            .on('pointerleave.popover', function(...args) {
+                hide.apply(this, args);
             })
             // show on focus too for better keyboard navigation support
-            .on('focus.popover', function() {
-                show.apply(this, arguments);
+            .on('focus.popover', function(...args) {
+                show.apply(this, args);
             })
-            .on('blur.popover', function() {
-                hide.apply(this, arguments);
+            .on('blur.popover', function(...args) {
+                hide.apply(this, args);
             });
 
         } else if (display === 'clickFocus') {
@@ -194,16 +194,16 @@ export function uiPopover(context, klass) {
             popoverSelection
                 // This attribute lets the popover take focus
                 .attr('tabindex', 0)
-                .on('blur.popover', function() {
+                .on('blur.popover', function(...args) {
                     anchor.each(function() {
-                        hide.apply(this, arguments);
+                        hide.apply(this, args);
                     });
                 });
         }
     }
 
 
-    function show() {
+    function show(...args) {
         const anchor = d3_select(this);
         let popoverSelection = anchor.selectAll('.popover-' + _id);
 
@@ -216,7 +216,7 @@ export function uiPopover(context, klass) {
 
         popoverSelection.classed('in', true);
 
-        const displayType = _displayType.apply(this, arguments);
+        const displayType = _displayType.apply(this, args);
         if (displayType === 'clickFocus') {
             anchor.classed('active', true);
             popoverSelection.node().focus();
@@ -225,32 +225,32 @@ export function uiPopover(context, klass) {
         anchor.each(updateContent);
     }
 
-    function updateContent() {
+    function updateContent(...args) {
         const anchor = d3_select(this);
 
         if (_content) {
             anchor.selectAll('.popover-' + _id + ' > .popover-inner')
-                .call(_content.apply(this, arguments));
+                .call(_content.apply(this, args));
         }
 
-        updatePosition.apply(this, arguments);
+        updatePosition.apply(this, args);
         // hack: update multiple times to fix instances where the absolute offset is
         // set before the dynamic popover size is calculated by the browser
-        updatePosition.apply(this, arguments);
-        updatePosition.apply(this, arguments);
+        updatePosition.apply(this, args);
+        updatePosition.apply(this, args);
     }
 
 
-    function updatePosition() {
+    function updatePosition(...args) {
         const anchor = d3_select(this);
         const popoverSelection = anchor.selectAll('.popover-' + _id);
 
-        const scrollContainer = _scrollContainer && _scrollContainer.apply(this, arguments);
+        const scrollContainer = _scrollContainer && _scrollContainer.apply(this, args);
         const scrollNode = scrollContainer && !scrollContainer.empty() && scrollContainer.node();
         const scrollLeft = scrollNode ? scrollNode.scrollLeft : 0;
         const scrollTop = scrollNode ? scrollNode.scrollTop : 0;
 
-        const placement = _placement.apply(this, arguments);
+        const placement = _placement.apply(this, args);
         popoverSelection
             .classed('left', false)
             .classed('right', false)
@@ -258,7 +258,7 @@ export function uiPopover(context, klass) {
             .classed('bottom', false)
             .classed(placement, true);
 
-        const alignment = _alignment.apply(this, arguments);
+        const alignment = _alignment.apply(this, args);
         let alignFactor = 0.5;
         if (alignment === 'leading') {
             alignFactor = 0;
@@ -340,20 +340,20 @@ export function uiPopover(context, klass) {
     }
 
 
-    function hide() {
+    function hide(...args) {
         const anchor = d3_select(this);
-        if (_displayType.apply(this, arguments) === 'clickFocus') {
+        if (_displayType.apply(this, args) === 'clickFocus') {
             anchor.classed('active', false);
         }
         anchor.selectAll('.popover-' + _id).classed('in', false);
     }
 
 
-    function toggle() {
+    function toggle(...args) {
         if (d3_select(this).select('.popover-' + _id).classed('in')) {
-            hide.apply(this, arguments);
+            hide.apply(this, args);
         } else {
-            show.apply(this, arguments);
+            show.apply(this, args);
         }
     }
 

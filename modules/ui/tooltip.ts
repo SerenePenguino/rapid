@@ -33,10 +33,10 @@ export function uiTooltip(context) {
   };
 
 
-  tooltip.content(function() {
-    const heading = _heading.apply(this, arguments);
-    const text = _title.apply(this, arguments);
-    const shortcut = _shortcut.apply(this, arguments);
+  tooltip.content(function(...args) {
+    const heading = _heading.apply(this, args);
+    const text = _title.apply(this, args);
+    const shortcut = _shortcut.apply(this, args);
 
     return function(selection) {
       const headingWrap = selection

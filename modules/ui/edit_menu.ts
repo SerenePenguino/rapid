@@ -58,7 +58,7 @@ export function uiEditMenu(context) {
     const buttonHeight = showLabels ? 32 : 34;
     if (showLabels) {
       // Get a general idea of the width based on the length of the label
-      _menuWidth = 52 + Math.min(120, 6 * Math.max.apply(Math, ops.map(function(op) {
+      _menuWidth = 52 + Math.min(120, 6 * Math.max(...ops.map((op) => {
         return op.title.length;
       })));
     } else {
