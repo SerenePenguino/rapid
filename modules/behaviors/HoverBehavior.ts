@@ -1,10 +1,10 @@
-import { AbstractBehavior } from './AbstractBehavior.ts';
-import { utilDetect } from '../util/detect.ts';
+import { AbstractBehavior } from './AbstractBehavior';
+import { utilDetect } from '../util/detect';
 
-import type { Context } from '../Context.ts';
-import type { EventData, EventTarget } from './AbstractBehavior.ts';
+import type { Context } from '../Context';
+import type { EventData, EventTarget } from './AbstractBehavior';
 import type { FederatedPointerEvent } from 'pixi.js';
-import type { MapInteractionBehavior } from './MapInteractionBehavior.ts';
+import type { MapInteractionBehavior } from './MapInteractionBehavior';
 
 
 /**

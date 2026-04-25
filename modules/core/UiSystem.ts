@@ -1,8 +1,8 @@
 import { select } from 'd3-selection';
 import { vecAdd } from '@rapid-sdk/math';
 
-import { AbstractSystem } from './AbstractSystem.ts';
-import { utilDetect } from '../util/detect.ts';
+import { AbstractSystem } from './AbstractSystem';
+import { utilDetect } from '../util/detect';
 
 import {
   UiApiStatus, UiDefs, uiEditMenu, uiFlash, UiFullscreen, uiIntro,
@@ -10,7 +10,7 @@ import {
   uiSplash, uiRestore, UiShortcuts, UiSidebar, uiWhatsNew
 } from '../ui/index';
 
-import type { Context } from '../Context.ts';
+import type { Context } from '../Context';
 import type { D3EnterSelection, D3Selection } from 'd3-selection';
 import type { Vec2 } from '@rapid-sdk/math';
 

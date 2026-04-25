@@ -1,13 +1,13 @@
 import type { Viewport } from '@rapid-sdk/math';
 
-import { AbstractPixiLayer } from './AbstractPixiLayer.ts';
-import { PixiFeaturePoint } from './PixiFeaturePoint.ts';
-import { PixiFeaturePolygon } from './PixiFeaturePolygon.ts';
+import { AbstractPixiLayer } from './AbstractPixiLayer';
+import { PixiFeaturePoint } from './PixiFeaturePoint';
+import { PixiFeaturePolygon } from './PixiFeaturePolygon';
 
-import type { GeometryPart } from '../lib/GeometryPart.ts';
-import type { OsmEntity } from '../data/OsmEntity.ts';
-import type { PixiScene } from './PixiScene.ts';
-import type { StyleProps } from '../lib/Style.ts';
+import type { GeometryPart } from '../lib/GeometryPart';
+import type { OsmEntity } from '../data/OsmEntity';
+import type { PixiScene } from './PixiScene';
+import type { StyleProps } from '../lib/Style';
 
 
 /**

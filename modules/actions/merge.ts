@@ -1,11 +1,11 @@
 import { utilArrayGroupBy, utilArrayUniq } from '@rapid-sdk/util';
 
-import type { Action } from './types.ts';
-import type { EntityType } from '../data/types.ts';
-import type { Graph } from '../lib/Graph.ts';
-import type { OsmEntity } from '../data/OsmEntity.ts';
-import type { OsmNode } from '../data/OsmNode.ts';
-import type { OsmWay } from '../data/OsmWay.ts';
+import type { Action } from './types';
+import type { EntityType } from '../data/types';
+import type { Graph } from '../lib/Graph';
+import type { OsmEntity } from '../data/OsmEntity';
+import type { OsmNode } from '../data/OsmNode';
+import type { OsmWay } from '../data/OsmWay';
 
 
 /** Geometry grouping result */

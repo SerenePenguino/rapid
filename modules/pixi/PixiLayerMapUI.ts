@@ -1,9 +1,9 @@
 import * as PIXI from 'pixi.js';
 import { geoMetersToLon, vecEqual, type Viewport, type Vec2 } from '@rapid-sdk/math';
 
-import { AbstractPixiLayer } from './AbstractPixiLayer.ts';
-import { DashLine } from './lib/DashLine.ts';
-import type { PixiScene } from './PixiScene.ts';
+import { AbstractPixiLayer } from './AbstractPixiLayer';
+import { DashLine } from './lib/DashLine';
+import type { PixiScene } from './PixiScene';
 
 
 /**

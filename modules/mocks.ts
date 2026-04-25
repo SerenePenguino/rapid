@@ -1,11 +1,11 @@
 import { select as d3_select } from 'd3-selection';
 import { Viewport } from '@rapid-sdk/math';
-import { AbstractSystem } from './core/AbstractSystem.ts';
+import { AbstractSystem } from './core/AbstractSystem';
 
 import type { TransformProps } from '@rapid-sdk/math';
-import type { Context } from './Context.ts';
-import type { Systems } from './core/types.ts';
-import type { Keybinding } from './util/keybinding.ts';
+import type { Context } from './Context';
+import type { Systems } from './core/types';
+import type { Keybinding } from './util/keybinding';
 
 
 // This file contains minimal mocks useful for testing.

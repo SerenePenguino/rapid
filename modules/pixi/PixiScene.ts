@@ -3,29 +3,29 @@ import { EventEmitter } from 'tseep';
 
 import { PixiLayerBackgroundTiles } from './PixiLayerBackgroundTiles';
 import { PixiLayerCustomData } from './PixiLayerCustomData';
-import { PixiLayerDebug } from './PixiLayerDebug.ts';
-import { PixiLayerEditBlocks } from './PixiLayerEditBlocks.ts';
-import { PixiLayerKartaPhotos } from './PixiLayerKartaPhotos.ts';
-import { PixiLayerKeepRight } from './PixiLayerKeepRight.ts';
+import { PixiLayerDebug } from './PixiLayerDebug';
+import { PixiLayerEditBlocks } from './PixiLayerEditBlocks';
+import { PixiLayerKartaPhotos } from './PixiLayerKartaPhotos';
+import { PixiLayerKeepRight } from './PixiLayerKeepRight';
 import { PixiLayerLabels } from './PixiLayerLabels';
-import { PixiLayerMapillaryDetections } from './PixiLayerMapillaryDetections.ts';
-import { PixiLayerMapillaryPhotos } from './PixiLayerMapillaryPhotos.ts';
-import { PixiLayerMapillarySigns } from './PixiLayerMapillarySigns.ts';
-import { PixiLayerMapRoulette } from './PixiLayerMapRoulette.ts';
-import { PixiLayerMapUI } from './PixiLayerMapUI.ts';
+import { PixiLayerMapillaryDetections } from './PixiLayerMapillaryDetections';
+import { PixiLayerMapillaryPhotos } from './PixiLayerMapillaryPhotos';
+import { PixiLayerMapillarySigns } from './PixiLayerMapillarySigns';
+import { PixiLayerMapRoulette } from './PixiLayerMapRoulette';
+import { PixiLayerMapUI } from './PixiLayerMapUI';
 import { PixiLayerOsm } from './PixiLayerOsm';
-import { PixiLayerOsmNotes } from './PixiLayerOsmNotes.ts';
-import { PixiLayerOsmose } from './PixiLayerOsmose.ts';
+import { PixiLayerOsmNotes } from './PixiLayerOsmNotes';
+import { PixiLayerOsmose } from './PixiLayerOsmose';
 import { PixiLayerRapid } from './PixiLayerRapid';
 import { PixiLayerRapidOverlay } from './PixiLayerRapidOverlay';
-import { PixiLayerStreetsidePhotos } from './PixiLayerStreetsidePhotos.ts';
+import { PixiLayerStreetsidePhotos } from './PixiLayerStreetsidePhotos';
 import { PixiLayerGeoScribble } from './PixiLayerGeoScribble';
-import { utilIterable, type OneOrMore } from '../util/iterable.ts';
+import { utilIterable, type OneOrMore } from '../util/iterable';
 
-import type { AbstractPixiFeature } from './AbstractPixiFeature.ts';
-import type { AbstractPixiLayer } from './AbstractPixiLayer.ts';
-import type { Context } from '../Context.ts';
-import type { GraphicsSystem } from '../core/GraphicsSystem.ts';
+import type { AbstractPixiFeature } from './AbstractPixiFeature';
+import type { AbstractPixiLayer } from './AbstractPixiLayer';
+import type { Context } from '../Context';
+import type { GraphicsSystem } from '../core/GraphicsSystem';
 import type { Viewport } from '@rapid-sdk/math';
 
 

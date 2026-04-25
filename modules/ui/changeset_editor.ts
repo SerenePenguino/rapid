@@ -6,7 +6,7 @@ import { uiIcon } from './icon';
 import { uiCombobox} from './combobox';
 import { UiField } from './UiField';
 import { uiFormFields } from './form_fields';
-import { utilRebind } from '../util/index.ts';
+import { utilRebind } from '../util/index';
 
 
 export function uiChangesetEditor(context) {

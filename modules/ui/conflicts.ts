@@ -3,10 +3,10 @@ import { dispatch as d3_dispatch } from 'd3-dispatch';
 import { select as d3_select } from 'd3-selection';
 import { Extent, numWrap } from '@rapid-sdk/math';
 
-import { JXON } from '../util/jxon.ts';
-import { OsmChangeset } from '../data/OsmChangeset.ts';
+import { JXON } from '../util/jxon';
+import { OsmChangeset } from '../data/OsmChangeset';
 import { uiIcon } from './icon';
-import { utilHighlightEntities, utilKeybinding, utilRebind } from '../util/index.ts';
+import { utilHighlightEntities, utilKeybinding, utilRebind } from '../util/index';
 
 
 export function uiConflicts(context) {

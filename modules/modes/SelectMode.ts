@@ -1,7 +1,7 @@
 import { Extent } from '@rapid-sdk/math';
 
-import { AbstractMode } from './AbstractMode.ts';
-import { AbstractData, GeoJSONData, MarkerData } from '../data/index.ts';
+import { AbstractMode } from './AbstractMode';
+import { AbstractData, GeoJSONData, MarkerData } from '../data/index';
 import { uiOsmoseEditor } from '../ui/osmose_editor';
 import { uiDataEditor } from '../ui/data_editor';
 import { uiDetectionInspector } from '../ui/detection_inspector';
@@ -9,7 +9,7 @@ import { uiKeepRightEditor } from '../ui/keepRight_editor';
 import { uiNoteEditor } from '../ui/note_editor';
 import { uiMapRouletteEditor } from '../ui/maproulette_editor';
 
-import type { Context } from '../Context.ts';
+import type { Context } from '../Context';
 
 const DEBUG = false;
 

@@ -3,13 +3,13 @@ import { dispatch as d3_dispatch } from 'd3-dispatch';
 import { select as d3_select } from 'd3-selection';
 
 import { actionChangePreset } from '../actions/change_preset';
-import { Category, Preset } from '../lib/index.ts';
+import { Category, Preset } from '../lib/index';
 import { operationDelete } from '../operations/delete';
 import { uiIcon } from './icon';
 import { uiPresetIcon } from './preset_icon';
 import { uiTagReference } from './tag_reference';
 import { uiTooltip } from './tooltip';
-import { utilKeybinding, utilNoAuto, utilRebind, utilTotalExtent } from '../util/index.ts';
+import { utilKeybinding, utilNoAuto, utilRebind, utilTotalExtent } from '../util/index';
 
 const MAXSEARCH = 50;   // how many search results to show
 

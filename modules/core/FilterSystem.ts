@@ -1,11 +1,11 @@
 import { /* utilArrayGroupBy,*/ utilArrayUnion } from '@rapid-sdk/util';
 
-import { AbstractSystem } from './AbstractSystem.ts';
-import { utilExtractValues } from '../util/string.ts';
+import { AbstractSystem } from './AbstractSystem';
+import { utilExtractValues } from '../util/string';
 
-import type { Context } from '../Context.ts';
-import type { Graph } from '../lib/Graph.ts';
-import type { OsmEntity, OsmRelation, OsmTags, OsmWay } from '../data/index.ts';
+import type { Context } from '../Context';
+import type { Graph } from '../lib/Graph';
+import type { OsmEntity, OsmRelation, OsmTags, OsmWay } from '../data/index';
 
 
 /** Filter match function signature */

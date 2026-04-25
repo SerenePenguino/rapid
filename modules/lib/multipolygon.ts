@@ -1,11 +1,11 @@
-import { actionReverse } from '../actions/reverse.ts';
+import { actionReverse } from '../actions/reverse';
 
-import { OsmNode } from '../data/OsmNode.ts';
-import { OsmWay } from '../data/OsmWay.ts';
+import { OsmNode } from '../data/OsmNode';
+import { OsmWay } from '../data/OsmWay';
 
-import type { Graph } from './Graph.ts';
-import type { OsmRelationMember } from '../data/types.ts';
-import type { Action } from '../actions/types.ts';
+import type { Graph } from './Graph';
+import type { OsmRelationMember } from '../data/types';
+import type { Action } from '../actions/types';
 
 
 /**

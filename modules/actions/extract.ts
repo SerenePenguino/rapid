@@ -1,8 +1,8 @@
-import { OsmNode } from '../data/OsmNode.ts';
+import { OsmNode } from '../data/OsmNode';
 
-import type { Action } from './types.ts';
-import type { EntityType, OsmRelation, OsmTags, OsmWay } from '../data/types.ts';
-import type { Graph } from '../lib/Graph.ts';
+import type { Action } from './types';
+import type { EntityType, OsmRelation, OsmTags, OsmWay } from '../data/types';
+import type { Graph } from '../lib/Graph';
 import type { Viewport } from '@rapid-sdk/math';
 
 

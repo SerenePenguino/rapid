@@ -1,8 +1,8 @@
-import { PropMatcher } from './PropMatcher.ts';
+import { PropMatcher } from './PropMatcher';
 
-import type { Context } from '../Context.ts';
-import type { PropMatcherProps } from './PropMatcher.ts';
-import type { Variable } from './Variable.ts';
+import type { Context } from '../Context';
+import type { PropMatcherProps } from './PropMatcher';
+import type { Variable } from './Variable';
 
 /**
  * StyleSelector - Matching conditions for applying styles to features.

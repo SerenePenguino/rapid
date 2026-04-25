@@ -2,10 +2,10 @@ import { geoArea as d3_geoArea, geoMercatorRaw as d3_geoMercatorRaw } from 'd3-g
 import { DEG2RAD, RAD2DEG, TAU, geoSphericalDistance } from '@rapid-sdk/math';
 import { utilAesDecrypt, utilQsString, utilStringQs, utilSafeString } from '@rapid-sdk/util';
 
-import { utilDateString } from '../util/date.ts';
+import { utilDateString } from '../util/date';
 
-import type { Context } from '../Context.ts';
-import type { Vec2 } from '../lib/types.ts';
+import type { Context } from '../Context';
+import type { Vec2 } from '../lib/types';
 
 // Cast utilAesDecrypt to allow optional key parameter (matches runtime behavior)
 const aesDecrypt = utilAesDecrypt as (cipherText: string | undefined, key?: number[]) => string;

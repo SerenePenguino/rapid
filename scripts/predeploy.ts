@@ -19,7 +19,7 @@ const buildID  = process.env.BUILD_ID  ?? `local-${buildSHA}`;
 const isDebug = /^(local|main|pull-request)-/.test(buildID);
 const path = `/rapid/${buildID}`;
 
-let file = 'dist/index.html';
+const file = 'dist/index.html';
 
 // If you want to test this script, uncomment these lines to copy 'index.html' instead of modifying it in place.
 // Then run `node scripts/predeploy.ts`

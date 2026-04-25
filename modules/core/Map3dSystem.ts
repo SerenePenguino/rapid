@@ -2,11 +2,11 @@ import { select as d3_select } from 'd3-selection';
 import { RAD2DEG, numWrap, geomPolygonContainsPolygon, vecEqual, Vec2 } from '@rapid-sdk/math';
 import { Color } from 'pixi.js';
 
-import { AbstractSystem } from './AbstractSystem.ts';
-import { utilCmd } from '../util/cmd.ts';
+import { AbstractSystem } from './AbstractSystem';
+import { utilCmd } from '../util/cmd';
 
-import type { Context } from '../Context.ts';
-import type { OsmEntity } from '../data/OsmEntity.ts';
+import type { Context } from '../Context';
+import type { OsmEntity } from '../data/OsmEntity';
 import type {
   Map as MapLibreMap,
   GeoJSONSource,

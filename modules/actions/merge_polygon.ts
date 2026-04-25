@@ -1,15 +1,15 @@
 import { geomPolygonContainsPolygon, Vec2 } from '@rapid-sdk/math';
-import { OsmRelation } from '../data/OsmRelation.ts';
-import { osmJoinWays } from '../lib/multipolygon.ts';
+import { OsmRelation } from '../data/OsmRelation';
+import { osmJoinWays } from '../lib/multipolygon';
 import { utilArrayGroupBy, utilArrayIntersection, utilObjectOmit } from '@rapid-sdk/util';
 
-import type { Action } from './types.ts';
-import type { Graph } from '../lib/Graph.ts';
-import type { JoinedWaySequence } from '../lib/multipolygon.ts';
-import type { OsmEntity } from '../data/OsmEntity.ts';
-import type { OsmNode } from '../data/OsmNode.ts';
-import type { OsmRelationMember } from '../data/OsmRelation.ts';
-import type { OsmWay } from '../data/OsmWay.ts';
+import type { Action } from './types';
+import type { Graph } from '../lib/Graph';
+import type { JoinedWaySequence } from '../lib/multipolygon';
+import type { OsmEntity } from '../data/OsmEntity';
+import type { OsmNode } from '../data/OsmNode';
+import type { OsmRelationMember } from '../data/OsmRelation';
+import type { OsmWay } from '../data/OsmWay';
 
 
 /** Data collected from gathering entities for merging */

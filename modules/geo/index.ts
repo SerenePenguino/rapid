@@ -1,2 +1,2 @@
-export * from './geom.ts';
-export * from './ortho.ts';
+export * from './geom';
+export * from './ortho';

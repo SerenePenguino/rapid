@@ -3,12 +3,12 @@ import { select } from 'd3-selection';
 import { easeCubicInOut } from 'd3-ease';
 import { geoSphericalDistance, numWrap } from '@rapid-sdk/math';
 
-import { ImagerySource } from '../../lib/ImagerySource.ts';
+import { ImagerySource } from '../../lib/ImagerySource';
 import { uiIcon } from '../icon';
 import { uiSettingsCustomBackground } from '../settings/custom_background';
 import { uiSection } from '../section';
 import { uiTooltip } from '../tooltip';
-import { utilCmd } from '../../util/cmd.ts';
+import { utilCmd } from '../../util/cmd';
 
 
 /** uiSectionBackgroundList

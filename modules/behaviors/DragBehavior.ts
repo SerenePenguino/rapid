@@ -1,13 +1,13 @@
 import { select as d3_select } from 'd3-selection';
 import { vecLength } from '@rapid-sdk/math';
 
-import { AbstractBehavior } from './AbstractBehavior.ts';
-import { MarkerData, OsmNode } from '../data/index.ts';
-import { utilDetect } from '../util/detect.ts';
+import { AbstractBehavior } from './AbstractBehavior';
+import { MarkerData, OsmNode } from '../data/index';
+import { utilDetect } from '../util/detect';
 
 import type { FederatedPointerEvent } from 'pixi.js';
-import type { Context } from '../Context.ts';
-import type { EventData, EventTarget } from './AbstractBehavior.ts';
+import type { Context } from '../Context';
+import type { EventData, EventTarget } from './AbstractBehavior';
 
 const NEAR_TOLERANCE = 1;
 const FAR_TOLERANCE = 4;

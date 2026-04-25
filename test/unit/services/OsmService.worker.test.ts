@@ -2,7 +2,7 @@
 import { afterEach, describe, it, mock } from 'bun:test';
 import { assert } from 'chai';
 
-import * as WORKER from '../../../modules/services/OsmService.worker.ts';
+import * as WORKER from '../../../modules/services/OsmService.worker';
 import { n1 as jsonN1, n2 as jsonN2 } from '../data/parsers/OsmJSONParser.sample';
 import { n1 as xmlN1, n2 as xmlN2 } from '../data/parsers/OsmXMLParser.sample';
 

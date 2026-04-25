@@ -1,9 +1,9 @@
 import { numClamp, vecScale } from '@rapid-sdk/math';
-import { AbstractBehavior } from './AbstractBehavior.ts';
+import { AbstractBehavior } from './AbstractBehavior';
 
 import type { FederatedPointerEvent } from 'pixi.js';
 import type { Vec2 } from '@rapid-sdk/math';
-import type { Context } from '../Context.ts';
+import type { Context } from '../Context';
 
 // in milliseconds  (no need to do more than once per frame, 16.7ms = 60fps)
 // We may eventually use requestAnimationFrame or something better to schedule it

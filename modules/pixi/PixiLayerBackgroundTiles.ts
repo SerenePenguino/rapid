@@ -3,10 +3,10 @@ import { interpolateNumber } from 'd3-interpolate';
 import { AdjustmentFilter, ConvolutionFilter } from 'pixi-filters';
 import { Tiler, vecScale } from '@rapid-sdk/math';
 
-import { AbstractPixiLayer } from './AbstractPixiLayer.ts';
-import { ImagerySource } from '../lib/ImagerySource.ts';
+import { AbstractPixiLayer } from './AbstractPixiLayer';
+import { ImagerySource } from '../lib/ImagerySource';
 
-import type { PixiScene } from './PixiScene.ts';
+import type { PixiScene } from './PixiScene';
 import type { Tile, Viewport } from '@rapid-sdk/math';
 
 

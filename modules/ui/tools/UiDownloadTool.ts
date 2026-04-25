@@ -1,8 +1,8 @@
 // @ts-nocheck
 import { selection } from 'd3-selection';
 
-import { JXON } from '../../util/jxon.ts';
-import { OsmChangeset } from '../../data/OsmChangeset.ts';
+import { JXON } from '../../util/jxon';
+import { OsmChangeset } from '../../data/OsmChangeset';
 import { actionDiscardTags } from '../../actions/discard_tags';
 import { uiIcon } from '../icon';
 import { uiTooltip } from '../tooltip';

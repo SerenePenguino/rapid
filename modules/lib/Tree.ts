@@ -1,9 +1,9 @@
 //import RBush from 'rbush';
 
-import { Difference } from './Difference.ts';
+import { Difference } from './Difference';
 
-import type { Graph } from './Graph.ts';
-import type { OsmEntity } from '../data/OsmEntity.ts';
+import type { Graph } from './Graph';
+import type { OsmEntity } from '../data/OsmEntity';
 
 
 /**

@@ -1,10 +1,10 @@
 import { Tiler } from '@rapid-sdk/math';
 import { utilQsString } from '@rapid-sdk/util';
 
-import { AbstractSystem } from '../core/AbstractSystem.ts';
-import { GeoJSONData } from '../data/GeoJSONData.ts';
+import { AbstractSystem } from '../core/AbstractSystem';
+import { GeoJSONData } from '../data/GeoJSONData';
 
-import type { Context } from '../Context.ts';
+import type { Context } from '../Context';
 import type { Tile } from '@rapid-sdk/math';
 
 

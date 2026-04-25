@@ -1,6 +1,6 @@
-import type { Action } from './types.ts';
-import type { Graph } from '../lib/Graph.ts';
-import type { OsmNode, OsmTags, OsmWay } from '../data/types.ts';
+import type { Action } from './types';
+import type { Graph } from '../lib/Graph';
+import type { OsmNode, OsmTags, OsmWay } from '../data/types';
 
 
 /**

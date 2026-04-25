@@ -1,11 +1,11 @@
 import { Tiler } from '@rapid-sdk/math';
 
-import { AbstractSystem } from '../core/AbstractSystem.ts';
-import { MarkerData } from '../data/MarkerData.ts';
-import { utilExtractValues } from '../util/string.ts';
+import { AbstractSystem } from '../core/AbstractSystem';
+import { MarkerData } from '../data/MarkerData';
+import { utilExtractValues } from '../util/string';
 
-import type { Context } from '../Context.ts';
-import type { MarkerProps } from '../data/MarkerData.ts';
+import type { Context } from '../Context';
+import type { MarkerProps } from '../data/MarkerData';
 import type { Tile } from '@rapid-sdk/math';
 
 

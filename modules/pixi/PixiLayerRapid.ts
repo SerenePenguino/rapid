@@ -1,14 +1,14 @@
 import * as PIXI from 'pixi.js';
 
-import { AbstractPixiLayer } from './AbstractPixiLayer.ts';
-import { PixiFeatureLine } from './PixiFeatureLine.ts';
-import { PixiFeaturePoint } from './PixiFeaturePoint.ts';
-import { PixiFeaturePolygon } from './PixiFeaturePolygon.ts';
+import { AbstractPixiLayer } from './AbstractPixiLayer';
+import { PixiFeatureLine } from './PixiFeatureLine';
+import { PixiFeaturePoint } from './PixiFeaturePoint';
+import { PixiFeaturePolygon } from './PixiFeaturePolygon';
 
 import type { Viewport } from '@rapid-sdk/math';
-import type { MatchedStyle } from '../core/StyleSystem.ts';
-import type { PixiScene } from './PixiScene.ts';
-import type { OsmEntity, OsmWay } from '../data/types.ts';
+import type { MatchedStyle } from '../core/StyleSystem';
+import type { PixiScene } from './PixiScene';
+import type { OsmEntity, OsmWay } from '../data/types';
 
 
 /** Minimum zoom level where Rapid data is rendered */

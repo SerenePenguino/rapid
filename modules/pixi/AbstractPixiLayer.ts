@@ -1,9 +1,9 @@
-import { type OneOrMore, utilIterable } from '../util/iterable.ts';
+import { type OneOrMore, utilIterable } from '../util/iterable';
 
-import type { AbstractPixiFeature } from './AbstractPixiFeature.ts';
-import type { Context } from '../Context.ts';
-import type { GraphicsSystem } from '../core/GraphicsSystem.ts';
-import type { PixiScene } from './PixiScene.ts';
+import type { AbstractPixiFeature } from './AbstractPixiFeature';
+import type { Context } from '../Context';
+import type { GraphicsSystem } from '../core/GraphicsSystem';
+import type { PixiScene } from './PixiScene';
 import type { Viewport } from '@rapid-sdk/math';
 
 /**

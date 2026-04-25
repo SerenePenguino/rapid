@@ -1,17 +1,17 @@
 import { Extent } from '@rapid-sdk/math';
 import { utilArrayChunk, utilArrayGroupBy } from '@rapid-sdk/util';
 
-import { AbstractSystem } from './AbstractSystem.ts';
-import { Difference } from '../lib/Difference.ts';
-import { utilExtractValues } from '../util/string.ts';
-import { ValidationCache } from '../lib/ValidationCache.ts';
-import * as Validators from '../validators/index.ts';
+import { AbstractSystem } from './AbstractSystem';
+import { Difference } from '../lib/Difference';
+import { utilExtractValues } from '../util/string';
+import { ValidationCache } from '../lib/ValidationCache';
+import * as Validators from '../validators/index';
 
-import type { Context } from '../Context.ts';
-import type { OsmEntity } from '../data/OsmEntity.ts';
-import type { Graph } from '../lib/Graph.ts';
-import type { ValidationIssue, ValidationSeverity } from '../lib/ValidationIssue.ts';
-import type { ValidatorFactory, ValidatorFunction, ValidatorResult } from '../validators/types.ts';
+import type { Context } from '../Context';
+import type { OsmEntity } from '../data/OsmEntity';
+import type { Graph } from '../lib/Graph';
+import type { ValidationIssue, ValidationSeverity } from '../lib/ValidationIssue';
+import type { ValidatorFactory, ValidatorFunction, ValidatorResult } from '../validators/types';
 
 /** Wait 5 sec before revalidating provisional entities */
 const RETRY = 5000;

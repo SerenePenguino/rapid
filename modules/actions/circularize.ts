@@ -1,11 +1,11 @@
 import { DEG2RAD, vecAngle, vecInterp, vecLength, vecLengthSquare } from '@rapid-sdk/math';
 import { median } from 'd3-array';
-import { OsmNode } from '../data/OsmNode.ts';
+import { OsmNode } from '../data/OsmNode';
 import { utilArrayUniq } from '@rapid-sdk/util';
 
-import type { Action } from './types.ts';
-import type { Graph } from '../lib/Graph.ts';
-import type { OsmWay } from '../data/OsmWay.ts';
+import type { Action } from './types';
+import type { Graph } from '../lib/Graph';
+import type { OsmWay } from '../data/OsmWay';
 import type { Vec2, Viewport } from '@rapid-sdk/math';
 
 

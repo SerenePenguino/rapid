@@ -1,13 +1,13 @@
-import { actionChangeMember } from '../actions/change_member.ts';
-import { actionDeleteMember } from '../actions/delete_member.ts';
-import { ValidationIssue } from '../lib/ValidationIssue.ts';
-import { ValidationFix } from '../lib/ValidationFix.ts';
+import { actionChangeMember } from '../actions/change_member';
+import { actionDeleteMember } from '../actions/delete_member';
+import { ValidationIssue } from '../lib/ValidationIssue';
+import { ValidationFix } from '../lib/ValidationFix';
 
-import type { Context } from '../Context.ts';
+import type { Context } from '../Context';
 import type { D3Selection } from 'd3-selection';
-import type { Graph } from '../lib/Graph.ts';
-import type { IndexedMember, OsmEntity, OsmRelation, OsmWay } from '../data/types.ts';
-import type { ValidatorFunction, ValidatorResult } from './types.ts';
+import type { Graph } from '../lib/Graph';
+import type { IndexedMember, OsmEntity, OsmRelation, OsmWay } from '../data/types';
+import type { ValidatorFunction, ValidatorResult } from './types';
 
 
 /**

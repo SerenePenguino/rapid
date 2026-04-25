@@ -1,16 +1,16 @@
 import { select as d3_select } from 'd3-selection';
 
-import { AbstractMode } from './AbstractMode.ts';
+import { AbstractMode } from './AbstractMode';
 import { uiCommit } from '../ui/commit';
 import { uiConfirm } from '../ui/confirm';
 import { uiConflicts } from '../ui/conflicts';
 import { uiLoading } from '../ui/loading';
 import { uiSuccess } from '../ui/success';
-import { utilKeybinding } from '../util/index.ts';
+import { utilKeybinding } from '../util/index';
 
-import type { Context } from '../Context.ts';
+import type { Context } from '../Context';
 import type { D3Selection, D3EnterSelection } from 'd3-selection';
-import type { Keybinding } from '../util/keybinding.ts';
+import type { Keybinding } from '../util/keybinding';
 
 const DEBUG = false;
 

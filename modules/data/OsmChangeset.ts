@@ -1,7 +1,7 @@
-import { OsmEntity, OsmEntityProps } from './OsmEntity.ts';
-import { GeoJSONObject } from '../lib/types.ts';
+import { OsmEntity, OsmEntityProps } from './OsmEntity';
+import { GeoJSONObject } from '../lib/types';
 
-import type { Context } from '../Context.ts';
+import type { Context } from '../Context';
 
 
 /**

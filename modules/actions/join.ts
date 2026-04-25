@@ -1,13 +1,13 @@
 import { actionDeleteRelation } from './delete_relation';
 import { actionDeleteWay } from './delete_way';
 import { geomPathIntersections } from '@rapid-sdk/math';
-import { osmJoinWays } from '../lib/multipolygon.ts';
+import { osmJoinWays } from '../lib/multipolygon';
 import { utilArrayGroupBy, utilArrayIdentical, utilArrayIntersection } from '@rapid-sdk/util';
 
-import type { Action } from './types.ts';
-import type { EntityType, OsmNode, OsmRelation, OsmTags, OsmWay } from '../data/types.ts';
-import type { Graph } from '../lib/Graph.ts';
-import type { JoinedWaysResult } from '../lib/multipolygon.ts';
+import type { Action } from './types';
+import type { EntityType, OsmNode, OsmRelation, OsmTags, OsmWay } from '../data/types';
+import type { Graph } from '../lib/Graph';
+import type { JoinedWaysResult } from '../lib/multipolygon';
 import type { Vec2 } from '@rapid-sdk/math';
 
 

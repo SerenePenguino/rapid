@@ -1,10 +1,10 @@
-import { AbstractSystem } from '../core/AbstractSystem.ts';
-import { RapidDataset } from '../lib/RapidDataset.ts';
-import { utilFetchResponse } from '../util/fetch_response.ts';
+import { AbstractSystem } from '../core/AbstractSystem';
+import { RapidDataset } from '../lib/RapidDataset';
+import { utilFetchResponse } from '../util/fetch_response';
 
-import type { Context } from '../Context.ts';
-import type { GeoJSONData } from '../data/GeoJSONData.ts';
-import type { VectorTileService } from './VectorTileService.ts';
+import type { Context } from '../Context';
+import type { GeoJSONData } from '../data/GeoJSONData';
+import type { VectorTileService } from './VectorTileService';
 
 /** Base URL for Overture PMTiles hosted on S3 */
 const PMTILES_ROOT_URL = 'https://overturemaps-tiles-us-west-2-beta.s3.us-west-2.amazonaws.com/';

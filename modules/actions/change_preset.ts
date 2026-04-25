@@ -1,9 +1,9 @@
 import { actionSyncCrossingTags } from './sync_crossing_tags';
 
-import type { Action } from './types.ts';
-import type { Graph } from '../lib/Graph.ts';
-import type { OsmEntity } from '../data/OsmEntity.ts';
-import type { Preset } from '../lib/Preset.ts';
+import type { Action } from './types';
+import type { Graph } from '../lib/Graph';
+import type { OsmEntity } from '../data/OsmEntity';
+import type { Preset } from '../lib/Preset';
 
 
 /**

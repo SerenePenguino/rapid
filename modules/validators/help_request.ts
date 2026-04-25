@@ -1,10 +1,10 @@
-import { ValidationIssue } from '../lib/ValidationIssue.ts';
-import { ValidationFix } from '../lib/ValidationFix.ts';
+import { ValidationIssue } from '../lib/ValidationIssue';
+import { ValidationFix } from '../lib/ValidationFix';
 
-import type { Context } from '../Context.ts';
+import type { Context } from '../Context';
 import type { D3Selection } from 'd3-selection';
-import type { OsmEntity } from '../data/OsmEntity.ts';
-import type { ValidatorFunction, ValidatorResult } from './types.ts';
+import type { OsmEntity } from '../data/OsmEntity';
+import type { ValidatorFunction, ValidatorResult } from './types';
 
 
 /**

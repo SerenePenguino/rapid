@@ -3,7 +3,7 @@ import { dispatch as d3_dispatch } from 'd3-dispatch';
 
 import { uiIcon } from './icon';
 import { uiToggle } from './toggle';
-import { utilFunctor, utilRebind } from '../util/index.ts';
+import { utilFunctor, utilRebind } from '../util/index';
 
 
 // A Disclosure consists of a toggleable Label and Content

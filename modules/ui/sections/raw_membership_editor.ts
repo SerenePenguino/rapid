@@ -6,12 +6,12 @@ import { actionAddEntity } from '../../actions/add_entity';
 import { actionAddMember } from '../../actions/add_member';
 import { actionChangeMember } from '../../actions/change_member';
 import { actionDeleteMembers } from '../../actions/delete_members';
-import { OsmEntity, OsmRelation } from '../../data/index.ts';
+import { OsmEntity, OsmRelation } from '../../data/index';
 import { uiIcon } from '../icon';
 import { uiCombobox } from '../combobox';
 import { uiSection } from '../section';
 import { uiTooltip } from '../tooltip';
-import { utilNoAuto, utilIsColorValid, utilHighlightEntities } from '../../util/util.ts';
+import { utilNoAuto, utilIsColorValid, utilHighlightEntities } from '../../util/util';
 
 const MAX_MEMBERSHIPS = 1000;
 

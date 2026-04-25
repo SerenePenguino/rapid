@@ -2,9 +2,9 @@
 import { selection } from 'd3-selection';
 
 import { AbstractUiCard } from './AbstractUiCard';
-import { MarkerData } from '../../data/MarkerData.ts';
+import { MarkerData } from '../../data/MarkerData';
 import { uiIcon } from '../icon';
-import { utilCmd } from '../../util/cmd.ts';
+import { utilCmd } from '../../util/cmd';
 
 
 /**

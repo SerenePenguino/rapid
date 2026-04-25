@@ -2,7 +2,7 @@
 import { select as d3_select } from 'd3-selection';
 
 import { uiDisclosure } from './disclosure';
-import { utilFunctor } from '../util/util.ts';
+import { utilFunctor } from '../util/util';
 
 
 // A Section is a box of content.

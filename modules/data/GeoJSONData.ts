@@ -1,7 +1,7 @@
-import { AbstractData, AbstractDataProps } from './AbstractData.ts';
+import { AbstractData, AbstractDataProps } from './AbstractData';
 
-import type { Context } from '../Context.ts';
-import type { GeoJSONObject } from '../lib/types.ts';
+import type { Context } from '../Context';
+import type { GeoJSONObject } from '../lib/types';
 
 
 /**

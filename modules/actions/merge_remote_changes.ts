@@ -1,13 +1,13 @@
 import { actionDeleteMultiple } from './delete_multiple';
-import { createOsmEntity } from '../data/index.ts';
+import { createOsmEntity } from '../data/index';
 import deepEqual from 'fast-deep-equal';
 import { diff3Merge, MergeRegion } from 'node-diff3';
 import { utilArrayUnion, utilArrayUniq } from '@rapid-sdk/util';
 import { vecEqual } from '@rapid-sdk/math';
 
-import type { Action } from './types.ts';
-import type { Graph } from '../lib/Graph.ts';
-import type { OsmEntity, OsmNode, OsmRelation, OsmTags, OsmWay } from '../data/types.ts';
+import type { Action } from './types';
+import type { Graph } from '../lib/Graph';
+import type { OsmEntity, OsmNode, OsmRelation, OsmTags, OsmWay } from '../data/types';
 
 
 /** Options for merge remote changes action */

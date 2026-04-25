@@ -3,9 +3,9 @@ import { dispatch as d3_dispatch } from 'd3-dispatch';
 import { utilArrayIdentical, utilCleanTags } from '@rapid-sdk/util';
 import deepEqual from 'fast-deep-equal';
 
-import { actionChangeTags, actionSyncCrossingTags } from '../actions/index.ts';
+import { actionChangeTags, actionSyncCrossingTags } from '../actions/index';
 import { uiIcon } from './icon';
-import { utilRebind } from '../util/rebind.ts';
+import { utilRebind } from '../util/rebind';
 
 import { uiSectionEntityIssues } from './sections/entity_issues';
 import { uiSectionFeatureType } from './sections/feature_type';

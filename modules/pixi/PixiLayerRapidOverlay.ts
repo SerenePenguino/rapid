@@ -1,9 +1,9 @@
 import * as PIXI from 'pixi.js';
 
-import { AbstractPixiLayer } from './AbstractPixiLayer.ts';
+import { AbstractPixiLayer } from './AbstractPixiLayer';
 
 import type { Viewport } from '@rapid-sdk/math';
-import type { PixiScene } from './PixiScene.ts';
+import type { PixiScene } from './PixiScene';
 
 
 /**

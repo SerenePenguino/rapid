@@ -4,7 +4,7 @@ import { geoSphericalDistance } from '@rapid-sdk/math';
 
 import { uiIcon } from '../icon';
 import { uiSection } from '../section';
-import { utilHighlightEntities } from '../../util/util.ts';
+import { utilHighlightEntities } from '../../util/util';
 
 const MAX_ISSUES = 1000;
 

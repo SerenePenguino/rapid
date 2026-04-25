@@ -1,19 +1,19 @@
 import { geoMetersToOffset, geoOffsetToMeters } from '@rapid-sdk/math';
 import whichPolygon from 'which-polygon';
 
-import { AbstractSystem } from './AbstractSystem.ts';
+import { AbstractSystem } from './AbstractSystem';
 import {
   ImagerySource, ImagerySourceBing, ImagerySourceCustom,
   ImagerySourceEsri, ImagerySourceEsriWayback, ImagerySourceNone
-} from '../lib/ImagerySource.ts';
-import { utilExtractValues, utilWildcardDelete } from '../util/string.ts';
-import { utilIterable } from '../util/iterable.ts';
+} from '../lib/ImagerySource';
+import { utilExtractValues, utilWildcardDelete } from '../util/string';
+import { utilIterable } from '../util/iterable';
 
-import type { Context } from '../Context.ts';
-import type { ImagerySourceProps } from '../lib/ImagerySource.ts';
-import type { OneOrMore } from '../util/iterable.ts';
-import type { PixiLayerBackgroundTiles } from '../pixi/PixiLayerBackgroundTiles.ts';
-import type { Vec2, Vec4 } from '../data/types.ts';
+import type { Context } from '../Context';
+import type { ImagerySourceProps } from '../lib/ImagerySource';
+import type { OneOrMore } from '../util/iterable';
+import type { PixiLayerBackgroundTiles } from '../pixi/PixiLayerBackgroundTiles';
+import type { Vec2, Vec4 } from '../data/types';
 
 
 /**

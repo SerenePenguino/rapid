@@ -3,10 +3,10 @@ import { selection, select } from 'd3-selection';
 import { Extent, geoSphericalDistance } from '@rapid-sdk/math';
 import * as sexagesimal from '@mapbox/sexagesimal';
 
-import { Graph } from '../lib/Graph.ts';
-import { createOsmEntity } from '../data/index.ts';
+import { Graph } from '../lib/Graph';
+import { createOsmEntity } from '../data/index';
 import { uiIcon } from './icon';
-import { utilCmd, utilHighlightEntities, utilIsColorValid, utilNoAuto } from '../util/index.ts';
+import { utilCmd, utilHighlightEntities, utilIsColorValid, utilNoAuto } from '../util/index';
 
 
 /**

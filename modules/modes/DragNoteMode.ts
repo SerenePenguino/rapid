@@ -1,10 +1,10 @@
 import { vecAdd, vecRotate, vecSubtract } from '@rapid-sdk/math';
 
-import { AbstractMode } from './AbstractMode.ts';
+import { AbstractMode } from './AbstractMode';
 
-import type { Context } from '../Context.ts';
-import type { EventData } from '../behaviors/AbstractBehavior.ts';
-import type { MarkerData } from '../data/MarkerData.ts';
+import type { Context } from '../Context';
+import type { EventData } from '../behaviors/AbstractBehavior';
+import type { MarkerData } from '../data/MarkerData';
 import type { Vec2 } from '@rapid-sdk/math';
 
 /** Options for entering DragNoteMode */

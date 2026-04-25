@@ -7,7 +7,7 @@ import { iso1A2Code } from '@rapideditor/country-coder';
 
 import { geoChooseEdge } from '../../geo/geom';
 import { uiCombobox } from '../combobox';
-import { utilGetSetValue, utilNoAuto, utilRebind } from '../../util/index.ts';
+import { utilGetSetValue, utilNoAuto, utilRebind } from '../../util/index';
 
 
 export function uiFieldAddress(context, uifield) {

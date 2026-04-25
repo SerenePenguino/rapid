@@ -1,5 +1,5 @@
-import { coreListeners } from './core/index.worker.ts';
-import { serviceListeners } from './services/index.worker.ts';
+import { coreListeners } from './core/index.worker';
+import { serviceListeners } from './services/index.worker';
 
 /**
  * Rapid Web Worker entry point.

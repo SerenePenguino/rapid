@@ -1,9 +1,9 @@
-import { OsmNode, OsmRelation, OsmWay } from '../data/index.ts';
+import { OsmNode, OsmRelation, OsmWay } from '../data/index';
 import { Vec2, vecInterp } from '@rapid-sdk/math';
 
-import type { Action } from './types.ts';
-import type { Graph } from '../lib/Graph.ts';
-import type { OsmEntity, OsmRelationMember, OsmTags } from '../data/types.ts';
+import type { Action } from './types';
+import type { Graph } from '../lib/Graph';
+import type { OsmEntity, OsmRelationMember, OsmTags } from '../data/types';
 
 
 /** Result of finding a connection point on target way */

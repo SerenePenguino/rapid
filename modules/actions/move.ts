@@ -1,12 +1,12 @@
-import { geoChooseEdge } from '../geo/geom.ts';
+import { geoChooseEdge } from '../geo/geom';
 import { geomPathIntersections, geomPathLength, vecAdd, vecAngle, vecEqual, vecInterp, vecSubtract } from '@rapid-sdk/math';
-import { OsmNode } from '../data/OsmNode.ts';
+import { OsmNode } from '../data/OsmNode';
 import { utilArrayIntersection } from '@rapid-sdk/util';
 
-import type { Action } from './types.ts';
-import type { ChooseEdgeResult } from '../geo/geom.ts';
-import type { Graph } from '../lib/Graph.ts';
-import type { OsmRelation, OsmWay } from '../data/types.ts';
+import type { Action } from './types';
+import type { ChooseEdgeResult } from '../geo/geom';
+import type { Graph } from '../lib/Graph';
+import type { OsmRelation, OsmWay } from '../data/types';
 import type { Vec2, Viewport } from '@rapid-sdk/math';
 
 

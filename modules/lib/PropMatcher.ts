@@ -1,6 +1,6 @@
-import { isVarRef, resolveVarRef } from './Variable.ts';
+import { isVarRef, resolveVarRef } from './Variable';
 
-import type { Variable } from './Variable.ts';
+import type { Variable } from './Variable';
 
 /**
  * PropMatcher - A declarative property matcher for comparing object properties.

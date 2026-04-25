@@ -5,7 +5,7 @@ import { resolveStrings } from 'osm-community-index';
 
 import { uiIcon } from './icon';
 import { uiDisclosure } from '../ui/disclosure';
-import { utilRebind } from '../util/rebind.ts';
+import { utilRebind } from '../util/rebind';
 
 
 let _oci = null;

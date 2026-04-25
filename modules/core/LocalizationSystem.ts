@@ -1,14 +1,14 @@
 import { numClamp, numWrap } from '@rapid-sdk/math';
 
-import { AbstractSystem } from './AbstractSystem.ts';
-import { utilDate } from '../util/date.ts';
-import { utilDetect } from '../util/detect.ts';
-import { utilExtractValues } from '../util/string.ts';
+import { AbstractSystem } from './AbstractSystem';
+import { utilDate } from '../util/date';
+import { utilDetect } from '../util/detect';
+import { utilExtractValues } from '../util/string';
 
 import type { D3Selection } from 'd3-selection';
-import type { Context } from '../Context.ts';
-import type { Graph } from '../lib/Graph.ts';
-import type { OsmEntity, OsmTags, Vec2 } from '../data/index.ts';
+import type { Context } from '../Context';
+import type { Graph } from '../lib/Graph';
+import type { OsmEntity, OsmTags, Vec2 } from '../data/index';
 
 
 /** Information about a language */

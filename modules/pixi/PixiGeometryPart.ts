@@ -1,8 +1,8 @@
 import { Extent } from '@rapid-sdk/math';
-import { GeometryPart } from '../lib/GeometryPart.ts';
+import { GeometryPart } from '../lib/GeometryPart';
 
-import type { Context } from '../Context.ts';
-import type { GeometryPartWorldData, SingularGeometry, SingularGeometryType, SSRData } from '../lib/types.ts';
+import type { Context } from '../Context';
+import type { GeometryPartWorldData, SingularGeometry, SingularGeometryType, SSRData } from '../lib/types';
 import type { Viewport, Vec2 } from '@rapid-sdk/math';
 
 

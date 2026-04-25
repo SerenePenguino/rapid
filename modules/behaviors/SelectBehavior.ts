@@ -1,15 +1,15 @@
 import { vecLength } from '@rapid-sdk/math';
 
-import { AbstractBehavior } from './AbstractBehavior.ts';
-import { MapInteractionBehavior } from './MapInteractionBehavior.ts';
-import { GeoJSONData, MarkerData, OsmEntity, OsmNode, OsmWay } from '../data/index.ts';
-import { actionAddMidpoint } from '../actions/add_midpoint.ts';
+import { AbstractBehavior } from './AbstractBehavior';
+import { MapInteractionBehavior } from './MapInteractionBehavior';
+import { GeoJSONData, MarkerData, OsmEntity, OsmNode, OsmWay } from '../data/index';
+import { actionAddMidpoint } from '../actions/add_midpoint';
 import { geoChooseEdge } from '../geo/geom';
-import { utilDetect } from '../util/detect.ts';
+import { utilDetect } from '../util/detect';
 
-import type { EventData } from './AbstractBehavior.ts';
+import type { EventData } from './AbstractBehavior';
 import type { FederatedPointerEvent } from 'pixi.js';
-import type { Context } from '../Context.ts';
+import type { Context } from '../Context';
 
 const NEAR_TOLERANCE = 4;
 const FAR_TOLERANCE = 12;

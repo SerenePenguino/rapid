@@ -1,13 +1,13 @@
-import { AbstractMode } from './AbstractMode.ts';
-import { actionAddEntity } from '../actions/add_entity.ts';
-import { actionChangeTags } from '../actions/change_tags.ts';
-import { actionAddMidpoint } from '../actions/add_midpoint.ts';
+import { AbstractMode } from './AbstractMode';
+import { actionAddEntity } from '../actions/add_entity';
+import { actionChangeTags } from '../actions/change_tags';
+import { actionAddMidpoint } from '../actions/add_midpoint';
 import { geoChooseEdge } from '../geo/geom';
-import { OsmNode } from '../data/OsmNode.ts';
+import { OsmNode } from '../data/OsmNode';
 
-import type { Context } from '../Context.ts';
-import type { EventData } from '../behaviors/AbstractBehavior.ts';
-import type { OsmTags, OsmWay } from '../data/types.ts';
+import type { Context } from '../Context';
+import type { EventData } from '../behaviors/AbstractBehavior';
+import type { OsmTags, OsmWay } from '../data/types';
 import type { Vec2 } from '@rapid-sdk/math';
 
 const DEBUG = false;

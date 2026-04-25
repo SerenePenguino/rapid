@@ -1,21 +1,21 @@
 import { utilArrayUniq } from '@rapid-sdk/util';
 import MiniSearch from 'minisearch';
 
-import { AbstractSystem } from './AbstractSystem.ts';
-import { Category, Field, Preset, Ruleset, Variable } from '../lib/index.ts';
-import { utilIterable } from '../util/iterable.ts';
-import { utilExtractValues, utilWildcardDelete } from '../util/string.ts';
+import { AbstractSystem } from './AbstractSystem';
+import { Category, Field, Preset, Ruleset, Variable } from '../lib/index';
+import { utilIterable } from '../util/iterable';
+import { utilExtractValues, utilWildcardDelete } from '../util/string';
 
-import type { CategoryProps } from '../lib/Category.ts';
-import type { Context } from '../Context.ts';
-import type { FieldProps } from '../lib/Field.ts';
-import type { Graph } from '../lib/Graph.ts';
-import type { HasLocationSet } from '../core/LocationSystem.ts';
-import type { OneOrMore } from '../util/iterable.ts';
-import type { OsmEntity, OsmNode, OsmTags, TagKeyValueLookup, Vec2 } from '../data/types.ts';
-import type { PresetProps } from '../lib/Preset.ts';
-import type { RulesetProps } from '../lib/Ruleset.ts';
-import type { VariableProps, VariableValue } from '../lib/Variable.ts';
+import type { CategoryProps } from '../lib/Category';
+import type { Context } from '../Context';
+import type { FieldProps } from '../lib/Field';
+import type { Graph } from '../lib/Graph';
+import type { HasLocationSet } from '../core/LocationSystem';
+import type { OneOrMore } from '../util/iterable';
+import type { OsmEntity, OsmNode, OsmTags, TagKeyValueLookup, Vec2 } from '../data/types';
+import type { PresetProps } from '../lib/Preset';
+import type { RulesetProps } from '../lib/Ruleset';
+import type { VariableProps, VariableValue } from '../lib/Variable';
 
 // Make very sure this resolves to Rapid's `package.json`
 // If you mess up the `../`s, the resolver may import another random package.json from somewhere else.

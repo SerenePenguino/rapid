@@ -1,11 +1,11 @@
 import { Extent } from '@rapid-sdk/math';
 
-import type { Context } from '../Context.ts';
+import type { Context } from '../Context';
 import type { D3Selection } from 'd3-selection';
-import type { Vec2 } from '../data/types.ts';
+import type { Vec2 } from '../data/types';
 import type { Graph } from './Graph';
-import { ValidationFix } from './ValidationFix.ts';
-import { utilTotalExtent } from '../util/util.ts';
+import { ValidationFix } from './ValidationFix';
+import { utilTotalExtent } from '../util/util';
 
 
 /** Severity level for validation issues */

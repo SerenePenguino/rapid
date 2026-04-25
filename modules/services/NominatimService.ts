@@ -2,10 +2,10 @@ import { Extent } from '@rapid-sdk/math';
 import { utilQsString } from '@rapid-sdk/util';
 import RBush from 'rbush';
 
-import { AbstractSystem } from '../core/AbstractSystem.ts';
+import { AbstractSystem } from '../core/AbstractSystem';
 
 import type { Vec2 } from '@rapid-sdk/math';
-import type { Context } from '../Context.ts';
+import type { Context } from '../Context';
 
 
 /** RBush item with associated Nominatim result data */

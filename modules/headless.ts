@@ -1,38 +1,38 @@
 // @ts-nocheck
 // Polyfills for missing JavaScript features.
-import './polyfills.ts';
+import './polyfills';
 
 // Core components to support a headless (no browser) Rapid for testing.
-export * from './actions/index.ts';
-export * from './data/index.ts';
-export * from './geo/index.ts';
-export * from './lib/index.ts';
-export * from './services/index.ts';
-export * from './util/index.ts';
-export * from './validators/index.ts';
-export * from './mocks.ts';
+export * from './actions/index';
+export * from './data/index';
+export * from './geo/index';
+export * from './lib/index';
+export * from './services/index';
+export * from './util/index';
+export * from './validators/index';
+export * from './mocks';
 
 // These Systems and Services can work without browser and UI.
-export { AbstractSystem } from './core/AbstractSystem.ts';
-export { AssetSystem } from './core/AssetSystem.ts';
-export { EditSystem } from './core/EditSystem.ts';
-export { FilterSystem } from './core/FilterSystem.ts';
-export { ImagerySystem } from './core/ImagerySystem.ts';
-export { LocalizationSystem } from './core/LocalizationSystem.ts';
-export { LocationSystem } from './core/LocationSystem.ts';
-export { MapSystem } from './core/MapSystem.ts';
-export { NetworkSystem } from './core/NetworkSystem.ts';
-export { PhotoSystem } from './core/PhotoSystem.ts';
-export { RapidSystem } from './core/RapidSystem.ts';
-export { SchemaSystem } from './core/SchemaSystem.ts';
-export { SchedulerSystem } from './core/SchedulerSystem.ts';
-export { SpatialSystem } from './core/SpatialSystem.ts';
-export { StorageSystem } from './core/StorageSystem.ts';
-export { StyleSystem } from './core/StyleSystem.ts';
-export { UploaderSystem } from './core/UploaderSystem.ts';
-export { UrlHashSystem } from './core/UrlHashSystem.ts';
-export { ValidationSystem } from './core/ValidationSystem.ts';
-export { WorkerSystem } from './core/WorkerSystem.ts';
+export { AbstractSystem } from './core/AbstractSystem';
+export { AssetSystem } from './core/AssetSystem';
+export { EditSystem } from './core/EditSystem';
+export { FilterSystem } from './core/FilterSystem';
+export { ImagerySystem } from './core/ImagerySystem';
+export { LocalizationSystem } from './core/LocalizationSystem';
+export { LocationSystem } from './core/LocationSystem';
+export { MapSystem } from './core/MapSystem';
+export { NetworkSystem } from './core/NetworkSystem';
+export { PhotoSystem } from './core/PhotoSystem';
+export { RapidSystem } from './core/RapidSystem';
+export { SchemaSystem } from './core/SchemaSystem';
+export { SchedulerSystem } from './core/SchedulerSystem';
+export { SpatialSystem } from './core/SpatialSystem';
+export { StorageSystem } from './core/StorageSystem';
+export { StyleSystem } from './core/StyleSystem';
+export { UploaderSystem } from './core/UploaderSystem';
+export { UrlHashSystem } from './core/UrlHashSystem';
+export { ValidationSystem } from './core/ValidationSystem';
+export { WorkerSystem } from './core/WorkerSystem';
 
 // Reexport only what our tests use, see iD#4379
 import * as D3 from 'd3';

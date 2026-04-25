@@ -7,7 +7,7 @@ import { uiIcon } from './icon';
 import { uiFlash } from './flash';
 //import { uiRapidFirstEditDialog } from './rapid_first_edit_dialog';
 import { uiTooltip } from './tooltip';
-import { utilKeybinding } from '../util/keybinding.ts';
+import { utilKeybinding } from '../util/keybinding';
 
 const ACCEPT_FEATURES_LIMIT = 50;
 

@@ -7,7 +7,7 @@ import { iso1A2Code } from '@rapideditor/country-coder';
 import { uiIcon } from '../icon';
 import { uiTooltip } from '../tooltip';
 import { uiCombobox } from '../combobox';
-import { utilGetSetValue, utilNoAuto, utilRebind } from '../../util/index.ts';
+import { utilGetSetValue, utilNoAuto, utilRebind } from '../../util/index';
 
 
 // Matches 'key:<code>', where <code> is a BCP47 locale code.

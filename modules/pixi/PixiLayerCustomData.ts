@@ -3,16 +3,16 @@ import { Extent, type Viewport } from '@rapid-sdk/math';
 import { gpx, kml } from '@tmcw/togeojson';
 import { parse as wktParse } from 'wkt';
 
-import { AbstractPixiLayer } from './AbstractPixiLayer.ts';
-import { GeoJSONData } from '../data/GeoJSONData.ts';
-import { geojsonFeatures } from '../util/util.ts';
-import { PixiFeatureLine } from './PixiFeatureLine.ts';
-import { PixiFeaturePoint } from './PixiFeaturePoint.ts';
-import { PixiFeaturePolygon } from './PixiFeaturePolygon.ts';
+import { AbstractPixiLayer } from './AbstractPixiLayer';
+import { GeoJSONData } from '../data/GeoJSONData';
+import { geojsonFeatures } from '../util/util';
+import { PixiFeatureLine } from './PixiFeatureLine';
+import { PixiFeaturePoint } from './PixiFeaturePoint';
+import { PixiFeaturePolygon } from './PixiFeaturePolygon';
 
 import type { Document as XmlDocument } from '@xmldom/xmldom';
-import type { MatchedStyle } from '../core/StyleSystem.ts';
-import type { PixiScene } from './PixiScene.ts';
+import type { MatchedStyle } from '../core/StyleSystem';
+import type { PixiScene } from './PixiScene';
 
 const CUSTOM_COLOR = 0x00ffff;
 

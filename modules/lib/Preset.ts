@@ -1,11 +1,11 @@
 import { utilArrayUniq, utilObjectOmit, utilSafeString } from '@rapid-sdk/util';
 import diacritics from 'diacritics';
-import { utilGatherTokens } from '../util/string.ts';
+import { utilGatherTokens } from '../util/string';
 
-import type { Context } from '../Context.ts';
-import type { Field } from './Field.ts';
+import type { Context } from '../Context';
+import type { Field } from './Field';
 import type { LocationSet } from '@rapideditor/location-conflation';
-import type { OsmTags, TagKeyValueLookup } from '../data/types.ts';
+import type { OsmTags, TagKeyValueLookup } from '../data/types';
 
 
 /**

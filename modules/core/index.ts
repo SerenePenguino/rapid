@@ -3,29 +3,29 @@
  * Exports all system classes and the systems registry.
  * @module core
  */
-import { AbstractSystem } from './AbstractSystem.ts';
-import { AssetSystem } from './AssetSystem.ts';
-import { EditSystem } from './EditSystem.ts';
-import { FilterSystem } from './FilterSystem.ts';
-import { GraphicsSystem } from './GraphicsSystem.ts';
-import { ImagerySystem } from './ImagerySystem.ts';
-import { LocalizationSystem } from './LocalizationSystem.ts';
-import { LocationSystem } from './LocationSystem.ts';
-import { Map3dSystem } from './Map3dSystem.ts';
-import { MapSystem } from './MapSystem.ts';
-import { NetworkSystem } from './NetworkSystem.ts';
-import { PhotoSystem } from './PhotoSystem.ts';
-import { RapidSystem } from './RapidSystem.ts';
-import { SchedulerSystem } from './SchedulerSystem.ts';
-import { SchemaSystem } from './SchemaSystem.ts';
-import { SpatialSystem } from './SpatialSystem.ts';
-import { StorageSystem } from './StorageSystem.ts';
-import { StyleSystem } from './StyleSystem.ts';
-import { UiSystem } from './UiSystem.ts';
-import { UploaderSystem } from './UploaderSystem.ts';
-import { UrlHashSystem } from './UrlHashSystem.ts';
-import { ValidationSystem } from './ValidationSystem.ts';
-import { WorkerSystem } from './WorkerSystem.ts';
+import { AbstractSystem } from './AbstractSystem';
+import { AssetSystem } from './AssetSystem';
+import { EditSystem } from './EditSystem';
+import { FilterSystem } from './FilterSystem';
+import { GraphicsSystem } from './GraphicsSystem';
+import { ImagerySystem } from './ImagerySystem';
+import { LocalizationSystem } from './LocalizationSystem';
+import { LocationSystem } from './LocationSystem';
+import { Map3dSystem } from './Map3dSystem';
+import { MapSystem } from './MapSystem';
+import { NetworkSystem } from './NetworkSystem';
+import { PhotoSystem } from './PhotoSystem';
+import { RapidSystem } from './RapidSystem';
+import { SchedulerSystem } from './SchedulerSystem';
+import { SchemaSystem } from './SchemaSystem';
+import { SpatialSystem } from './SpatialSystem';
+import { StorageSystem } from './StorageSystem';
+import { StyleSystem } from './StyleSystem';
+import { UiSystem } from './UiSystem';
+import { UploaderSystem } from './UploaderSystem';
+import { UrlHashSystem } from './UrlHashSystem';
+import { ValidationSystem } from './ValidationSystem';
+import { WorkerSystem } from './WorkerSystem';
 
 export {
   AbstractSystem,
@@ -54,8 +54,8 @@ export {
 };
 
 // Re-export types from types.ts for convenience
-import type { SystemConstructor } from './types.ts';
-export type { Systems, SystemConstructor } from './types.ts';
+import type { SystemConstructor } from './types';
+export type { Systems, SystemConstructor } from './types';
 
 /**
  * Registry interface for available systems.

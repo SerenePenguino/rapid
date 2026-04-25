@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { utilCmd, utilDetect } from '../util/index.ts';
+import { utilCmd, utilDetect } from '../util/index';
 
 
 /**

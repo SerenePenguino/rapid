@@ -3,7 +3,7 @@ import { selection } from 'd3-selection';
 
 import { AbstractUiCard } from './AbstractUiCard';
 import { uiIcon } from '../icon';
-import { utilCmd } from '../../util/cmd.ts';
+import { utilCmd } from '../../util/cmd';
 
 
 /**

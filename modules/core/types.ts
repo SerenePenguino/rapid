@@ -4,31 +4,31 @@
  * @module
  */
 
-import type { Context } from '../Context.ts';
+import type { Context } from '../Context';
 
-import type { AbstractSystem } from './AbstractSystem.ts';
-import type { AssetSystem } from './AssetSystem.ts';
-import type { EditSystem } from './EditSystem.ts';
-import type { FilterSystem } from './FilterSystem.ts';
-import type { GraphicsSystem } from './GraphicsSystem.ts';
-import type { ImagerySystem } from './ImagerySystem.ts';
-import type { LocalizationSystem } from './LocalizationSystem.ts';
-import type { LocationSystem } from './LocationSystem.ts';
-import type { MapSystem } from './MapSystem.ts';
-import type { Map3dSystem } from './Map3dSystem.ts';
-import type { NetworkSystem } from './NetworkSystem.ts';
-import type { PhotoSystem } from './PhotoSystem.ts';
-import type { RapidSystem } from './RapidSystem.ts';
-import type { SchedulerSystem } from './SchedulerSystem.ts';
-import type { SchemaSystem } from './SchemaSystem.ts';
-import type { SpatialSystem } from './SpatialSystem.ts';
-import type { StorageSystem } from './StorageSystem.ts';
-import type { StyleSystem } from './StyleSystem.ts';
-import type { UiSystem } from './UiSystem.ts';
-import type { UploaderSystem } from './UploaderSystem.ts';
-import type { UrlHashSystem } from './UrlHashSystem.ts';
-import type { ValidationSystem } from './ValidationSystem.ts';
-import type { WorkerSystem } from './WorkerSystem.ts';
+import type { AbstractSystem } from './AbstractSystem';
+import type { AssetSystem } from './AssetSystem';
+import type { EditSystem } from './EditSystem';
+import type { FilterSystem } from './FilterSystem';
+import type { GraphicsSystem } from './GraphicsSystem';
+import type { ImagerySystem } from './ImagerySystem';
+import type { LocalizationSystem } from './LocalizationSystem';
+import type { LocationSystem } from './LocationSystem';
+import type { MapSystem } from './MapSystem';
+import type { Map3dSystem } from './Map3dSystem';
+import type { NetworkSystem } from './NetworkSystem';
+import type { PhotoSystem } from './PhotoSystem';
+import type { RapidSystem } from './RapidSystem';
+import type { SchedulerSystem } from './SchedulerSystem';
+import type { SchemaSystem } from './SchemaSystem';
+import type { SpatialSystem } from './SpatialSystem';
+import type { StorageSystem } from './StorageSystem';
+import type { StyleSystem } from './StyleSystem';
+import type { UiSystem } from './UiSystem';
+import type { UploaderSystem } from './UploaderSystem';
+import type { UrlHashSystem } from './UrlHashSystem';
+import type { ValidationSystem } from './ValidationSystem';
+import type { WorkerSystem } from './WorkerSystem';
 
 /** A System class constructor */
 export type SystemConstructor = new (context: Context) => AbstractSystem;

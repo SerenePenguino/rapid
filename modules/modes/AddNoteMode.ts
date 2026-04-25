@@ -1,9 +1,9 @@
-import { AbstractMode } from './AbstractMode.ts';
-import { MarkerData } from '../data/MarkerData.ts';
+import { AbstractMode } from './AbstractMode';
+import { MarkerData } from '../data/MarkerData';
 
-import type { Context } from '../Context.ts';
-import type { EventData } from '../behaviors/AbstractBehavior.ts';
-import type { OsmNoteProps, OsmNote } from '../services/OsmService.ts';
+import type { Context } from '../Context';
+import type { EventData } from '../behaviors/AbstractBehavior';
+import type { OsmNoteProps, OsmNote } from '../services/OsmService';
 
 const DEBUG = false;
 

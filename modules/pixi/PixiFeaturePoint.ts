@@ -1,11 +1,11 @@
 import * as PIXI from 'pixi.js';
 import { GlowFilter } from 'pixi-filters';
 
-import { AbstractPixiFeature } from './AbstractPixiFeature.ts';
-import { DashLine } from './lib/DashLine.ts';
+import { AbstractPixiFeature } from './AbstractPixiFeature';
+import { DashLine } from './lib/DashLine';
 
-import type { AbstractPixiLayer } from './AbstractPixiLayer.ts';
-import type { DashLineOptions } from './lib/DashLine.ts';
+import type { AbstractPixiLayer } from './AbstractPixiLayer';
+import type { DashLineOptions } from './lib/DashLine';
 import type { Viewport, Vec2 } from '@rapid-sdk/math';
 
 /* Intersection type that includes both Pixi Stroke and DashLineOptions  */

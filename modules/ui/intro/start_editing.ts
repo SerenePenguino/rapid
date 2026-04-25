@@ -3,7 +3,7 @@ import { dispatch as d3_dispatch } from 'd3-dispatch';
 
 import { helpHtml } from './helper';
 import { uiModal } from '../modal';
-import { utilRebind } from '../../util/rebind.ts';
+import { utilRebind } from '../../util/rebind';
 
 
 export function uiIntroStartEditing(context, curtain) {

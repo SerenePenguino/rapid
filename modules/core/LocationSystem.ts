@@ -2,13 +2,13 @@ import LocationConflation from '@rapideditor/location-conflation';
 import whichPolygon from 'which-polygon';
 import calcArea from '@mapbox/geojson-area';
 
-import { AbstractSystem } from './AbstractSystem.ts';
-import { GeoJSONData } from '../data/GeoJSONData.ts';
+import { AbstractSystem } from './AbstractSystem';
+import { GeoJSONData } from '../data/GeoJSONData';
 
-import type { Context } from '../Context.ts';
+import type { Context } from '../Context';
 import type { Extent } from '@rapid-sdk/math';
 import type { LocationSet } from '@rapideditor/location-conflation';
-import type { Vec2, Vec4 } from '../data/types.ts';
+import type { Vec2, Vec4 } from '../data/types';
 
 
 /**

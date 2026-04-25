@@ -1,7 +1,7 @@
 import { select } from 'd3-selection';
 
 import type { D3Selection } from 'd3-selection';
-import { type OneOrMore, utilIterable } from './iterable.ts';
+import { type OneOrMore, utilIterable } from './iterable';
 
 
 /** Keyboard modifier key state */

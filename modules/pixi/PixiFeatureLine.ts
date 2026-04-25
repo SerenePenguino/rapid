@@ -1,12 +1,12 @@
 import * as PIXI from 'pixi.js';
 import { GlowFilter } from 'pixi-filters';
 
-import { AbstractPixiFeature } from './AbstractPixiFeature.ts';
-import { DashLine } from './lib/DashLine.ts';
-import { getLineSegments, lineToPoly, type LineToPolyResult } from './helpers.ts';
+import { AbstractPixiFeature } from './AbstractPixiFeature';
+import { DashLine } from './lib/DashLine';
+import { getLineSegments, lineToPoly, type LineToPolyResult } from './helpers';
 
-import type { AbstractPixiLayer } from './AbstractPixiLayer.ts';
-import type { DashLineOptions } from './lib/DashLine.ts';
+import type { AbstractPixiLayer } from './AbstractPixiLayer';
+import type { DashLineOptions } from './lib/DashLine';
 import type { Viewport, Vec2 } from '@rapid-sdk/math';
 
 const ONEWAY_SPACING = 35;

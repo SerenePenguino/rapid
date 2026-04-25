@@ -3,7 +3,7 @@ import { Extent, vecSubtract } from '@rapid-sdk/math';
 
 import { actionCopyEntities } from '../actions/copy_entities';
 import { actionMove } from '../actions/move';
-import { utilCmd } from '../util/cmd.ts';
+import { utilCmd } from '../util/cmd';
 
 
 // see also `PasteBehavior`

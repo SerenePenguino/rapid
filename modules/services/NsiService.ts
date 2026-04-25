@@ -1,10 +1,10 @@
 import { Matcher } from 'name-suggestion-index';
 
-import { AbstractSystem } from '../core/AbstractSystem.ts';
+import { AbstractSystem } from '../core/AbstractSystem';
 
 import type { LocationSet } from '@rapideditor/location-conflation';
-import type { Context } from '../Context.ts';
-import type { OsmTags } from '../data/types.ts';
+import type { Context } from '../Context';
+import type { OsmTags } from '../data/types';
 import type { Vec2 } from '@rapid-sdk/math';
 
 

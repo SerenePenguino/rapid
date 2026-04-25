@@ -1,9 +1,9 @@
 import { geomGetSmallestSurroundingRectangle, vecInterp, vecLength } from '@rapid-sdk/math';
 import { utilGetAllNodes } from '@rapid-sdk/util';
 
-import type { Action } from './types.ts';
-import type { Graph } from '../lib/Graph.ts';
-import type { OsmNode } from '../data/OsmNode.ts';
+import type { Action } from './types';
+import type { Graph } from '../lib/Graph';
+import type { OsmNode } from '../data/OsmNode';
 import type { Vec2, Viewport } from '@rapid-sdk/math';
 
 

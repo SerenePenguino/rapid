@@ -1,18 +1,18 @@
 import { select as d3_select } from 'd3-selection';
 import { utilTagDiff } from '@rapid-sdk/util';
 
-import { actionChangePreset, actionChangeTags, actionSyncCrossingTags } from '../actions/index.ts';
-import { Difference } from '../lib/Difference.ts';
-import { ValidationIssue } from '../lib/ValidationIssue.ts';
-import { ValidationFix } from '../lib/ValidationFix.ts';
+import { actionChangePreset, actionChangeTags, actionSyncCrossingTags } from '../actions/index';
+import { Difference } from '../lib/Difference';
+import { ValidationIssue } from '../lib/ValidationIssue';
+import { ValidationFix } from '../lib/ValidationFix';
 
-import type { Action } from '../actions/types.ts';
-import type { Context } from '../Context.ts';
+import type { Action } from '../actions/types';
+import type { Context } from '../Context';
 import type { D3Selection } from 'd3-selection';
-import type { Graph } from '../lib/Graph.ts';
-import type { OsmEntity, OsmTags, OsmWay } from '../data/types.ts';
+import type { Graph } from '../lib/Graph';
+import type { OsmEntity, OsmTags, OsmWay } from '../data/types';
 import type { TagDiff } from '@rapid-sdk/util';
-import type { ValidatorFunction, ValidatorResult } from './types.ts';
+import type { ValidatorFunction, ValidatorResult } from './types';
 
 
 /**

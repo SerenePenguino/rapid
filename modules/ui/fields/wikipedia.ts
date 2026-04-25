@@ -5,7 +5,7 @@ import { select as d3_select } from 'd3-selection';
 import { actionChangeTags } from '../../actions/change_tags';
 import { uiIcon } from '../icon';
 import { uiCombobox } from '../combobox';
-import { utilGetSetValue, utilNoAuto, utilRebind } from '../../util/index.ts';
+import { utilGetSetValue, utilNoAuto, utilRebind } from '../../util/index';
 
 
 export function uiFieldWikipedia(context, uifield) {

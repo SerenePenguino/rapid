@@ -7,10 +7,10 @@
 //import { actionRestrictTurn } from '../../actions/restrict_turn';
 //import { actionUnrestrictTurn } from '../../actions/unrestrict_turn';
 //import { OsmWay } from '../../data/OsmWay';
-//import { osmIntersection, osmInferRestriction, osmTurn } from '../../lib/index.ts';
+//import { osmIntersection, osmInferRestriction, osmTurn } from '../../lib/index';
 //import { svgLayers, svgLines, svgTurns, svgVertices } from '../../svg/index';
-//import { utilFunctor, utilRebind } from '../../util/index.ts';
-//import { utilGetDimensions, utilSetDimensions } from '../../util/dimensions.ts';
+//import { utilFunctor, utilRebind } from '../../util/index';
+//import { utilGetDimensions, utilSetDimensions } from '../../util/dimensions';
 //
 //
 //export function uiFieldRestrictions(context, uifield) {

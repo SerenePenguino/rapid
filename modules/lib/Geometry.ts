@@ -1,13 +1,13 @@
 import { Extent } from '@rapid-sdk/math';
-import { GeometryPart } from './GeometryPart.ts';
+import { GeometryPart } from './GeometryPart';
 
-import type { Context } from '../Context.ts';
+import type { Context } from '../Context';
 import type {
   GeoJSONObject,
   GeometryOrigData,
   GeometryWorldData,
   SingularGeometry
-} from './types.ts';
+} from './types';
 
 
 /**

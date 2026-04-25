@@ -1,12 +1,12 @@
 import { Extent, vecSubtract } from '@rapid-sdk/math';
 
-import { AbstractBehavior } from './AbstractBehavior.ts';
-import { actionCopyEntities } from '../actions/copy_entities.ts';
-import { actionMove } from '../actions/move.ts';
-import { utilDetect } from '../util/detect.ts';
+import { AbstractBehavior } from './AbstractBehavior';
+import { actionCopyEntities } from '../actions/copy_entities';
+import { actionMove } from '../actions/move';
+import { utilDetect } from '../util/detect';
 
-import type { Context } from '../Context.ts';
-import type { OsmEntity } from '../data/OsmEntity.ts';
+import type { Context } from '../Context';
+import type { OsmEntity } from '../data/OsmEntity';
 
 
 /**

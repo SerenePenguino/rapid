@@ -3,7 +3,7 @@ import { utilGetAllNodes } from '@rapid-sdk/util';
 
 import { actionOrthogonalize } from '../actions/orthogonalize';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
-import { utilTotalExtent } from '../util/util.ts';
+import { utilTotalExtent } from '../util/util';
 
 
 export function operationOrthogonalize(context, selectedIDs) {

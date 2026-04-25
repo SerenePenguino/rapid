@@ -1,7 +1,7 @@
 import { EventEmitter } from 'tseep';
 
-import type { AbstractData } from '../data/AbstractData.ts';
-import type { Context } from '../Context.ts';
+import type { AbstractData } from '../data/AbstractData';
+import type { Context } from '../Context';
 
 
 /**

@@ -46,7 +46,7 @@ Actions are typically invoked through the EditSystem, which wraps them in `Edit`
 ## Usage Pattern
 
 ```typescript
-import { actionChangeTags } from './actions/index.ts';
+import { actionChangeTags } from './actions/index';
 
 // Actions return a function that transforms the graph
 const action = actionChangeTags(entityID, newTags);

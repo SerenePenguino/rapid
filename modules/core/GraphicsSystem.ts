@@ -1,13 +1,13 @@
 import * as PIXI from 'pixi.js';
 import { TAU, Viewport, numWrap, vecEqual, vecLength, vecRotate, vecScale, vecSubtract } from '@rapid-sdk/math';
 
-import { AbstractSystem } from './AbstractSystem.ts';
-import { PixiEvents } from '../pixi/PixiEvents.ts';
-import { PixiScene } from '../pixi/PixiScene.ts';
-import { PixiTextures } from '../pixi/PixiTextures.ts';
-import { utilSetTransform } from '../util/util.ts';
+import { AbstractSystem } from './AbstractSystem';
+import { PixiEvents } from '../pixi/PixiEvents';
+import { PixiScene } from '../pixi/PixiScene';
+import { PixiTextures } from '../pixi/PixiTextures';
+import { utilSetTransform } from '../util/util';
 
-import type { Context } from '../Context.ts';
+import type { Context } from '../Context';
 import type { D3Selection } from 'd3-selection';
 import type { TransformProps, Vec2 } from '@rapid-sdk/math';
 

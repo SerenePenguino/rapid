@@ -3,19 +3,19 @@
  * Exports all mode classes and the modes registry.
  * @module modes
  */
-import { AbstractMode } from './AbstractMode.ts';
-import { AddNoteMode } from './AddNoteMode.ts';
-import { AddPointMode } from './AddPointMode.ts';
-import { BrowseMode } from './BrowseMode.ts';
-import { DragNodeMode } from './DragNodeMode.ts';
-import { DragNoteMode } from './DragNoteMode.ts';
-import { DrawAreaMode } from './DrawAreaMode.ts';
-import { DrawLineMode } from './DrawLineMode.ts';
-import { MoveMode } from './MoveMode.ts';
-import { RotateMode } from './RotateMode.ts';
-import { SaveMode } from './SaveMode.ts';
-import { SelectMode } from './SelectMode.ts';
-import { SelectOsmMode } from './SelectOsmMode.ts';
+import { AbstractMode } from './AbstractMode';
+import { AddNoteMode } from './AddNoteMode';
+import { AddPointMode } from './AddPointMode';
+import { BrowseMode } from './BrowseMode';
+import { DragNodeMode } from './DragNodeMode';
+import { DragNoteMode } from './DragNoteMode';
+import { DrawAreaMode } from './DrawAreaMode';
+import { DrawLineMode } from './DrawLineMode';
+import { MoveMode } from './MoveMode';
+import { RotateMode } from './RotateMode';
+import { SaveMode } from './SaveMode';
+import { SelectMode } from './SelectMode';
+import { SelectOsmMode } from './SelectOsmMode';
 
 export {
   AbstractMode,
@@ -34,8 +34,8 @@ export {
 };
 
 // Re-export types from types.ts for convenience
-import type { ModeConstructor } from './types.ts';
-export type { Modes, ModeConstructor } from './types.ts';
+import type { ModeConstructor } from './types';
+export type { Modes, ModeConstructor } from './types';
 
 /**
  * Registry interface for available modes.

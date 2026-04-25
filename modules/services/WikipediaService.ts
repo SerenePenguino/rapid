@@ -1,8 +1,8 @@
 import { utilQsString } from '@rapid-sdk/util';
 
-import { AbstractSystem } from '../core/AbstractSystem.ts';
+import { AbstractSystem } from '../core/AbstractSystem';
 
-import type { Context } from '../Context.ts';
+import type { Context } from '../Context';
 
 /** Base URL template for the Wikipedia API — language code is substituted at call time */
 const WIKIPEDIA_API = 'https://en.wikipedia.org/w/api.php?';

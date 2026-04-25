@@ -5,7 +5,7 @@ import { uiTooltip } from '../tooltip';
 import { uiIcon } from '../icon';
 import { uiSection } from '../section';
 import { uiSettingsCustomData } from '../settings/custom_data';
-import { utilCmd } from '../../util/cmd.ts';
+import { utilCmd } from '../../util/cmd';
 
 
 /** uiSectionDataLayers

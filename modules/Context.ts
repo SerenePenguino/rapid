@@ -3,21 +3,21 @@ import { select as d3_select } from 'd3-selection';
 import { Viewport } from '@rapid-sdk/math';
 import { utilUnicodeCharsTruncated } from '@rapid-sdk/util';
 
-import { behaviors } from './behaviors/index.ts';
-import { modes } from './modes/index.ts';
-import { services } from './services/index.ts';
-import { systems } from './core/index.ts';
+import { behaviors } from './behaviors/index';
+import { modes } from './modes/index';
+import { services } from './services/index';
+import { systems } from './core/index';
 
-import type { AbstractMode } from './modes/AbstractMode.ts';
-import type { Behaviors } from './behaviors/types.ts';
+import type { AbstractMode } from './modes/AbstractMode';
+import type { Behaviors } from './behaviors/types';
 import type { D3Selection } from 'd3-selection';
-import type { Graph } from './lib/Graph.ts';
-import type { Modes } from './modes/types.ts';
-import type { Services } from './services/types.ts';
-import type { Systems } from './core/types.ts';
+import type { Graph } from './lib/Graph';
+import type { Modes } from './modes/types';
+import type { Services } from './services/types';
+import type { Systems } from './core/types';
 import type { Vec2 } from '@rapid-sdk/math';
-import { utilIterable, type OneOrMore } from './util/iterable.ts';
-import { utilKeybinding, type Keybinding } from './util/keybinding.ts';
+import { utilIterable, type OneOrMore } from './util/iterable';
+import { utilKeybinding, type Keybinding } from './util/keybinding';
 
 const MINZOOM = 15;
 

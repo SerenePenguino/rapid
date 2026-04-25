@@ -43,7 +43,7 @@ Traditional format, still widely used:
 ## Usage
 
 ```javascript
-import { OsmJSONParser, OsmXMLParser } from './parsers/index.ts';
+import { OsmJSONParser, OsmXMLParser } from './parsers/index';
 
 const jsonParser = new OsmJSONParser();
 const results = jsonParser.parse(jsonData);

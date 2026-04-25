@@ -3,16 +3,16 @@
  * Exports utility functions for various purposes: keybinding, detection, dates, etc.
  * @module util
  */
-export * from './cmd.ts';
-export * from './date.ts';
-export * from './detect.ts';
-export * from './dimensions.ts';
-export * from './fetch_response.ts';
-export * from './get_set_value.ts';
-export * from './iterable.ts';
-export * from './jsonp_request.ts';
-export * from './jxon.ts';
-export * from './keybinding.ts';
-export * from './rebind.ts';
-export * from './string.ts';
-export * from './util.ts';
+export * from './cmd';
+export * from './date';
+export * from './detect';
+export * from './dimensions';
+export * from './fetch_response';
+export * from './get_set_value';
+export * from './iterable';
+export * from './jsonp_request';
+export * from './jxon';
+export * from './keybinding';
+export * from './rebind';
+export * from './string';
+export * from './util';

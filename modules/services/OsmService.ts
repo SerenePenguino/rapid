@@ -2,17 +2,17 @@ import { Tiler, Viewport } from '@rapid-sdk/math';
 import { utilArrayChunk, utilArrayUniq, utilObjectOmit, utilQsString } from '@rapid-sdk/util';
 import { osmAuth } from 'osm-auth';
 
-import { AbstractSystem } from '../core/AbstractSystem.ts';
-import { JXON } from '../util/jxon.ts';
-import { OsmEntity, MarkerData } from '../data/index.ts';
-import { osmServiceListeners } from './OsmService.worker.ts';
+import { AbstractSystem } from '../core/AbstractSystem';
+import { JXON } from '../util/jxon';
+import { OsmEntity, MarkerData } from '../data/index';
+import { osmServiceListeners } from './OsmService.worker';
 
 import type { Tile, Vec2 } from '@rapid-sdk/math';
-import type { Context } from '../Context.ts';
-import type { MarkerProps } from '../data/MarkerData.ts';
-import type { OsmChangeset, OsmChanges } from '../data/OsmChangeset.ts';
-import type { OsmFetchResult } from './OsmService.worker.ts';
-import type { ParserOptions, ParserResult, ParsedApi, ParsedData, ParsedPolicy } from '../data/parsers/types.ts';
+import type { Context } from '../Context';
+import type { MarkerProps } from '../data/MarkerData';
+import type { OsmChangeset, OsmChanges } from '../data/OsmChangeset';
+import type { OsmFetchResult } from './OsmService.worker';
+import type { ParserOptions, ParserResult, ParsedApi, ParsedData, ParsedPolicy } from '../data/parsers/types';
 
 
 /** Properties specific to OSM note markers */

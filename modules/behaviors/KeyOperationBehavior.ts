@@ -1,7 +1,7 @@
-import { AbstractBehavior } from './AbstractBehavior.ts';
+import { AbstractBehavior } from './AbstractBehavior';
 
-import type { Context } from '../Context.ts';
-import type { Keybinding } from '../util/keybinding.ts';
+import type { Context } from '../Context';
+import type { Keybinding } from '../util/keybinding';
 
 
 /**

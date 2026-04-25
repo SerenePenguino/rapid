@@ -6,8 +6,8 @@ import { utilArrayUniq, utilUnicodeCharsCount } from '@rapid-sdk/util';
 import { iso1A2Code } from '@rapideditor/country-coder';
 
 import { uiCombobox } from '../combobox';
-import { utilKeybinding } from '../../util/keybinding.ts';
-import { utilGetSetValue, utilNoAuto, utilRebind } from '../../util/index.ts';
+import { utilKeybinding } from '../../util/keybinding';
+import { utilGetSetValue, utilNoAuto, utilRebind } from '../../util/index';
 
 export {
     uiFieldCombo as uiFieldManyCombo,

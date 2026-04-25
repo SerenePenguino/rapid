@@ -1,4 +1,4 @@
-import type { ValidationIssue } from './ValidationIssue.ts';
+import type { ValidationIssue } from './ValidationIssue';
 
 
 

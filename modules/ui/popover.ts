@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { select as d3_select } from 'd3-selection';
 
-import { utilFunctor } from '../util/util.ts';
+import { utilFunctor } from '../util/util';
 
 let _popoverID = 0;
 

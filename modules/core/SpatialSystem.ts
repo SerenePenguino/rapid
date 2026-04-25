@@ -1,11 +1,11 @@
 import RBush, { type BBox } from 'rbush';
 
-import { Graph } from '../lib/Graph.ts';
-import { AbstractSystem } from './AbstractSystem.ts';
-import { type OneOrMore, utilIterable } from '../util/iterable.ts';
+import { Graph } from '../lib/Graph';
+import { AbstractSystem } from './AbstractSystem';
+import { type OneOrMore, utilIterable } from '../util/iterable';
 
-import type { AbstractData } from '../data/AbstractData.ts';
-import type { Context } from '../Context.ts';
+import type { AbstractData } from '../data/AbstractData';
+import type { Context } from '../Context';
 import type { Tile, Vec2 } from '@rapid-sdk/math';
 
 

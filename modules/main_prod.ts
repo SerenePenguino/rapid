@@ -1,5 +1,5 @@
 // @ts-nocheck
-import './polyfills.ts';
+import './polyfills';
 
 // Capture the script URL at eval time (document.currentScript is only
 // available synchronously during script execution, not later in callbacks).

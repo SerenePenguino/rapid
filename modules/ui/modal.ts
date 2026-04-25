@@ -2,7 +2,7 @@
 import { select as d3_select } from 'd3-selection';
 
 import { uiIcon } from './icon';
-import { utilKeybinding } from '../util/keybinding.ts';
+import { utilKeybinding } from '../util/keybinding';
 
 
 export function uiModal(selection, blocking) {

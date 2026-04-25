@@ -1,4 +1,4 @@
-export { OsmJSONParser } from './OsmJSONParser.ts';
-export { OsmXMLParser } from './OsmXMLParser.ts';
+export { OsmJSONParser } from './OsmJSONParser';
+export { OsmXMLParser } from './OsmXMLParser';
 
-export type * from './types.ts';
+export type * from './types';

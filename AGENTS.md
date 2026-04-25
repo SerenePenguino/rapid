@@ -428,11 +428,11 @@ Example:
 ```typescript
 import { geomRotatePoints, geomViewportNudge, vecAdd } from '@rapid-sdk/math';
 import { utilArrayGroupBy, utilArrayUniq } from '@rapid-sdk/util';
-import { actionAddMidpoint } from '../actions/add_midpoint.ts';
+import { actionAddMidpoint } from '../actions/add_midpoint';
 
-import type { Action } from '../actions/types.ts';
-import type { Graph } from '../core/Graph.ts';
-import type { OsmNode, OsmWay } from '../core/index.ts';
+import type { Action } from '../actions/types';
+import type { Graph } from '../core/Graph';
+import type { OsmNode, OsmWay } from '../core/index';
 ```
 
 ### Type Declarations

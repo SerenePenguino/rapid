@@ -5,7 +5,7 @@ import { utilArrayIdentical, utilArrayUnion } from '@rapid-sdk/util';
 import { UiField } from '../UiField';
 import { uiFormFields } from '../form_fields';
 import { uiSection } from '../section';
-import { utilRebind } from '../../util/rebind.ts';
+import { utilRebind } from '../../util/rebind';
 
 
 export function uiSectionPresetFields(context) {

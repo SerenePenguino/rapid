@@ -5,7 +5,7 @@ import { vecAdd } from '@rapid-sdk/math';
 
 import { uiTooltip } from './tooltip';
 import { uiIcon } from './icon';
-import { utilHighlightEntities, utilRebind } from '../util/index.ts';
+import { utilHighlightEntities, utilRebind } from '../util/index';
 
 
 export function uiEditMenu(context) {

@@ -4,7 +4,7 @@ import * as PIXI from 'pixi.js';
 import { uiTooltip } from '../tooltip';
 import { uiCombobox } from '../combobox';
 import { uiSection } from '../section';
-import { utilNoAuto } from '../../util/util.ts';
+import { utilNoAuto } from '../../util/util';
 
 
 // This was an experiment that is currently commented out and won't work.

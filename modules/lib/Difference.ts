@@ -1,8 +1,8 @@
 import deepEqual from 'fast-deep-equal';
 
-import type { Iterable } from '../util/iterable.ts';
-import type { OsmEntity, OsmRelationMember, OsmNode, OsmWay, OsmRelation } from '../data/types.ts';
-import type { Graph } from './Graph.ts';
+import type { Iterable } from '../util/iterable';
+import type { OsmEntity, OsmRelationMember, OsmNode, OsmWay, OsmRelation } from '../data/types';
+import type { Graph } from './Graph';
 
 
 /**

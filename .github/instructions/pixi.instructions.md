@@ -64,7 +64,7 @@ const markerStyle: Partial<MatchedStyle> = {
 For non-OSM layers (photos, QA issues, debug overlays), define constant style objects. All style properties are **optional** — use type assertions:
 
 ```typescript
-import type { MatchedStyle } from '../core/StyleSystem.ts';
+import type { MatchedStyle } from '../core/StyleSystem';
 
 const LINESTYLE = {
   casing: { alpha: 0 },
@@ -102,8 +102,8 @@ D3 selection variables follow a naming + typing convention:
 
 When importing data classes (`GeoJSONData`, `MarkerData`) only for type annotations, use `import type`:
 ```typescript
-import type { GeoJSONData } from '../data/GeoJSONData.ts';
-import type { MarkerData } from '../data/MarkerData.ts';
+import type { GeoJSONData } from '../data/GeoJSONData';
+import type { MarkerData } from '../data/MarkerData';
 ```
 
 ## Filtering Data (MarkerData, GeoJSONData, etc.)

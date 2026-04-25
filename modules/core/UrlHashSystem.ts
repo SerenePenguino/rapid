@@ -1,8 +1,8 @@
 import { utilObjectOmit, utilQsString, utilStringQs } from '@rapid-sdk/util';
 
-import { AbstractSystem } from './AbstractSystem.ts';
+import { AbstractSystem } from './AbstractSystem';
 
-import type { Context } from '../Context.ts';
+import type { Context } from '../Context';
 
 
 /** Mock window type for non-browser environments */

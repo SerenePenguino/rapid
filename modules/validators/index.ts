@@ -9,26 +9,26 @@
  */
 
 // Types
-export type { ValidatorFactory, ValidatorFunction, ValidatorResult } from './types.ts';
+export type { ValidatorFactory, ValidatorFunction, ValidatorResult } from './types';
 
 // Validators
 // export { validateAlmostJunction } from './almost_junction.ts';  // TODO FIX Tree.waySegments
-export { validateAmbiguousCrossingTags } from './ambiguous_crossing_tags.ts';
+export { validateAmbiguousCrossingTags } from './ambiguous_crossing_tags';
 // export { validateCrossingWays } from './crossing_ways.ts';   // TODO FIX Tree.waySegments
-export { validateCloseNodes } from './close_nodes.ts';
-export { validateCurbNodes } from './curb_nodes.ts';
-export { validateDisconnectedWay } from './disconnected_way.ts';
-export { validateDuplicateSegments } from './duplicate_segments.ts';
-export { validateInvalidFormat } from './invalid_format.ts';
-export { validateHelpRequest } from './help_request.ts';
-export { validateImpossibleOneway } from './impossible_oneway.ts';
-export { validateIncompatibleSource } from './incompatible_source.ts';
-export { validateMismatchedGeometry } from './mismatched_geometry.ts';
-export { validateMissingRole } from './missing_role.ts';
-export { validateMissingTag } from './missing_tag.ts';
-export { validateOutdatedTags } from './outdated_tags.ts';
-export { validatePrivateData } from './private_data.ts';
-// export { validateShortRoad } from './short_road.ts';
-export { validateSuspiciousName } from './suspicious_name.ts';
-export { validateUnsquareWay } from './unsquare_way.ts';
-export { validateYShapedConnection } from './y_shaped_connection.ts';
+export { validateCloseNodes } from './close_nodes';
+export { validateCurbNodes } from './curb_nodes';
+export { validateDisconnectedWay } from './disconnected_way';
+export { validateDuplicateSegments } from './duplicate_segments';
+export { validateInvalidFormat } from './invalid_format';
+export { validateHelpRequest } from './help_request';
+export { validateImpossibleOneway } from './impossible_oneway';
+export { validateIncompatibleSource } from './incompatible_source';
+export { validateMismatchedGeometry } from './mismatched_geometry';
+export { validateMissingRole } from './missing_role';
+export { validateMissingTag } from './missing_tag';
+export { validateOutdatedTags } from './outdated_tags';
+export { validatePrivateData } from './private_data';
+// export { validateShortRoad } from './short_road';
+export { validateSuspiciousName } from './suspicious_name';
+export { validateUnsquareWay } from './unsquare_way';
+export { validateYShapedConnection } from './y_shaped_connection';

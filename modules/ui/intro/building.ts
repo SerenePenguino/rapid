@@ -4,7 +4,7 @@ import { dispatch as d3_dispatch } from 'd3-dispatch';
 import { utilArrayUniq } from '@rapid-sdk/util';
 
 import { actionChangePreset } from '../../actions/change_preset';
-import { utilRebind } from '../../util/rebind.ts';
+import { utilRebind } from '../../util/rebind';
 import { delayAsync, eventCancel, helpHtml, isMostlySquare, transitionTime } from './helper';
 
 

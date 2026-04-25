@@ -1,8 +1,8 @@
 import { utilSafeString } from '@rapid-sdk/util';
-import { utilGatherTokens } from '../util/string.ts';
+import { utilGatherTokens } from '../util/string';
 
-import type { Context } from '../Context.ts';
-import type { Preset } from './Preset.ts';
+import type { Context } from '../Context';
+import type { Preset } from './Preset';
 import type { LocationSet } from '@rapideditor/location-conflation';
 
 

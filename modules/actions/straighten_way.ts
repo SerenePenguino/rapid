@@ -2,10 +2,10 @@ import { actionDeleteNode } from './delete_node';
 import { utilArrayDifference } from '@rapid-sdk/util';
 import { Vec2, vecDot, vecInterp, vecLength, Viewport } from '@rapid-sdk/math';
 
-import type { Action } from './types.ts';
-import type { Graph } from '../lib/Graph.ts';
-import type { OsmNode } from '../data/OsmNode.ts';
-import type { OsmWay } from '../data/OsmWay.ts';
+import type { Action } from './types';
+import type { Graph } from '../lib/Graph';
+import type { OsmNode } from '../data/OsmNode';
+import type { OsmWay } from '../data/OsmWay';
 
 
 /**

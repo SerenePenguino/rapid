@@ -1,17 +1,17 @@
 import { merge as deepMerge } from 'lodash-es';
-import { AbstractSystem } from './AbstractSystem.ts';
-import { Style, styleDefaults } from '../lib/Style.ts';
-import { StyleSelector } from '../lib/StyleSelector.ts';
-import { Variable } from '../lib/Variable.ts';
-import { utilIterable } from '../util/iterable.ts';
-import { utilExtractValues, utilWildcardDelete } from '../util/string.ts';
+import { AbstractSystem } from './AbstractSystem';
+import { Style, styleDefaults } from '../lib/Style';
+import { StyleSelector } from '../lib/StyleSelector';
+import { Variable } from '../lib/Variable';
+import { utilIterable } from '../util/iterable';
+import { utilExtractValues, utilWildcardDelete } from '../util/string';
 
-import type { Context } from '../Context.ts';
-import type { OsmTags } from '../data/types.ts';
-import type { StyleProps, FillStyleProps, LineStyleProps, PointStyleProps, LabelStyleProps, ViewfieldStyleProps } from '../lib/Style.ts';
-import type { StyleSelectorProps } from '../lib/StyleSelector.ts';
-import type { VariableValue, VariableProps } from '../lib/Variable.ts';
-import type { OneOrMore } from '../util/iterable.ts';
+import type { Context } from '../Context';
+import type { OsmTags } from '../data/types';
+import type { StyleProps, FillStyleProps, LineStyleProps, PointStyleProps, LabelStyleProps, ViewfieldStyleProps } from '../lib/Style';
+import type { StyleSelectorProps } from '../lib/StyleSelector';
+import type { VariableValue, VariableProps } from '../lib/Variable';
+import type { OneOrMore } from '../util/iterable';
 
 
 /** Style Groups supported by the style system */

@@ -4,7 +4,7 @@ import { select as d3_select } from 'd3-selection';
 import { roadSpeedUnit } from '@rapideditor/country-coder';
 
 import { uiCombobox } from '../combobox';
-import { utilGetSetValue, utilNoAuto, utilRebind } from '../../util/index.ts';
+import { utilGetSetValue, utilNoAuto, utilRebind } from '../../util/index';
 
 
 export function uiFieldRoadspeed(context, uifield) {

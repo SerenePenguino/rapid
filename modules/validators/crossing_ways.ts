@@ -4,17 +4,17 @@ import {
   vecAngle, vecLength
 } from '@rapid-sdk/math';
 
-import { actionAddMidpoint, actionChangeTags, actionMergeNodes, actionSplit, actionSyncCrossingTags } from '../actions/index.ts';
-import { OsmNode } from '../data/OsmNode.ts';
-import { ValidationIssue } from '../lib/ValidationIssue.ts';
-import { ValidationFix } from '../lib/ValidationFix.ts';
+import { actionAddMidpoint, actionChangeTags, actionMergeNodes, actionSplit, actionSyncCrossingTags } from '../actions/index';
+import { OsmNode } from '../data/OsmNode';
+import { ValidationIssue } from '../lib/ValidationIssue';
+import { ValidationFix } from '../lib/ValidationFix';
 
 import type { Vec2 } from '@rapid-sdk/math';
-import type { Context } from '../Context.ts';
+import type { Context } from '../Context';
 import type { D3Selection } from 'd3-selection';
-import type { Graph } from '../lib/Graph.ts';
-import type { OsmEntity, OsmRelation, OsmTags, OsmWay } from '../data/types.ts';
-import type { ValidatorFunction, ValidatorResult } from './types.ts';
+import type { Graph } from '../lib/Graph';
+import type { OsmEntity, OsmRelation, OsmTags, OsmWay } from '../data/types';
+import type { ValidatorFunction, ValidatorResult } from './types';
 
 
 interface WayInfo {

@@ -10,7 +10,7 @@ import { actionMoveMember } from '../../actions/move_member';
 import { uiIcon } from '../icon';
 import { uiCombobox } from '../combobox';
 import { uiSection } from '../section';
-import { utilHighlightEntities, utilIsColorValid, utilNoAuto } from '../../util/util.ts';
+import { utilHighlightEntities, utilIsColorValid, utilNoAuto } from '../../util/util';
 
 const MAX_MEMBERS = 1000;
 

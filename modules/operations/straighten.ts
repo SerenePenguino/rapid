@@ -4,7 +4,7 @@ import { utilArrayDifference, utilGetAllNodes } from '@rapid-sdk/util';
 import { actionStraightenNodes } from '../actions/straighten_nodes';
 import { actionStraightenWay } from '../actions/straighten_way';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
-import { utilTotalExtent } from '../util/util.ts';
+import { utilTotalExtent } from '../util/util';
 
 
 export function operationStraighten(context, selectedIDs) {

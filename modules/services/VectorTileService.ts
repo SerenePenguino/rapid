@@ -8,12 +8,12 @@ import * as Polyclip from 'polyclip-ts';
 import Protobuf from 'pbf';
 import RBush from 'rbush';
 
-import { AbstractSystem } from '../core/AbstractSystem.ts';
-import { GeoJSONData } from '../data/GeoJSONData.ts';
+import { AbstractSystem } from '../core/AbstractSystem';
+import { GeoJSONData } from '../data/GeoJSONData';
 
 import type { Tile } from '@rapid-sdk/math';
-import type { Context } from '../Context.ts';
-import type { MVTFeatureResult } from '../core/NetworkSystem.worker.ts';
+import type { Context } from '../Context';
+import type { MVTFeatureResult } from '../core/NetworkSystem.worker';
 
 
 /** RBush box with associated data */

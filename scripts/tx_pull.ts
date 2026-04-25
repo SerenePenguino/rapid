@@ -6,7 +6,7 @@ import stringify from 'json-stringify-pretty-compact';
 import { promisify, styleText } from 'node:util';
 import { transifexApi as api } from '@transifex/api';
 
-import * as CLDR from './cldr.ts';
+import * as CLDR from './cldr';
 const localeCompare = new Intl.Collator('en').compare;
 
 

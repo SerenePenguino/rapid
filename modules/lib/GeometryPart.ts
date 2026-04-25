@@ -2,7 +2,7 @@ import { Extent, geomGetSmallestSurroundingRectangle, vecInterp } from '@rapid-s
 import { polygonArea, polygonCentroid, polygonHull } from 'd3-polygon';
 import polylabel from '@mapbox/polylabel';
 
-import type { Context } from '../Context.ts';
+import type { Context } from '../Context';
 import type {
   GeometryPartOrigData,
   GeometryPartWorldData,
@@ -10,7 +10,7 @@ import type {
   SingularGeometryType,
   SSRData,
   Vec2
-} from './types.ts';
+} from './types';
 
 // Re-export for convenience
 export type { SingularGeometry, SingularGeometryType };

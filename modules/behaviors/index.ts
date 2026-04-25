@@ -3,16 +3,16 @@
  * Exports all behavior classes and the behaviors registry.
  * @module behaviors
  */
-import { AbstractBehavior } from './AbstractBehavior.ts';
-import { DragBehavior } from './DragBehavior.ts';
-import { DrawBehavior } from './DrawBehavior.ts';
-import { HoverBehavior } from './HoverBehavior.ts';
-import { KeyOperationBehavior } from './KeyOperationBehavior.ts';
-import { LassoBehavior } from './LassoBehavior.ts';
-import { MapInteractionBehavior } from './MapInteractionBehavior.ts';
-import { MapNudgeBehavior } from './MapNudgeBehavior.ts';
-import { PasteBehavior } from './PasteBehavior.ts';
-import { SelectBehavior } from './SelectBehavior.ts';
+import { AbstractBehavior } from './AbstractBehavior';
+import { DragBehavior } from './DragBehavior';
+import { DrawBehavior } from './DrawBehavior';
+import { HoverBehavior } from './HoverBehavior';
+import { KeyOperationBehavior } from './KeyOperationBehavior';
+import { LassoBehavior } from './LassoBehavior';
+import { MapInteractionBehavior } from './MapInteractionBehavior';
+import { MapNudgeBehavior } from './MapNudgeBehavior';
+import { PasteBehavior } from './PasteBehavior';
+import { SelectBehavior } from './SelectBehavior';
 
 export {
   AbstractBehavior,
@@ -28,8 +28,8 @@ export {
 };
 
 // Re-export types from types.ts for convenience
-import type { BehaviorConstructor } from './types.ts';
-export type { Behaviors, BehaviorConstructor } from './types.ts';
+import type { BehaviorConstructor } from './types';
+export type { Behaviors, BehaviorConstructor } from './types';
 
 /**
  * Registry interface for available behaviors.

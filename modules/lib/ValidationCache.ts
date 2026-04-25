@@ -1,8 +1,8 @@
 import RBush from 'rbush';
 
-import type { OsmEntity, OsmNode, OsmWay } from '../data/types.ts';
-import type { Graph } from './Graph.ts';
-import type { ValidationIssue } from './ValidationIssue.ts';
+import type { OsmEntity, OsmNode, OsmWay } from '../data/types';
+import type { Graph } from './Graph';
+import type { ValidationIssue } from './ValidationIssue';
 
 
 /** Type for the spatial index box used in RBush */

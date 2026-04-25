@@ -2,7 +2,7 @@
 import { utilArrayGroupBy } from '@rapid-sdk/util';
 
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
-import { utilCmd, utilTotalExtent } from '../util/index.ts';
+import { utilCmd, utilTotalExtent } from '../util/index';
 
 
 export function operationCopy(context, selectedIDs) {

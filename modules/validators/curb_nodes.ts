@@ -1,16 +1,16 @@
 import { geoLatToMeters, geoLonToMeters, geoMetersToLat, geoMetersToLon } from '@rapid-sdk/math';
 
-import { actionAddMidpoint, actionChangeTags, actionSplit} from '../actions/index.ts';
-import { OsmNode } from '../data/OsmNode.ts';
-import { ValidationIssue } from '../lib/ValidationIssue.ts';
-import { ValidationFix } from '../lib/ValidationFix.ts';
+import { actionAddMidpoint, actionChangeTags, actionSplit} from '../actions/index';
+import { OsmNode } from '../data/OsmNode';
+import { ValidationIssue } from '../lib/ValidationIssue';
+import { ValidationFix } from '../lib/ValidationFix';
 import { uiIcon } from '../ui/icon';
 
-import type { Context } from '../Context.ts';
+import type { Context } from '../Context';
 import type { D3Selection } from 'd3-selection';
-import type { Graph } from '../lib/Graph.ts';
-import type { OsmEntity, OsmTags, OsmWay } from '../data/types.ts';
-import type { ValidatorFunction, ValidatorResult } from './types.ts';
+import type { Graph } from '../lib/Graph';
+import type { OsmEntity, OsmTags, OsmWay } from '../data/types';
+import type { ValidatorFunction, ValidatorResult } from './types';
 
 
 /**

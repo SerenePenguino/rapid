@@ -1,11 +1,11 @@
 import { Tiler, Viewport } from '@rapid-sdk/math';
 import { utilQsString } from '@rapid-sdk/util';
 
-import { AbstractSystem } from '../core/AbstractSystem.ts';
-import { utilDateString } from '../util/date.ts';
+import { AbstractSystem } from '../core/AbstractSystem';
+import { utilDateString } from '../util/date';
 
-import type { Context } from '../Context.ts';
-import type { DateLike } from '../util/date.ts';
+import type { Context } from '../Context';
+import type { DateLike } from '../util/date';
 import type { Tile } from '@rapid-sdk/math';
 
 /** Base URL for the ArcGIS Wayback imagery production service */

@@ -1,13 +1,13 @@
 import { Extent } from '@rapid-sdk/math';
 
-import { AbstractSystem } from './AbstractSystem.ts';
-import { utilDate, utilDateString } from '../util/date.ts';
-import { utilExtractValues } from '../util/string.ts';
-import { utilIterable } from '../util/iterable.ts';
+import { AbstractSystem } from './AbstractSystem';
+import { utilDate, utilDateString } from '../util/date';
+import { utilExtractValues } from '../util/string';
+import { utilIterable } from '../util/iterable';
 
-import type { Context } from '../Context.ts';
+import type { Context } from '../Context';
 import type { D3Selection } from 'd3-selection';
-import type { OneOrMore } from '../util/iterable.ts';
+import type { OneOrMore } from '../util/iterable';
 
 
 /** Date filter types ('fromDate' or 'toDate') */

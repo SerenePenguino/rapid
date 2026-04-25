@@ -3,14 +3,14 @@ import { select as d3_select } from 'd3-selection';
 import { Extent, geoScaleToZoom } from '@rapid-sdk/math';
 import { utilArrayGroupBy, utilObjectOmit, utilSessionMutex } from '@rapid-sdk/util';
 
-import { AbstractSystem } from './AbstractSystem.ts';
-import { Difference, Edit, Graph, Tree } from '../lib/index.ts';
-import { OsmEntity as OsmEntityClass, createOsmEntity } from '../data/index.ts';
+import { AbstractSystem } from './AbstractSystem';
+import { Difference, Edit, Graph, Tree } from '../lib/index';
+import { OsmEntity as OsmEntityClass, createOsmEntity } from '../data/index';
 import { uiLoading } from '../ui/loading';
 
-import type { Context } from '../Context.ts';
-import type { Action } from '../actions/types.ts';
-import type { OsmEntity, OsmEntityProps, OsmTags } from '../data/types.ts';
+import type { Context } from '../Context';
+import type { Action } from '../actions/types';
+import type { OsmEntity, OsmEntityProps, OsmTags } from '../data/types';
 import type { TransformProps, Vec2 } from '@rapid-sdk/math';
 
 

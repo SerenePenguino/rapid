@@ -2,12 +2,12 @@ import * as PIXI from 'pixi.js';
 import { GlowFilter } from 'pixi-filters';
 import { vecEqual, vecLength } from '@rapid-sdk/math';
 
-import { AbstractPixiFeature } from './AbstractPixiFeature.ts';
-import { DashLine } from './lib/DashLine.ts';
-import { lineToPoly, type LineToPolyResult } from './helpers.ts';
+import { AbstractPixiFeature } from './AbstractPixiFeature';
+import { DashLine } from './lib/DashLine';
+import { lineToPoly, type LineToPolyResult } from './helpers';
 
-import type { AbstractPixiLayer } from './AbstractPixiLayer.ts';
-import type { DashLineOptions } from './lib/DashLine.ts';
+import type { AbstractPixiLayer } from './AbstractPixiLayer';
+import type { DashLineOptions } from './lib/DashLine';
 import type { Viewport, Vec2 } from '@rapid-sdk/math';
 
 const PARTIALFILLWIDTH = 32;

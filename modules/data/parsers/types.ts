@@ -1,4 +1,4 @@
-import type { OsmTags, Vec2 } from '../types.ts';
+import type { OsmTags, Vec2 } from '../types';
 
 
 /** Supported types that can be parsed from OSM data */

@@ -1,6 +1,6 @@
 import { EventEmitter } from 'tseep';
 
-import type { Context } from '../Context.ts';
+import type { Context } from '../Context';
 
 
 /**

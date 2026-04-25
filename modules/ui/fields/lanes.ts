@@ -1,8 +1,8 @@
 // @ts-nocheck
 import { dispatch as d3_dispatch } from 'd3-dispatch';
 
-import { utilRebind } from '../../util/rebind.ts';
-import { utilGetDimensions } from '../../util/dimensions.ts';
+import { utilRebind } from '../../util/rebind';
+import { utilGetDimensions } from '../../util/dimensions';
 
 
 export function uiFieldLanes(context, uifield) {

@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { select as d3_select } from 'd3-selection';
 
-import { utilHighlightEntities } from '../util/util.ts';
+import { utilHighlightEntities } from '../util/util';
 import { marked } from 'marked';
 
 export function uiMapRouletteDetails(context) {

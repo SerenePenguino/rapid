@@ -1,7 +1,7 @@
 import * as PIXI from 'pixi.js';
 import { numClamp } from '@rapid-sdk/math';
 
-import { GuilloteneAllocator, type AllocatedRect } from './GuilloteneAllocator.ts';
+import { GuilloteneAllocator, type AllocatedRect } from './GuilloteneAllocator';
 
 
 /** Extended PIXI.Texture with bin allocation info */

@@ -1,6 +1,6 @@
-import { AbstractSystem } from './AbstractSystem.ts';
+import { AbstractSystem } from './AbstractSystem';
 
-import type { Context } from '../Context.ts';
+import type { Context } from '../Context';
 
 
 /** Message sent from main thread → worker */

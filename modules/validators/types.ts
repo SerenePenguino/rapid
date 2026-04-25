@@ -4,10 +4,10 @@
  * @module
  */
 
-import type { Context } from '../Context.ts';
-import type { Graph } from '../lib/Graph.ts';
-import type { OsmEntity } from '../data/OsmEntity.ts';
-import type { ValidationIssue } from '../lib/ValidationIssue.ts';
+import type { Context } from '../Context';
+import type { Graph } from '../lib/Graph';
+import type { OsmEntity } from '../data/OsmEntity';
+import type { ValidationIssue } from '../lib/ValidationIssue';
 
 /** A validator result includes an array of detected issues and an optional `provisional` flag */
 export interface ValidatorResult {

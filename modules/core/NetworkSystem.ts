@@ -1,9 +1,9 @@
-import { AbstractSystem } from './AbstractSystem.ts';
-import { utilFetchResponse } from '../util/fetch_response.ts';
-import { networkListeners } from './NetworkSystem.worker.ts';
+import { AbstractSystem } from './AbstractSystem';
+import { utilFetchResponse } from '../util/fetch_response';
+import { networkListeners } from './NetworkSystem.worker';
 
-import type { Context } from '../Context.ts';
-import type { DispatchOptions } from './WorkerSystem.ts';
+import type { Context } from '../Context';
+import type { DispatchOptions } from './WorkerSystem';
 
 
 /** Options for network fetch requests */

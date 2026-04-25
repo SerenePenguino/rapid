@@ -4,28 +4,28 @@
  * @module
  */
 
-import type { Context } from '../Context.ts';
-import type { AbstractSystem } from '../core/AbstractSystem.ts';
+import type { Context } from '../Context';
+import type { AbstractSystem } from '../core/AbstractSystem';
 
-import type { EsriService } from './EsriService.ts';
-import type { GeoScribbleService } from './GeoScribbleService.ts';
-import type { KartaviewService } from './KartaviewService.ts';
-import type { KeepRightService } from './KeepRightService.ts';
-import type { MapillaryService } from './MapillaryService.ts';
-import type { MapRouletteService } from './MapRouletteService.ts';
-import type { MapWithAIService } from './MapWithAIService.ts';
-import type { NominatimService } from './NominatimService.ts';
-import type { NsiService } from './NsiService.ts';
-import type { OsmService } from './OsmService.ts';
-import type { OsmoseService } from './OsmoseService.ts';
-import type { OsmWikibaseService } from './OsmWikibaseService.ts';
-import type { OvertureService } from './OvertureService.ts';
-import type { StreetsideService } from './StreetsideService.ts';
-import type { TaginfoService } from './TaginfoService.ts';
-import type { VectorTileService } from './VectorTileService.ts';
-import type { WaybackService } from './WaybackService.ts';
-import type { WikidataService } from './WikidataService.ts';
-import type { WikipediaService } from './WikipediaService.ts';
+import type { EsriService } from './EsriService';
+import type { GeoScribbleService } from './GeoScribbleService';
+import type { KartaviewService } from './KartaviewService';
+import type { KeepRightService } from './KeepRightService';
+import type { MapillaryService } from './MapillaryService';
+import type { MapRouletteService } from './MapRouletteService';
+import type { MapWithAIService } from './MapWithAIService';
+import type { NominatimService } from './NominatimService';
+import type { NsiService } from './NsiService';
+import type { OsmService } from './OsmService';
+import type { OsmoseService } from './OsmoseService';
+import type { OsmWikibaseService } from './OsmWikibaseService';
+import type { OvertureService } from './OvertureService';
+import type { StreetsideService } from './StreetsideService';
+import type { TaginfoService } from './TaginfoService';
+import type { VectorTileService } from './VectorTileService';
+import type { WaybackService } from './WaybackService';
+import type { WikidataService } from './WikidataService';
+import type { WikipediaService } from './WikipediaService';
 
 /** A Service class constructor */
 export type ServiceConstructor = new (context: Context) => AbstractSystem;

@@ -4,7 +4,7 @@ import { utilGetAllNodes } from '@rapid-sdk/util';
 
 import { actionDeleteMultiple } from '../actions/delete_multiple';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
-import { utilCmd, utilTotalExtent } from '../util/index.ts';
+import { utilCmd, utilTotalExtent } from '../util/index';
 
 
 export function operationDelete(context, selectedIDs) {

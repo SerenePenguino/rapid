@@ -1,12 +1,12 @@
 import { DEG2RAD, numClamp, Vec2, vecLength, vecSubtract } from '@rapid-sdk/math';
 
-import { AbstractBehavior } from './AbstractBehavior.ts';
-import { OsmNode } from '../data/OsmNode.ts';
+import { AbstractBehavior } from './AbstractBehavior';
+import { OsmNode } from '../data/OsmNode';
 
-import type { Context } from '../Context.ts';
-import type { EventData } from './AbstractBehavior.ts';
+import type { Context } from '../Context';
+import type { EventData } from './AbstractBehavior';
 import type { FederatedPointerEvent } from 'pixi.js';
-import type { NormalizedWheelEvent } from '../pixi/PixiEvents.ts';
+import type { NormalizedWheelEvent } from '../pixi/PixiEvents';
 
 const NEAR_TOLERANCE = 1;
 const FAR_TOLERANCE = 4;

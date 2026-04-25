@@ -5,7 +5,7 @@ import { marked } from 'marked';
 
 import { uiIcon } from './icon';
 import { uiCombobox} from './combobox';
-import { utilKeybinding, utilNoAuto } from '../util/index.ts';
+import { utilKeybinding, utilNoAuto } from '../util/index';
 
 const MAXRESULTS = 100;
 

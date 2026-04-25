@@ -6,7 +6,7 @@ import { uiIcon } from './icon';
 import { uiKeepRightDetails } from './keepRight_details';
 import { uiKeepRightHeader } from './keepRight_header';
 import { UiViewOn } from './UiViewOn';
-import { utilNoAuto, utilRebind } from '../util/index.ts';
+import { utilNoAuto, utilRebind } from '../util/index';
 
 
 export function uiKeepRightEditor(context) {

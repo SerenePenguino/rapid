@@ -1,12 +1,12 @@
 import * as PIXI from 'pixi.js';
 
-import { AbstractPixiLayer } from './AbstractPixiLayer.ts';
-import { PixiFeatureLine } from './PixiFeatureLine.ts';
-import { PixiFeaturePoint } from './PixiFeaturePoint.ts';
+import { AbstractPixiLayer } from './AbstractPixiLayer';
+import { PixiFeatureLine } from './PixiFeatureLine';
+import { PixiFeaturePoint } from './PixiFeaturePoint';
 
-import type { GeoJSONData } from '../data/GeoJSONData.ts';
-import type { MatchedStyle } from '../core/StyleSystem.ts';
-import type { PixiScene } from './PixiScene.ts';
+import type { GeoJSONData } from '../data/GeoJSONData';
+import type { MatchedStyle } from '../core/StyleSystem';
+import type { PixiScene } from './PixiScene';
 import type { Viewport } from '@rapid-sdk/math';
 
 const CUSTOM_COLOR = 0x2eff2e;

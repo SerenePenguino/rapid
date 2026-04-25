@@ -1,10 +1,10 @@
-import { AbstractPixiLayer } from './AbstractPixiLayer.ts';
-import { PixiFeaturePolygon } from './PixiFeaturePolygon.ts';
+import { AbstractPixiLayer } from './AbstractPixiLayer';
+import { PixiFeaturePolygon } from './PixiFeaturePolygon';
 
 import type { D3Selection, D3EnterSelection } from 'd3-selection';
-import type { GeoJSONData } from '../data/GeoJSONData.ts';
-import type { PixiScene } from './PixiScene.ts';
-import type { StyleProps } from '../lib/Style.ts';
+import type { GeoJSONData } from '../data/GeoJSONData';
+import type { PixiScene } from './PixiScene';
+import type { StyleProps } from '../lib/Style';
 import type { Viewport } from '@rapid-sdk/math';
 
 const MINZOOM = 4;

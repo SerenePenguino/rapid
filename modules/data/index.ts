@@ -1,14 +1,14 @@
-export * from './parsers/index.ts';
+export * from './parsers/index';
 
-import { AbstractData } from './AbstractData.ts';
-import { GeoJSONData } from './GeoJSONData.ts';
-import { MarkerData } from './MarkerData.ts';  // was "QAItem"
-import { OsmChangeset } from './OsmChangeset.ts';
-import { OsmEntity } from './OsmEntity.ts';
-import { OsmNode } from './OsmNode.ts';
-import { OsmRelation } from './OsmRelation.ts';
-import { OsmWay } from './OsmWay.ts';
-import type { Context } from '../Context.ts';
+import { AbstractData } from './AbstractData';
+import { GeoJSONData } from './GeoJSONData';
+import { MarkerData } from './MarkerData';  // was "QAItem"
+import { OsmChangeset } from './OsmChangeset';
+import { OsmEntity } from './OsmEntity';
+import { OsmNode } from './OsmNode';
+import { OsmRelation } from './OsmRelation';
+import { OsmWay } from './OsmWay';
+import type { Context } from '../Context';
 
 export {
   AbstractData,
@@ -22,15 +22,15 @@ export {
 };
 
 // Re-export types
-export type { AbstractDataProps } from './AbstractData.ts';
-export type { GeoJSONProps } from './GeoJSONData.ts';
-export type { MarkerProps } from './MarkerData.ts';
-export type { OsmChangesetProps, OsmChanges } from './OsmChangeset.ts';
-export type { OsmEntityProps } from './OsmEntity.ts';
-export type { OsmNodeProps } from './OsmNode.ts';
-export type { OsmRelationProps, IndexedMember } from './OsmRelation.ts';
-export type { OsmWayProps, Segment } from './OsmWay.ts';
-export type * from './types.ts';
+export type { AbstractDataProps } from './AbstractData';
+export type { GeoJSONProps } from './GeoJSONData';
+export type { MarkerProps } from './MarkerData';
+export type { OsmChangesetProps, OsmChanges } from './OsmChangeset';
+export type { OsmEntityProps } from './OsmEntity';
+export type { OsmNodeProps } from './OsmNode';
+export type { OsmRelationProps, IndexedMember } from './OsmRelation';
+export type { OsmWayProps, Segment } from './OsmWay';
+export type * from './types';
 
 
 /**

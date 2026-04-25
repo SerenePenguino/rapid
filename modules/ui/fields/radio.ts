@@ -4,7 +4,7 @@ import { select as d3_select } from 'd3-selection';
 import { utilArrayUnion } from '@rapid-sdk/util';
 
 import { UiField } from '../UiField';
-import { utilRebind } from '../../util/rebind.ts';
+import { utilRebind } from '../../util/rebind';
 
 export { uiFieldRadio as uiFieldStructureRadio };
 

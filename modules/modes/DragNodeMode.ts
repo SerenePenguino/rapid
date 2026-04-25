@@ -1,16 +1,16 @@
 import { vecAdd, vecRotate, vecSubtract } from '@rapid-sdk/math';
 import { utilArrayIntersection } from '@rapid-sdk/util';
 
-import { AbstractMode } from './AbstractMode.ts';
-import { actionAddMidpoint } from '../actions/add_midpoint.ts';
-import { actionConnect } from '../actions/connect.ts';
-import { actionMoveNode } from '../actions/move_node.ts';
-import { geoChooseEdge } from '../geo/geom.ts';
-import { OsmNode } from '../data/OsmNode.ts';
+import { AbstractMode } from './AbstractMode';
+import { actionAddMidpoint } from '../actions/add_midpoint';
+import { actionConnect } from '../actions/connect';
+import { actionMoveNode } from '../actions/move_node';
+import { geoChooseEdge } from '../geo/geom';
+import { OsmNode } from '../data/OsmNode';
 
-import type { Context } from '../Context.ts';
-import type { EventData } from '../behaviors/AbstractBehavior.ts';
-import type { OsmEntity, OsmWay } from '../data/types.ts';
+import type { Context } from '../Context';
+import type { EventData } from '../behaviors/AbstractBehavior';
+import type { OsmEntity, OsmWay } from '../data/types';
 import type { Vec2 } from '@rapid-sdk/math';
 
 

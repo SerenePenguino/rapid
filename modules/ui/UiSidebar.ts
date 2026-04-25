@@ -3,7 +3,7 @@ import { selection } from 'd3-selection';
 import { interpolateNumber } from 'd3-interpolate';
 import { Extent, vecLength } from '@rapid-sdk/math';
 
-import { GeoJSONData, MarkerData, OsmEntity, OsmNode } from '../data/index.ts';
+import { GeoJSONData, MarkerData, OsmEntity, OsmNode } from '../data/index';
 import { uiDataEditor } from './data_editor';
 import { UiFeatureList } from './UiFeatureList';
 import { UiInspector } from './UiInspector';

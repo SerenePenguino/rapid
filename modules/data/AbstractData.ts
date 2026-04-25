@@ -1,10 +1,10 @@
 import { Extent } from '@rapid-sdk/math';
 
-import { Geometry } from '../lib/Geometry.ts';
-import type { Context } from '../Context.ts';
-import type { GeoJSONObject } from '../lib/types.ts';
-import type { Graph } from '../lib/Graph.ts';
-import type { DataConstructor } from './types.ts';
+import { Geometry } from '../lib/Geometry';
+import type { Context } from '../Context';
+import type { GeoJSONObject } from '../lib/types';
+import type { Graph } from '../lib/Graph';
+import type { DataConstructor } from './types';
 
 
 /**

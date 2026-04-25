@@ -1,7 +1,7 @@
-import { AbstractSystem } from './AbstractSystem.ts';
-import { utilExtractValues } from '../util/string.ts';
+import { AbstractSystem } from './AbstractSystem';
+import { utilExtractValues } from '../util/string';
 
-import type { Context } from '../Context.ts';
+import type { Context } from '../Context';
 
 
 /**

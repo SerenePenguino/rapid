@@ -3,7 +3,7 @@ import { selection } from 'd3-selection';
 
 import { uiIcon } from './icon';
 import { uiTooltip } from './tooltip';
-import { utilDetect } from '../util/detect.ts';
+import { utilDetect } from '../util/detect';
 
 
 /**

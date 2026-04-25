@@ -1,9 +1,9 @@
 import { merge as deepMerge } from 'lodash-es';
-import { isVarRef, resolveVarRef } from './Variable.ts';
+import { isVarRef, resolveVarRef } from './Variable';
 
 import type { Vec2 } from '@rapid-sdk/math';
-import type { Context } from '../Context.ts';
-import type { Variable } from './Variable.ts';
+import type { Context } from '../Context';
+import type { Variable } from './Variable';
 
 /**
  * Style - Visual styling properties for map features.

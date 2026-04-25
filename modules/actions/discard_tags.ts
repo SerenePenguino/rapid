@@ -1,7 +1,7 @@
-import type { Action } from './types.ts';
-import type { Difference } from '../lib/Difference.ts';
-import type { Graph } from '../lib/Graph.ts';
-import type { OsmEntity, OsmTags } from '../data/types.ts';
+import type { Action } from './types';
+import type { Difference } from '../lib/Difference';
+import type { Graph } from '../lib/Graph';
+import type { OsmEntity, OsmTags } from '../data/types';
 
 
 /**

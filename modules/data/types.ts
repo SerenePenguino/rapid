@@ -4,15 +4,15 @@
  * @module
  */
 
-import type { Context } from '../Context.ts';
+import type { Context } from '../Context';
 
 // Re-export entity classes as types
-export type { AbstractData } from './AbstractData.ts';
-export type { OsmEntity, OsmEntityProps } from './OsmEntity.ts';
-export type { OsmChangeset, OsmChangesetProps } from './OsmChangeset.ts';
-export type { OsmNode, OsmNodeProps } from './OsmNode.ts';
-export type { OsmRelation, OsmRelationProps, OsmRelationMember, IndexedMember } from './OsmRelation.ts';
-export type { OsmWay, OsmWayProps } from './OsmWay.ts';
+export type { AbstractData } from './AbstractData';
+export type { OsmEntity, OsmEntityProps } from './OsmEntity';
+export type { OsmChangeset, OsmChangesetProps } from './OsmChangeset';
+export type { OsmNode, OsmNodeProps } from './OsmNode';
+export type { OsmRelation, OsmRelationProps, OsmRelationMember, IndexedMember } from './OsmRelation';
+export type { OsmWay, OsmWayProps } from './OsmWay';
 
 /** OSM tags as key-value string pairs */
 export type OsmTags = Record<string, string>;

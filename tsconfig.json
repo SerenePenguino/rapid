@@ -7,7 +7,6 @@
     // Modules
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "allowImportingTsExtensions": true,
     "resolveJsonModule": true,
     "isolatedModules": true,
 
@@ -32,8 +31,7 @@
     "noPropertyAccessFromIndexSignature": false,
 
     // JavaScript Support (for incremental migration)
-    "allowJs": true,
-    "checkJs": false
+    "allowJs": false
   },
   "include": [
     "global.d.ts",

@@ -1,10 +1,10 @@
 import { VectorTile } from '@mapbox/vector-tile';
 import Protobuf from 'pbf';
 
-import { OsmJSONParser, OsmXMLParser } from '../data/parsers/index.ts';
-import { utilFetchResponse } from '../util/fetch_response.ts';
+import { OsmJSONParser, OsmXMLParser } from '../data/parsers/index';
+import { utilFetchResponse } from '../util/fetch_response';
 
-import type { ParserOptions, ParserResult } from '../data/parsers/types.ts';
+import type { ParserOptions, ParserResult } from '../data/parsers/types';
 
 // Long-lived parser instances - These persist for the lifetime of the execution context.
 // In a worker, these live at module scope for the worker's lifetime.

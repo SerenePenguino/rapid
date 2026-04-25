@@ -28,14 +28,14 @@ This module contains helper functions that don't belong to any specific domain. 
 
 ### cmd.ts
 ```javascript
-import { utilCmd } from './util/cmd.ts';
+import { utilCmd } from './util/cmd';
 // Returns '⌘A' on Mac, 'Ctrl+A' elsewhere
 const shortcut = utilCmd('⌘A');
 ```
 
 ### keybinding.ts
 ```javascript
-import { utilKeybinding } from './util/keybinding.ts';
+import { utilKeybinding } from './util/keybinding';
 const keybinding = utilKeybinding('my-component');
 keybinding.on('⌘S', save);
 d3.select(document).call(keybinding);
@@ -43,7 +43,7 @@ d3.select(document).call(keybinding);
 
 ### detect.ts
 ```javascript
-import { utilDetect } from './util/detect.ts';
+import { utilDetect } from './util/detect';
 const detected = utilDetect();
 if (detected.os === 'mac') { /* ... */ }
 ```

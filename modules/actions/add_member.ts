@@ -1,10 +1,10 @@
-import { osmJoinWays } from '../lib/multipolygon.ts';
-import { OsmWay } from '../data/OsmWay.ts';
+import { osmJoinWays } from '../lib/multipolygon';
+import { OsmWay } from '../data/OsmWay';
 import { utilArrayGroupBy, utilObjectOmit } from '@rapid-sdk/util';
 
-import type { Action } from './types.ts';
-import type { Graph } from '../lib/Graph.ts';
-import type { OsmRelation, OsmRelationMember, IndexedMember } from '../data/OsmRelation.ts';
+import type { Action } from './types';
+import type { Graph } from '../lib/Graph';
+import type { OsmRelation, OsmRelationMember, IndexedMember } from '../data/OsmRelation';
 
 
 /** InsertPair data for paired member insertion */

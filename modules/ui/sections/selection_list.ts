@@ -3,7 +3,7 @@ import { select as d3_select } from 'd3-selection';
 
 import { uiIcon } from '../icon';
 import { uiSection } from '../section';
-import { utilHighlightEntities } from '../../util/util.ts';
+import { utilHighlightEntities } from '../../util/util';
 
 
 export function uiSectionSelectionList(context) {

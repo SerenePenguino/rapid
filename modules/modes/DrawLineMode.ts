@@ -1,19 +1,19 @@
 import { vecEqual, vecLength, vecRotate, vecSubtract } from '@rapid-sdk/math';
 
-import { AbstractMode } from './AbstractMode.ts';
-import { actionAddEntity } from '../actions/add_entity.ts';
-import { actionAddMidpoint } from '../actions/add_midpoint.ts';
-import { actionAddVertex } from '../actions/add_vertex.ts';
-import { actionMoveNode } from '../actions/move_node.ts';
+import { AbstractMode } from './AbstractMode';
+import { actionAddEntity } from '../actions/add_entity';
+import { actionAddMidpoint } from '../actions/add_midpoint';
+import { actionAddVertex } from '../actions/add_vertex';
+import { actionMoveNode } from '../actions/move_node';
 import { geoChooseEdge } from '../geo/geom';
-import { OsmNode, OsmWay } from '../data/index.ts';
+import { OsmNode, OsmWay } from '../data/index';
 
-import type { Context } from '../Context.ts';
-import type { EventData } from '../behaviors/AbstractBehavior.ts';
-import type { Graph } from '../lib/Graph.ts';
+import type { Context } from '../Context';
+import type { EventData } from '../behaviors/AbstractBehavior';
+import type { Graph } from '../lib/Graph';
 import type { Vec2 } from '@rapid-sdk/math';
-import type { Action } from '../actions/types.ts';
-import type { OsmTags } from '../data/types.ts';
+import type { Action } from '../actions/types';
+import type { OsmTags } from '../data/types';
 
 const DEBUG = false;
 

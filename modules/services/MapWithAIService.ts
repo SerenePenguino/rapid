@@ -1,12 +1,12 @@
 import { Tiler } from '@rapid-sdk/math';
 
-import { AbstractSystem } from '../core/AbstractSystem.ts';
-import { Graph, RapidDataset, Tree } from '../lib/index.ts';
-import { OsmNode, OsmWay } from '../data/index.ts';
+import { AbstractSystem } from '../core/AbstractSystem';
+import { Graph, RapidDataset, Tree } from '../lib/index';
+import { OsmNode, OsmWay } from '../data/index';
 
-import type { Context } from '../Context.ts';
-import type { OsmEntity } from '../data/OsmEntity.ts';
-import type { ParserResult, ParsedWay } from '../data/parsers/types.ts';
+import type { Context } from '../Context';
+import type { OsmEntity } from '../data/OsmEntity';
+import type { ParserResult, ParsedWay } from '../data/parsers/types';
 import type { Extent, Tile } from '@rapid-sdk/math';
 
 

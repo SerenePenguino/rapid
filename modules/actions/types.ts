@@ -4,7 +4,7 @@
  * @module
  */
 
-import type { Graph } from '../lib/Graph.ts';
+import type { Graph } from '../lib/Graph';
 
 
 /**

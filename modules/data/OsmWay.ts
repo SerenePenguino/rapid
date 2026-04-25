@@ -1,13 +1,13 @@
 import { Extent, vecCross } from '@rapid-sdk/math';
 import { utilArrayUniq } from '@rapid-sdk/util';
 
-import { OsmEntity, OsmEntityProps } from './OsmEntity.ts';
-import { osmLanes } from '../lib/lanes.ts';
+import { OsmEntity, OsmEntityProps } from './OsmEntity';
+import { osmLanes } from '../lib/lanes';
 
-import type { Context } from '../Context.ts';
-import type { Graph } from '../lib/Graph.ts';
-import type { OsmNode, OsmTags, TagKeyValueLookup, Vec2 } from './types.ts';
-import type { GeoJSONObject } from '../lib/types.ts';
+import type { Context } from '../Context';
+import type { Graph } from '../lib/Graph';
+import type { OsmNode, OsmTags, TagKeyValueLookup, Vec2 } from './types';
+import type { GeoJSONObject } from '../lib/types';
 
 
 // Filter function to eliminate consecutive duplicates.

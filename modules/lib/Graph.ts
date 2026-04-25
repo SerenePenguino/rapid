@@ -1,9 +1,9 @@
-import { Difference } from './Difference.ts';
-import { utilIterable } from '../util/iterable.ts';
+import { Difference } from './Difference';
+import { utilIterable } from '../util/iterable';
 
-import type { Context } from '../Context.ts';
-import type { Iterable, OneOrMore } from '../util/iterable.ts';
-import type { OsmEntity, OsmNode, OsmRelation, OsmWay } from '../data/types.ts';
+import type { Context } from '../Context';
+import type { Iterable, OneOrMore } from '../util/iterable';
+import type { OsmEntity, OsmNode, OsmRelation, OsmWay } from '../data/types';
 
 
 /**

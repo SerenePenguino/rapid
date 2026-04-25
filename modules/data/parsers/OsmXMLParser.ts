@@ -17,8 +17,8 @@ import type {
   ParsedUser,
   ParsedUserBlock,
   ParsedWay,
-} from './types.ts';
-import type { OsmTags } from '../types.ts';
+} from './types';
+import type { OsmTags } from '../types';
 
 
 /**

@@ -1,15 +1,15 @@
 import { utilArrayUnion, utilArrayUniq } from '@rapid-sdk/util';
 
-import { AbstractSystem } from './AbstractSystem.ts';
-import { actionDiscardTags } from '../actions/discard_tags.ts';
-import { actionMergeRemoteChanges } from '../actions/merge_remote_changes.ts';
-import { actionRevert } from '../actions/revert.ts';
-import { createOsmEntity } from '../data/index.ts';
-import { Graph } from '../lib/Graph.ts';
+import { AbstractSystem } from './AbstractSystem';
+import { actionDiscardTags } from '../actions/discard_tags';
+import { actionMergeRemoteChanges } from '../actions/merge_remote_changes';
+import { actionRevert } from '../actions/revert';
+import { createOsmEntity } from '../data/index';
+import { Graph } from '../lib/Graph';
 
-import type { Context } from '../Context.ts';
-import type { OsmChangeset } from '../data/OsmChangeset.ts';
-import type { OsmEntity } from '../data/OsmEntity.ts';
+import type { Context } from '../Context';
+import type { OsmChangeset } from '../data/OsmChangeset';
+import type { OsmEntity } from '../data/OsmEntity';
 
 
 /** Represents an error that occurred during the upload process */

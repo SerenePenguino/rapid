@@ -1,12 +1,12 @@
 import { vecLength } from '@rapid-sdk/math';
 
-import { AbstractBehavior } from './AbstractBehavior.ts';
-import { utilDetect } from '../util/detect.ts';
+import { AbstractBehavior } from './AbstractBehavior';
+import { utilDetect } from '../util/detect';
 // import { geoChooseEdge } from '../geo/geom';
 
 import type { FederatedPointerEvent } from 'pixi.js';
-import type { EventData } from './AbstractBehavior.ts';
-import type { Context } from '../Context.ts';
+import type { EventData } from './AbstractBehavior';
+import type { Context } from '../Context';
 
 const NEAR_TOLERANCE = 4;
 const FAR_TOLERANCE = 12;

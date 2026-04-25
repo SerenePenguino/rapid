@@ -4,7 +4,7 @@ import { interpolateRgb } from 'd3-interpolate';
 
 import { uiIcon } from '../icon';
 import { uiTooltip } from '../tooltip';
-import { utilCmd } from '../../util/cmd.ts';
+import { utilCmd } from '../../util/cmd';
 
 
 /**

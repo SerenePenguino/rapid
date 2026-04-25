@@ -1,13 +1,13 @@
 import { geoArea as d3_geoArea } from 'd3-geo';
 import { geomPolygonContainsPolygon, geomPolygonIntersectsPolygon } from '@rapid-sdk/math';
 
-import { OsmEntity, OsmEntityProps } from './OsmEntity.ts';
-import { osmJoinWays } from '../lib/multipolygon.ts';
+import { OsmEntity, OsmEntityProps } from './OsmEntity';
+import { osmJoinWays } from '../lib/multipolygon';
 
-import type { Context } from '../Context.ts';
-import type { GeoJSONObject } from '../lib/types.ts';
-import type { Graph } from '../lib/Graph.ts';
-import type { EntityType, Vec2 } from './types.ts';
+import type { Context } from '../Context';
+import type { GeoJSONObject } from '../lib/types';
+import type { Graph } from '../lib/Graph';
+import type { EntityType, Vec2 } from './types';
 
 
 /**

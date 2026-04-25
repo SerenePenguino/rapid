@@ -4,7 +4,7 @@ import { utilArrayIdentical } from '@rapid-sdk/util';
 
 import { uiIcon } from '../icon';
 import { uiSection } from '../section';
-import { utilHighlightEntities } from '../../util/util.ts';
+import { utilHighlightEntities } from '../../util/util';
 
 
 export function uiSectionEntityIssues(context) {

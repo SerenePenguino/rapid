@@ -3,18 +3,18 @@ import {
   geomLineIntersection, vecAngle, vecInterp
 } from '@rapid-sdk/math';
 
-import { actionAddMidpoint } from '../actions/add_midpoint.ts';
-import { actionChangeTags } from '../actions/change_tags.ts';
-import { actionMergeNodes } from '../actions/merge_nodes.ts';
-import { geoHasSelfIntersections } from '../geo/geom.ts';
-import { ValidationIssue } from '../lib/ValidationIssue.ts';
-import { ValidationFix } from '../lib/ValidationFix.ts';
+import { actionAddMidpoint } from '../actions/add_midpoint';
+import { actionChangeTags } from '../actions/change_tags';
+import { actionMergeNodes } from '../actions/merge_nodes';
+import { geoHasSelfIntersections } from '../geo/geom';
+import { ValidationIssue } from '../lib/ValidationIssue';
+import { ValidationFix } from '../lib/ValidationFix';
 
-import type { Context } from '../Context.ts';
+import type { Context } from '../Context';
 import type { D3Selection } from 'd3-selection';
-import type { Graph } from '../lib/Graph.ts';
-import type { OsmEntity, OsmNode, OsmTags, OsmWay } from '../data/types.ts';
-import type { ValidatorFunction, ValidatorResult } from './types.ts';
+import type { Graph } from '../lib/Graph';
+import type { OsmEntity, OsmNode, OsmTags, OsmWay } from '../data/types';
+import type { ValidatorFunction, ValidatorResult } from './types';
 
 
 /**

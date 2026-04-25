@@ -3,7 +3,7 @@ import { utilGetAllNodes } from '@rapid-sdk/util';
 
 import { actionReflect } from '../actions/reflect';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
-import { utilTotalExtent } from '../util/util.ts';
+import { utilTotalExtent } from '../util/util';
 
 
 export function operationReflectShort(context, selectedIDs) {

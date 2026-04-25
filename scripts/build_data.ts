@@ -3,12 +3,12 @@ import { $, Glob } from 'bun';
 import stringify from 'json-stringify-pretty-compact';
 import { styleText } from 'node:util';
 
-import * as CLDR from './cldr.ts';
+import * as CLDR from './cldr';
 
-import type { ImageryInput } from '../modules/core/ImagerySystem.ts';
-import type { SchemaInput } from '../modules/core/SchemaSystem.ts';
-import type { CategoryProps } from '../modules/lib/Category.ts';
-import type { PresetProps } from '../modules/lib/Preset.ts';
+import type { ImageryInput } from '../modules/core/ImagerySystem';
+import type { SchemaInput } from '../modules/core/SchemaSystem';
+import type { CategoryProps } from '../modules/lib/Category';
+import type { PresetProps } from '../modules/lib/Preset';
 
 const localeCompare = new Intl.Collator('en').compare;
 

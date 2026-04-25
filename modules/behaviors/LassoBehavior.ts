@@ -1,11 +1,11 @@
 import { Extent, geomPointInPolygon } from '@rapid-sdk/math';
 import { utilArrayIntersection } from '@rapid-sdk/util';
 
-import { AbstractBehavior } from './AbstractBehavior.ts';
+import { AbstractBehavior } from './AbstractBehavior';
 
-import type { Context } from '../Context.ts';
-import type { OsmNode } from '../data/types.ts';
-import type { PixiLayerMapUI } from '../pixi/PixiLayerMapUI.ts';
+import type { Context } from '../Context';
+import type { OsmNode } from '../data/types';
+import type { PixiLayerMapUI } from '../pixi/PixiLayerMapUI';
 import type { Vec2 } from '@rapid-sdk/math';
 
 

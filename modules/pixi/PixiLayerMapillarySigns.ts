@@ -1,11 +1,11 @@
 import type { Viewport } from '@rapid-sdk/math';
 
-import { AbstractPixiLayer } from './AbstractPixiLayer.ts';
-import { PixiFeaturePoint } from './PixiFeaturePoint.ts';
+import { AbstractPixiLayer } from './AbstractPixiLayer';
+import { PixiFeaturePoint } from './PixiFeaturePoint';
 
-import type { MatchedStyle } from '../core/StyleSystem.ts';
-import type { MarkerData } from '../data/MarkerData.ts';
-import type { PixiScene } from './PixiScene.ts';
+import type { MatchedStyle } from '../core/StyleSystem';
+import type { MarkerData } from '../data/MarkerData';
+import type { PixiScene } from './PixiScene';
 
 const MINZOOM = 12;
 

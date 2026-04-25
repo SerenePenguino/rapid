@@ -2,7 +2,7 @@
 import { utilArrayDifference, utilArrayUniq } from '@rapid-sdk/util';
 
 import { localize } from './helper';
-import { createOsmEntity } from '../../data/index.ts';
+import { createOsmEntity } from '../../data/index';
 import { uiIcon } from '../icon';
 import { UiCurtain } from './UiCurtain';
 

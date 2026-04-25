@@ -4,7 +4,7 @@ import { utilArrayUniq } from '@rapid-sdk/util';
 
 import { uiIcon } from './icon';
 import { uiModal } from './modal';
-import { utilCmd, utilDetect } from '../util/index.ts';
+import { utilCmd, utilDetect } from '../util/index';
 
 
 /**

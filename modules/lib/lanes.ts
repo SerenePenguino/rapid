@@ -1,4 +1,4 @@
-import type { OsmTags, OsmWay } from '../data/types.ts';
+import type { OsmTags, OsmWay } from '../data/types';
 
 /**
  * Valid turn lane values per OSM tagging.

@@ -3,14 +3,14 @@ import { Tiler, geoSphericalDistance } from '@rapid-sdk/math';
 import { VectorTile } from '@mapbox/vector-tile';
 import Protobuf from 'pbf';
 
-import { AbstractSystem } from '../core/AbstractSystem.ts';
-import { MarkerData, GeoJSONData } from '../data/index.ts';
+import { AbstractSystem } from '../core/AbstractSystem';
+import { MarkerData, GeoJSONData } from '../data/index';
 
-import type { Context } from '../Context.ts';
+import type { Context } from '../Context';
 import type { D3EnterSelection, D3Selection } from 'd3-selection';
-import type { GeoJSONProps } from '../data/GeoJSONData.ts';
-import type { MarkerProps } from '../data/MarkerData.ts';
-import type { MVTFeatureResult } from '../core/NetworkSystem.worker.ts';
+import type { GeoJSONProps } from '../data/GeoJSONData';
+import type { MarkerProps } from '../data/MarkerData';
+import type { MVTFeatureResult } from '../core/NetworkSystem.worker';
 import type {
   ComponentSize as MlyComponentSize, FilterExpression, Image as MlyImage, NavigationDirection,
   OutlineTag, OutlineTagOptions, PolygonGeometry, SequenceComponent, TagComponent, Viewer,

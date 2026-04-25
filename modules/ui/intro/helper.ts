@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { geoSphericalDistance, vecNormalizedDot } from '@rapid-sdk/math';
-import { utilCmd } from '../../util/cmd.ts';
+import { utilCmd } from '../../util/cmd';
 
 /**
  * Insert an icon

@@ -15,7 +15,7 @@ import type {
   ParsedUser,
   ParsedUserBlock,
   ParsedWay,
-} from './types.ts';
+} from './types';
 
 
 /**

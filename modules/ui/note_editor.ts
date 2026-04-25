@@ -7,7 +7,7 @@ import { uiNoteComments } from './note_comments';
 import { uiNoteHeader } from './note_header';
 import { uiNoteReport } from './note_report';
 import { UiViewOn } from './UiViewOn';
-import { utilNoAuto, utilRebind } from '../util/index.ts';
+import { utilNoAuto, utilRebind } from '../util/index';
 
 
 export function uiNoteEditor(context) {

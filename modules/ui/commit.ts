@@ -4,14 +4,14 @@ import { select as d3_select } from 'd3-selection';
 import { utilArrayGroupBy, utilUniqueString } from '@rapid-sdk/util';
 import deepEqual from 'fast-deep-equal';
 
-import { OsmChangeset } from '../data/OsmChangeset.ts';
+import { OsmChangeset } from '../data/OsmChangeset';
 import { uiIcon } from './icon';
 import { uiTooltip } from './tooltip';
 import { uiChangesetEditor } from './changeset_editor';
 import { uiSectionChanges } from './sections/changes';
 import { uiCommitWarnings } from './commit_warnings';
 import { uiSectionRawTagEditor } from './sections/raw_tag_editor';
-import { utilDetect, utilRebind } from '../util/index.ts';
+import { utilDetect, utilRebind } from '../util/index';
 
 
 const readOnlyTags = [

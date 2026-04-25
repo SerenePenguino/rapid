@@ -1,14 +1,14 @@
 import { RAD2DEG, geoSphericalDistance, vecAngle } from '@rapid-sdk/math';
 import { utilArrayDifference, utilArrayUniq } from '@rapid-sdk/util';
 
-import { actionDeleteRelation } from '../actions/delete_relation.ts';
-import { actionReverse } from '../actions/reverse.ts';
-import { actionSplit } from '../actions/split.ts';
-import { Graph } from './Graph.ts';
+import { actionDeleteRelation } from '../actions/delete_relation';
+import { actionReverse } from '../actions/reverse';
+import { actionSplit } from '../actions/split';
+import { Graph } from './Graph';
 
-import type { Context } from '../Context.ts';
-import type { OsmEntity, OsmNode, OsmRelation, OsmWay } from '../data/types.ts';
-import type { Action } from '../actions/types.ts';
+import type { Context } from '../Context';
+import type { OsmEntity, OsmNode, OsmRelation, OsmWay } from '../data/types';
+import type { Action } from '../actions/types';
 import type { Vec2 } from '@rapid-sdk/math';
 
 

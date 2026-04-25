@@ -1,8 +1,8 @@
 import { utilQsString } from '@rapid-sdk/util';
 
-import { AbstractSystem } from '../core/AbstractSystem.ts';
+import { AbstractSystem } from '../core/AbstractSystem';
 
-import type { Context } from '../Context.ts';
+import type { Context } from '../Context';
 
 /** Base URL for the Wikidata MediaWiki API */
 const WIKIDATA_API = 'https://www.wikidata.org/w/api.php?';

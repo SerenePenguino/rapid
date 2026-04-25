@@ -4,14 +4,14 @@ import {
   numClamp, numWrap, vecRotate, vecSubtract
 } from '@rapid-sdk/math';
 
-import { AbstractSystem } from './AbstractSystem.ts';
-import { MarkerData } from '../data/MarkerData.ts';
-import { utilTotalExtent } from '../util/util.ts';
+import { AbstractSystem } from './AbstractSystem';
+import { MarkerData } from '../data/MarkerData';
+import { utilTotalExtent } from '../util/util';
 
-import type { Context } from '../Context.ts';
+import type { Context } from '../Context';
 import type { D3EnterSelection, D3Selection } from 'd3-selection';
-import type { Difference } from '../lib/Difference.ts';
-import type { OsmEntity } from '../data/OsmEntity.ts';
+import type { Difference } from '../lib/Difference';
+import type { OsmEntity } from '../data/OsmEntity';
 import type { TransformProps, Vec2 } from '@rapid-sdk/math';
 
 type AreaFillMode = 'wireframe' | 'partial' | 'full';

@@ -1,11 +1,11 @@
 import { vecSubtract } from '@rapid-sdk/math';
 
-import { AbstractMode } from './AbstractMode.ts';
-import { actionMove } from '../actions/move.ts';
+import { AbstractMode } from './AbstractMode';
+import { actionMove } from '../actions/move';
 
-import type { Context } from '../Context.ts';
-import type { MoveCache } from '../actions/move.ts';
-import type { OsmNode } from '../data/OsmNode.ts';
+import type { Context } from '../Context';
+import type { MoveCache } from '../actions/move';
+import type { OsmNode } from '../data/OsmNode';
 import type { Vec2 } from '@rapid-sdk/math';
 
 

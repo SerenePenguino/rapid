@@ -5,7 +5,7 @@ import { uiOsmoseDetails } from './osmose_details';
 import { uiOsmoseHeader } from './osmose_header';
 import { uiIcon } from './icon';
 import { UiViewOn } from './UiViewOn';
-import { utilRebind } from '../util/rebind.ts';
+import { utilRebind } from '../util/rebind';
 
 
 export function uiOsmoseEditor(context) {

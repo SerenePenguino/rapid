@@ -3,12 +3,12 @@ import {
   DEG2RAD, vecAdd, vecEqual, vecInterp, vecLength,
   vecNormalize, vecProject, vecScale, vecSubtract
 } from '@rapid-sdk/math';
-import { geoOrthoCalcScore, geoOrthoCanOrthogonalize, geoOrthoNormalizedDotProduct } from '../geo/ortho.ts';
-import { Graph } from '../lib/Graph.ts';
-import { OsmNode } from '../data/OsmNode.ts';
-import { OsmWay } from '../data/OsmWay.ts';
+import { geoOrthoCalcScore, geoOrthoCanOrthogonalize, geoOrthoNormalizedDotProduct } from '../geo/ortho';
+import { Graph } from '../lib/Graph';
+import { OsmNode } from '../data/OsmNode';
+import { OsmWay } from '../data/OsmWay';
 
-import type { Action } from './types.ts';
+import type { Action } from './types';
 import type { Vec2, Viewport } from '@rapid-sdk/math';
 
 

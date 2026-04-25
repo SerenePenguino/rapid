@@ -3,7 +3,7 @@ import { select as d3_select } from 'd3-selection';
 
 import { uiTooltip } from '../tooltip';
 import { uiSection } from '../section';
-import { utilGetSetValue, utilNoAuto } from '../../util/index.ts';
+import { utilGetSetValue, utilNoAuto } from '../../util/index';
 
 
 export function uiSectionValidationRules(context) {

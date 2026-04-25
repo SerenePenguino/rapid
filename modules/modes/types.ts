@@ -4,21 +4,21 @@
  * @module
  */
 
-import type { Context } from '../Context.ts';
+import type { Context } from '../Context';
 
-import type { AbstractMode } from './AbstractMode.ts';
-import type { AddNoteMode } from './AddNoteMode.ts';
-import type { AddPointMode } from './AddPointMode.ts';
-import type { BrowseMode } from './BrowseMode.ts';
-import type { DragNodeMode } from './DragNodeMode.ts';
-import type { DragNoteMode } from './DragNoteMode.ts';
-import type { DrawAreaMode } from './DrawAreaMode.ts';
-import type { DrawLineMode } from './DrawLineMode.ts';
-import type { MoveMode } from './MoveMode.ts';
-import type { RotateMode } from './RotateMode.ts';
-import type { SaveMode } from './SaveMode.ts';
-import type { SelectMode } from './SelectMode.ts';
-import type { SelectOsmMode } from './SelectOsmMode.ts';
+import type { AbstractMode } from './AbstractMode';
+import type { AddNoteMode } from './AddNoteMode';
+import type { AddPointMode } from './AddPointMode';
+import type { BrowseMode } from './BrowseMode';
+import type { DragNodeMode } from './DragNodeMode';
+import type { DragNoteMode } from './DragNoteMode';
+import type { DrawAreaMode } from './DrawAreaMode';
+import type { DrawLineMode } from './DrawLineMode';
+import type { MoveMode } from './MoveMode';
+import type { RotateMode } from './RotateMode';
+import type { SaveMode } from './SaveMode';
+import type { SelectMode } from './SelectMode';
+import type { SelectOsmMode } from './SelectOsmMode';
 
 /** A Mode class constructor */
 export type ModeConstructor = new (context: Context) => AbstractMode;

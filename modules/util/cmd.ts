@@ -1,5 +1,5 @@
-import { utilDetect } from './detect.ts';
-import type { Context } from '../Context.ts';
+import { utilDetect } from './detect';
+import type { Context } from '../Context';
 
 
 /** A key combo symbol like '⌘', '⇧', '⌥', '⌃' */

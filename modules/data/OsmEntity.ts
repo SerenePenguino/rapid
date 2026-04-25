@@ -1,11 +1,11 @@
 import { utilArrayUnion, utilUnicodeCharsTruncated } from '@rapid-sdk/util';
 
-import { AbstractData, AbstractDataProps } from './AbstractData.ts';
+import { AbstractData, AbstractDataProps } from './AbstractData';
 
-import type { Context } from '../Context.ts';
-import type { GeoJSONObject } from '../lib/types.ts';
-import type { Graph } from '../lib/Graph.ts';
-import type { OsmTags } from './types.ts';
+import type { Context } from '../Context';
+import type { GeoJSONObject } from '../lib/types';
+import type { Graph } from '../lib/Graph';
+import type { OsmTags } from './types';
 
 
 /**

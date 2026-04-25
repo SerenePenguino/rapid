@@ -6,9 +6,9 @@ import { Extent, geoSphericalDistance } from '@rapid-sdk/math';
 import { utilGetAllNodes } from '@rapid-sdk/util';
 
 import { AbstractUiCard } from './AbstractUiCard';
-import { MarkerData } from '../../data/MarkerData.ts';
+import { MarkerData } from '../../data/MarkerData';
 import { uiIcon } from '../icon';
-import { utilCmd } from '../../util/cmd.ts';
+import { utilCmd } from '../../util/cmd';
 
 
 // using WGS84 authalic radius (6371007.1809 m)

@@ -1,8 +1,8 @@
-import { AbstractMode } from './AbstractMode.ts';
+import { AbstractMode } from './AbstractMode';
 import { operationPaste } from '../operations/paste';
 
-import type { Context } from '../Context.ts';
-import type { EventData } from '../behaviors/AbstractBehavior.ts';
+import type { Context } from '../Context';
+import type { EventData } from '../behaviors/AbstractBehavior';
 
 const DEBUG = false;
 

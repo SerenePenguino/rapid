@@ -1,13 +1,13 @@
-import { actionDeleteNode } from './delete_node.ts';
-import { actionDeleteWay } from './delete_way.ts';
+import { actionDeleteNode } from './delete_node';
+import { actionDeleteWay } from './delete_way';
 import { utilArrayUniq } from '@rapid-sdk/util';
 
-import type { Action } from './types.ts';
-import type { EntityType } from '../data/types.ts';
-import type { Graph } from '../lib/Graph.ts';
-import type { OsmNode } from '../data/OsmNode.ts';
-import type { OsmRelation, OsmRelationMember } from '../data/OsmRelation.ts';
-import type { OsmWay } from '../data/OsmWay.ts';
+import type { Action } from './types';
+import type { EntityType } from '../data/types';
+import type { Graph } from '../lib/Graph';
+import type { OsmNode } from '../data/OsmNode';
+import type { OsmRelation, OsmRelationMember } from '../data/OsmRelation';
+import type { OsmWay } from '../data/OsmWay';
 
 
 /**

@@ -1,24 +1,24 @@
-import { EsriService } from './EsriService.ts';
-import { GeoScribbleService } from './GeoScribbleService.ts';
-import { KartaviewService } from './KartaviewService.ts';
-import { KeepRightService } from './KeepRightService.ts';
-import { MapillaryService } from './MapillaryService.ts';
-import { MapRouletteService } from './MapRouletteService.ts';
-import { MapWithAIService } from './MapWithAIService.ts';
-import { NominatimService } from './NominatimService.ts';
-import { NsiService } from './NsiService.ts';
-import { OsmService } from './OsmService.ts';
-import { OsmoseService } from './OsmoseService.ts';
-import { OsmWikibaseService } from './OsmWikibaseService.ts';
-import { OvertureService } from './OvertureService.ts';
-import { StreetsideService } from './StreetsideService.ts';
-import { TaginfoService } from './TaginfoService.ts';
-import { VectorTileService } from './VectorTileService.ts';
-import { WaybackService } from './WaybackService.ts';
-import { WikidataService } from './WikidataService.ts';
-import { WikipediaService } from './WikipediaService.ts';
+import { EsriService } from './EsriService';
+import { GeoScribbleService } from './GeoScribbleService';
+import { KartaviewService } from './KartaviewService';
+import { KeepRightService } from './KeepRightService';
+import { MapillaryService } from './MapillaryService';
+import { MapRouletteService } from './MapRouletteService';
+import { MapWithAIService } from './MapWithAIService';
+import { NominatimService } from './NominatimService';
+import { NsiService } from './NsiService';
+import { OsmService } from './OsmService';
+import { OsmoseService } from './OsmoseService';
+import { OsmWikibaseService } from './OsmWikibaseService';
+import { OvertureService } from './OvertureService';
+import { StreetsideService } from './StreetsideService';
+import { TaginfoService } from './TaginfoService';
+import { VectorTileService } from './VectorTileService';
+import { WaybackService } from './WaybackService';
+import { WikidataService } from './WikidataService';
+import { WikipediaService } from './WikipediaService';
 
-import type { ServiceConstructor } from './types.ts';
+import type { ServiceConstructor } from './types';
 
 export {
   EsriService,
@@ -42,7 +42,7 @@ export {
   WikipediaService
 };
 
-export type { Services, ServiceConstructor } from './types.ts';
+export type { Services, ServiceConstructor } from './types';
 
 /** Registry for available service constructors */
 interface ServiceRegistry {

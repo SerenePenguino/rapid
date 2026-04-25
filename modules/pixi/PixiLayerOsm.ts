@@ -1,16 +1,16 @@
 import * as PIXI from 'pixi.js';
 import { vecAngle, vecLength, vecInterp } from '@rapid-sdk/math';
 
-import { AbstractPixiLayer } from './AbstractPixiLayer.ts';
-import { PixiFeatureLine } from './PixiFeatureLine.ts';
-import { PixiFeaturePoint } from './PixiFeaturePoint.ts';
-import { PixiFeaturePolygon } from './PixiFeaturePolygon.ts';
+import { AbstractPixiLayer } from './AbstractPixiLayer';
+import { PixiFeatureLine } from './PixiFeatureLine';
+import { PixiFeaturePoint } from './PixiFeaturePoint';
+import { PixiFeaturePolygon } from './PixiFeaturePolygon';
 
 import type { Vec2, Viewport } from '@rapid-sdk/math';
-import type { OsmEntity, OsmNode, OsmRelationMember, OsmTags } from '../data/types.ts';
-import type { MatchedStyle } from '../core/StyleSystem.ts';
-import type { PixiLayerMapUI } from './PixiLayerMapUI.ts';
-import type { PixiScene } from './PixiScene.ts';
+import type { OsmEntity, OsmNode, OsmRelationMember, OsmTags } from '../data/types';
+import type { MatchedStyle } from '../core/StyleSystem';
+import type { PixiLayerMapUI } from './PixiLayerMapUI';
+import type { PixiScene } from './PixiScene';
 
 
 /** Minimum zoom level where OSM data is rendered */

@@ -1,13 +1,13 @@
-import { actionAddMember } from './add_member.ts';
+import { actionAddMember } from './add_member';
 import { geoSphericalDistance, numWrap } from '@rapid-sdk/math';
-import { OsmRelation } from '../data/OsmRelation.ts';
-import { OsmWay } from '../data/OsmWay.ts';
+import { OsmRelation } from '../data/OsmRelation';
+import { OsmWay } from '../data/OsmWay';
 import { utilArrayIntersection, utilArrayUniq } from '@rapid-sdk/util';
 
-import type { Action } from './types.ts';
-import type { Graph } from '../lib/Graph.ts';
-import type { OsmNode } from '../data/OsmNode.ts';
-import type { OsmRelationMember } from '../data/OsmRelation.ts';
+import type { Action } from './types';
+import type { Graph } from '../lib/Graph';
+import type { OsmNode } from '../data/OsmNode';
+import type { OsmRelationMember } from '../data/OsmRelation';
 
 
 /** History preservation strategy for split action */

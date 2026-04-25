@@ -1,9 +1,9 @@
-import { actionDeleteRelation } from './delete_relation.ts';
-import { actionDeleteWay } from './delete_way.ts';
+import { actionDeleteRelation } from './delete_relation';
+import { actionDeleteWay } from './delete_way';
 
-import type { Action } from './types.ts';
-import type { Graph } from '../lib/Graph.ts';
-import type { OsmNode } from '../data/OsmNode.ts';
+import type { Action } from './types';
+import type { Graph } from '../lib/Graph';
+import type { OsmNode } from '../data/OsmNode';
 
 
 /**

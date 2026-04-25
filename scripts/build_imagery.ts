@@ -2,8 +2,8 @@ import stringify from 'json-stringify-pretty-compact';
 import { stat } from 'node:fs/promises';
 import { styleText } from 'node:util';
 
-import type { ImageryInput } from '../modules/core/ImagerySystem.ts';
-import type { ImagerySourceProps } from '../modules/lib/ImagerySource.ts';
+import type { ImageryInput } from '../modules/core/ImagerySystem';
+import type { ImagerySourceProps } from '../modules/lib/ImagerySource';
 
 const localeCompare = new Intl.Collator('en').compare;
 

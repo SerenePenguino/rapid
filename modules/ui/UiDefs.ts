@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { selection, select } from 'd3-selection';
 
-import { utilFetchResponse } from '../util/fetch_response.ts';
+import { utilFetchResponse } from '../util/fetch_response';
 
 
 /**

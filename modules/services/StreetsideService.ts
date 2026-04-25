@@ -7,14 +7,14 @@ import {
 
 import { utilQsString } from '@rapid-sdk/util';
 
-import { AbstractSystem } from '../core/AbstractSystem.ts';
-import { MarkerData, GeoJSONData } from '../data/index.ts';
+import { AbstractSystem } from '../core/AbstractSystem';
+import { MarkerData, GeoJSONData } from '../data/index';
 import { uiIcon } from '../ui/icon';
 
-import type { Context } from '../Context.ts';
+import type { Context } from '../Context';
 import type { D3EnterSelection, D3Selection } from 'd3-selection';
-import type { GeoJSONProps } from '../data/GeoJSONData.ts';
-import type { MarkerProps } from '../data/MarkerData.ts';
+import type { GeoJSONProps } from '../data/GeoJSONData';
+import type { MarkerProps } from '../data/MarkerData';
 import type { Tile, Vec2 } from '@rapid-sdk/math';
 
 

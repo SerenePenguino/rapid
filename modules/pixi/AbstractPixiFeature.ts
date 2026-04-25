@@ -1,15 +1,15 @@
 import * as PIXI from 'pixi.js';
 import { merge as deepMerge } from 'lodash-es';
-import { PixiGeometryPart } from './PixiGeometryPart.ts';
-import { styleDefaults } from '../lib/Style.ts';
+import { PixiGeometryPart } from './PixiGeometryPart';
+import { styleDefaults } from '../lib/Style';
 
-import type { AbstractPixiLayer } from './AbstractPixiLayer.ts';
-import type { Context } from '../Context.ts';
-import type { GeometryPart } from '../lib/GeometryPart.ts';
-import type { GraphicsSystem } from '../core/GraphicsSystem.ts';
-import type { MinimalStyleProps, StyleProps } from '../lib/Style.ts';
-import type { PixiScene } from './PixiScene.ts';
-import type { SingularGeometryType } from '../lib/types.ts';
+import type { AbstractPixiLayer } from './AbstractPixiLayer';
+import type { Context } from '../Context';
+import type { GeometryPart } from '../lib/GeometryPart';
+import type { GraphicsSystem } from '../core/GraphicsSystem';
+import type { MinimalStyleProps, StyleProps } from '../lib/Style';
+import type { PixiScene } from './PixiScene';
+import type { SingularGeometryType } from '../lib/types';
 import type { Viewport } from '@rapid-sdk/math';
 
 /** Extended PIXI.Container with feature reference */

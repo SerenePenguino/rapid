@@ -4,7 +4,7 @@ import { selection } from 'd3-selection';
 import { UiRapidDatasetToggle } from '../UiRapidDatasetToggle';
 import { UiRapidPowerUserFeatures } from '../UiRapidPowerUserFeatures';
 import { uiTooltip } from '../tooltip';
-import { utilCmd } from '../../util/cmd.ts';
+import { utilCmd } from '../../util/cmd';
 
 
 /**

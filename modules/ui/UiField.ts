@@ -8,7 +8,7 @@ import { uiTooltip } from './tooltip';
 // import { uiFieldHelp } from './field_help';
 import { uiFields } from './fields/index';
 import { uiTagReference } from './tag_reference';
-import { utilRebind, utilTotalExtent } from '../util/index.ts';
+import { utilRebind, utilTotalExtent } from '../util/index';
 import { LANGUAGE_SUFFIX_REGEX } from './fields/localized';
 
 

@@ -2,20 +2,20 @@ import { select as d3_select } from 'd3-selection';
 import { DEG2RAD, vecRotate } from '@rapid-sdk/math';
 import { utilArrayIdentical, utilGetAllNodes } from '@rapid-sdk/util';
 
-import { AbstractMode } from './AbstractMode.ts';
-import { actionDeleteRelation } from '../actions/delete_relation.ts';
-import { actionMove, actionRotate } from '../actions/index.ts';
+import { AbstractMode } from './AbstractMode';
+import { actionDeleteRelation } from '../actions/delete_relation';
+import { actionMove, actionRotate } from '../actions/index';
 import * as Operations from '../operations/index';
-import { utilCmd, utilKeybinding, utilTotalExtent } from '../util/index.ts';
+import { utilCmd, utilKeybinding, utilTotalExtent } from '../util/index';
 
-import type { Context } from '../Context.ts';
-import type { EventData } from '../behaviors/AbstractBehavior.ts';
+import type { Context } from '../Context';
+import type { EventData } from '../behaviors/AbstractBehavior';
 import type { Extent } from '@rapid-sdk/math';
-import type { OsmEntity } from '../data/OsmEntity.ts';
-import type { OsmNode } from '../data/OsmNode.ts';
-import type { OsmRelation } from '../data/OsmRelation.ts';
-import type { OsmWay } from '../data/OsmWay.ts';
-import type { Keybinding } from '../util/keybinding.ts';
+import type { OsmEntity } from '../data/OsmEntity';
+import type { OsmNode } from '../data/OsmNode';
+import type { OsmRelation } from '../data/OsmRelation';
+import type { OsmWay } from '../data/OsmWay';
+import type { Keybinding } from '../util/keybinding';
 
 
 /**

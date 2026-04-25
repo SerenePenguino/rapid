@@ -4,16 +4,16 @@
  * @module
  */
 
-import type { Context } from '../Context.ts';
-import type { AbstractBehavior } from './AbstractBehavior.ts';
-import type { DragBehavior } from './DragBehavior.ts';
-import type { DrawBehavior } from './DrawBehavior.ts';
-import type { HoverBehavior } from './HoverBehavior.ts';
-import type { LassoBehavior } from './LassoBehavior.ts';
-import type { MapInteractionBehavior } from './MapInteractionBehavior.ts';
-import type { MapNudgeBehavior } from './MapNudgeBehavior.ts';
-import type { PasteBehavior } from './PasteBehavior.ts';
-import type { SelectBehavior } from './SelectBehavior.ts';
+import type { Context } from '../Context';
+import type { AbstractBehavior } from './AbstractBehavior';
+import type { DragBehavior } from './DragBehavior';
+import type { DrawBehavior } from './DrawBehavior';
+import type { HoverBehavior } from './HoverBehavior';
+import type { LassoBehavior } from './LassoBehavior';
+import type { MapInteractionBehavior } from './MapInteractionBehavior';
+import type { MapNudgeBehavior } from './MapNudgeBehavior';
+import type { PasteBehavior } from './PasteBehavior';
+import type { SelectBehavior } from './SelectBehavior';
 
 /** A Behavior class constructor */
 export type BehaviorConstructor = new (context: Context) => AbstractBehavior;

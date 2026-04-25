@@ -1,9 +1,9 @@
 import * as PIXI from 'pixi.js';
-import { AtlasAllocator, registerAtlasUploader } from './lib/AtlasAllocator.ts';
+import { AtlasAllocator, registerAtlasUploader } from './lib/AtlasAllocator';
 
-import type { AtlasOptions } from './lib/AtlasAllocator.ts';
-import type { Context } from '../Context.ts';
-import type { GraphicsSystem } from '../core/GraphicsSystem.ts';
+import type { AtlasOptions } from './lib/AtlasAllocator';
+import type { Context } from '../Context';
+import type { GraphicsSystem } from '../core/GraphicsSystem';
 
 
 /** Atlas collection containing symbol, text, and tile atlases */

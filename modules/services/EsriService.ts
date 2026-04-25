@@ -1,13 +1,13 @@
 import { Extent, Tiler } from '@rapid-sdk/math';
 import { utilQsString } from '@rapid-sdk/util';
 
-import { AbstractSystem } from '../core/AbstractSystem.ts';
-import { Graph, RapidDataset, Tree } from '../lib/index.ts';
-import { OsmNode, OsmRelation, OsmWay } from '../data/index.ts';
+import { AbstractSystem } from '../core/AbstractSystem';
+import { Graph, RapidDataset, Tree } from '../lib/index';
+import { OsmNode, OsmRelation, OsmWay } from '../data/index';
 
-import type { Context } from '../Context.ts';
-import type { OsmEntity } from '../data/OsmEntity.ts';
-import type { OsmNodeProps, OsmRelationProps, OsmWayProps, OsmTags } from '../data/types.ts';
+import type { Context } from '../Context';
+import type { OsmEntity } from '../data/OsmEntity';
+import type { OsmNodeProps, OsmRelationProps, OsmWayProps, OsmTags } from '../data/types';
 import type { Tile, Vec2 } from '@rapid-sdk/math';
 
 

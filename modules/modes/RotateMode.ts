@@ -1,10 +1,10 @@
 import { DEG2RAD, vecAdd, vecScale, vecSubtract } from '@rapid-sdk/math';
 
-import { AbstractMode } from './AbstractMode.ts';
-import { actionRotate } from '../actions/rotate.ts';
+import { AbstractMode } from './AbstractMode';
+import { actionRotate } from '../actions/rotate';
 
-import type { Context } from '../Context.ts';
-import type { OsmNode } from '../data/OsmNode.ts';
+import type { Context } from '../Context';
+import type { OsmNode } from '../data/OsmNode';
 import type { Vec2 } from '@rapid-sdk/math';
 
 

@@ -1,13 +1,13 @@
 import { Extent } from '@rapid-sdk/math';
 import { operationDelete } from '../operations/delete';
-import { ValidationIssue } from '../lib/ValidationIssue.ts';
-import { ValidationFix } from '../lib/ValidationFix.ts';
+import { ValidationIssue } from '../lib/ValidationIssue';
+import { ValidationFix } from '../lib/ValidationFix';
 
-import type { Context } from '../Context.ts';
+import type { Context } from '../Context';
 import type { D3Selection } from 'd3-selection';
-import type { Graph } from '../lib/Graph.ts';
-import type { OsmEntity, OsmNode, OsmWay } from '../data/types.ts';
-import type { ValidatorFunction, ValidatorResult } from './types.ts';
+import type { Graph } from '../lib/Graph';
+import type { OsmEntity, OsmNode, OsmWay } from '../data/types';
+import type { ValidatorFunction, ValidatorResult } from './types';
 
 
 /**

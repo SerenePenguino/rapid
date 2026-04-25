@@ -6,7 +6,7 @@ import { uiIcon } from './icon';
 import { uiMapRouletteDetails } from './maproulette_details';
 import { uiMapRouletteHeader } from './maproulette_header';
 import { UiViewOn } from './UiViewOn';
-import { utilNoAuto, utilRebind } from '../util/index.ts';
+import { utilNoAuto, utilRebind } from '../util/index';
 
 
 export function uiMapRouletteEditor(context) {

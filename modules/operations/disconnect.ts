@@ -3,7 +3,7 @@ import { utilArrayUniq, utilGetAllNodes } from '@rapid-sdk/util';
 
 import { actionDisconnect } from '../actions/disconnect';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
-import { utilTotalExtent } from '../util/util.ts';
+import { utilTotalExtent } from '../util/util';
 
 
 export function operationDisconnect(context, selectedIDs) {

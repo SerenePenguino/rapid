@@ -1,9 +1,9 @@
-import { actionDeleteMultiple } from './delete_multiple.ts';
+import { actionDeleteMultiple } from './delete_multiple';
 
-import type { Action } from './types.ts';
-import type { Graph } from '../lib/Graph.ts';
-import type { OsmEntity } from '../data/OsmEntity.ts';
-import type { OsmRelation } from '../data/OsmRelation.ts';
+import type { Action } from './types';
+import type { Graph } from '../lib/Graph';
+import type { OsmEntity } from '../data/OsmEntity';
+import type { OsmRelation } from '../data/OsmRelation';
 
 
 /**

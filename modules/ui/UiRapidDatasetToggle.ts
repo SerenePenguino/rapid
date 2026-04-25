@@ -6,7 +6,7 @@ import { uiIcon } from './icon';
 import { uiModal } from './modal';
 import { uiRapidColorpicker } from './rapid_colorpicker';
 import { UiRapidCatalog } from './UiRapidCatalog';
-import { utilCmd } from '../util/cmd.ts';
+import { utilCmd } from '../util/cmd';
 
 
 /**

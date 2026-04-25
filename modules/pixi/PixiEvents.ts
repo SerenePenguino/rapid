@@ -1,10 +1,10 @@
 import * as PIXI from 'pixi.js';
 import { EventEmitter } from 'tseep';
 import { vecRotate, type Vec2 } from '@rapid-sdk/math';
-import { utilDetect } from '../util/detect.ts';
+import { utilDetect } from '../util/detect';
 
-import type { Context } from '../Context.ts';
-import type { GraphicsSystem } from '../core/GraphicsSystem.ts';
+import type { Context } from '../Context';
+import type { GraphicsSystem } from '../core/GraphicsSystem';
 
 
 /** Coordinate data containing screen and map positions */

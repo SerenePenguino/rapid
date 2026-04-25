@@ -1,7 +1,7 @@
 import { actionDeleteMultiple } from './delete_multiple';
 
-import type { Action } from './types.ts';
-import type { Graph } from '../lib/Graph.ts';
+import type { Action } from './types';
+import type { Graph } from '../lib/Graph';
 
 
 /**

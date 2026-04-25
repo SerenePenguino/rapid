@@ -4,7 +4,7 @@ import { Extent } from '@rapid-sdk/math';
 
 import { AbstractUiCard } from './AbstractUiCard';
 import { uiIcon } from '../icon';
-import { utilCmd } from '../../util/cmd.ts';
+import { utilCmd } from '../../util/cmd';
 
 const METADATA_KEYS = ['zoom', 'vintage', 'source', 'description', 'resolution', 'accuracy'];
 

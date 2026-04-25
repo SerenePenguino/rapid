@@ -2,16 +2,16 @@ import * as PIXI from 'pixi.js';
 import RBush from 'rbush';
 import { HALF_PI, TAU, numWrap, vecAdd, vecAngle, vecScale, vecSubtract, geomRotatePoints } from '@rapid-sdk/math';
 
-import { AbstractPixiLayer } from './AbstractPixiLayer.ts';
-import { getLineSegments, getDebugBBox, lineToPoly } from './helpers.ts';
+import { AbstractPixiLayer } from './AbstractPixiLayer';
+import { getLineSegments, getDebugBBox, lineToPoly } from './helpers';
 
-import type { AbstractPixiFeature } from './AbstractPixiFeature.ts';
-import type { PixiGeometryPartScreenData } from './PixiGeometryPart.ts';
-import type { PixiFeatureLine } from './PixiFeatureLine.ts';
-import type { PixiFeaturePoint } from './PixiFeaturePoint.ts';
-import type { PixiFeaturePolygon } from './PixiFeaturePolygon.ts';
-import type { PixiLayerMapUI } from './PixiLayerMapUI.ts';
-import type { PixiScene } from './PixiScene.ts';
+import type { AbstractPixiFeature } from './AbstractPixiFeature';
+import type { PixiGeometryPartScreenData } from './PixiGeometryPart';
+import type { PixiFeatureLine } from './PixiFeatureLine';
+import type { PixiFeaturePoint } from './PixiFeaturePoint';
+import type { PixiFeaturePolygon } from './PixiFeaturePolygon';
+import type { PixiLayerMapUI } from './PixiLayerMapUI';
+import type { PixiScene } from './PixiScene';
 import type { Vec2, Viewport } from '@rapid-sdk/math';
 
 

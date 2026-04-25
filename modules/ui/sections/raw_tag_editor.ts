@@ -7,7 +7,7 @@ import { uiIcon } from '../icon';
 import { uiCombobox } from '../combobox';
 import { uiSection } from '../section';
 import { uiTagReference } from '../tag_reference';
-import { utilGetSetValue, utilNoAuto, utilRebind } from '../../util/index.ts';
+import { utilGetSetValue, utilNoAuto, utilRebind } from '../../util/index';
 
 
 export function uiSectionRawTagEditor(context, id) {

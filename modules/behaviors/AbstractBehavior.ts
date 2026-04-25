@@ -1,9 +1,9 @@
 import { EventEmitter } from 'tseep';
 import { vecRotate } from '@rapid-sdk/math';
 
-import type { Context } from '../Context.ts';
-import type { AbstractPixiFeature, FeatureContainer } from '../pixi/AbstractPixiFeature.ts';
-import type { AbstractPixiLayer } from '../pixi/AbstractPixiLayer.ts';
+import type { Context } from '../Context';
+import type { AbstractPixiFeature, FeatureContainer } from '../pixi/AbstractPixiFeature';
+import type { AbstractPixiLayer } from '../pixi/AbstractPixiLayer';
 import type { Vec2 } from '@rapid-sdk/math';
 
 

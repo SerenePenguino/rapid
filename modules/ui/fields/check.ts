@@ -2,7 +2,7 @@
 import { dispatch as d3_dispatch } from 'd3-dispatch';
 import { select as d3_select } from 'd3-selection';
 
-import { utilRebind } from '../../util/rebind.ts';
+import { utilRebind } from '../../util/rebind';
 import { actionReverse } from '../../actions/reverse';
 import { uiIcon } from '../icon';
 
