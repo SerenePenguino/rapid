@@ -1,3 +1,4 @@
+// @ts-nocheck
 import shell from 'shelljs';
 
 // This script should normally only be run from a GitHub deploy action.
@@ -21,7 +22,7 @@ const path = `/rapid/${buildID}`;
 let file = 'dist/index.html';
 
 // If you want to test this script, uncomment these lines to copy 'index.html' instead of modifying it in place.
-// Then run `node scripts/predeploy.js`
+// Then run `node scripts/predeploy.ts`
 //file = 'dist/index-copy.html';
 //shell.cp('-f', 'dist/index.html', file);
 
