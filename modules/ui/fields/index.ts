@@ -1,4 +1,4 @@
-// @ts-nocheck
+
 export * from './check';
 export * from './combo';
 export * from './input';
@@ -9,7 +9,7 @@ export * from './lanes';
 export * from './localized';
 export * from './roadspeed';
 export * from './radio';
-export * from './restrictions';
+// export * from './restrictions';
 export * from './textarea';
 export * from './wikidata';
 export * from './wikipedia';

@@ -1,4 +1,3 @@
-// @ts-nocheck
 // Polyfills for missing JavaScript features.
 import './polyfills';
 

@@ -1,4 +1,3 @@
-// @ts-nocheck
 
 export * from './actions/index';
 export * from './behaviors/index';
