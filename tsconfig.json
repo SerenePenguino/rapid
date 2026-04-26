@@ -29,9 +29,6 @@
     "noUnusedLocals": false,
     "noUnusedParameters": false,
     "noPropertyAccessFromIndexSignature": false,
-
-    // JavaScript Support (for incremental migration)
-    "allowJs": false
   },
   "include": [
     "global.d.ts",
