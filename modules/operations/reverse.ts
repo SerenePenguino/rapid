@@ -1,17 +1,24 @@
 // @ts-nocheck
+
 import { actionReverse } from '../actions/reverse';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
 
+import type { Action } from '../actions/types';
+import type { Context } from '../Context';
+import type { EntityID } from '../types/ids';
+import type { Operation } from './types';
 
-export function operationReverse(context, selectedIDs) {
-  const editor = context.systems.editor;
-  const l10n = context.systems.l10n;
+export function operationReverse(context: Context, selectedIDs: EntityID[]): Operation {
+
+  // blind assertions
+  const editor = context.systems.editor!;
+  const l10n = context.systems.l10n!;
 
   const actions = selectedIDs.map(getAction).filter(Boolean);
   const reverseType = getReverseType();
 
 
-  function getAction(entityID) {
+  function getAction(entityID: EntityID): Action | null {
     const graph = editor.staging.graph;
     const entity = graph.hasEntity(entityID);
     if (!entity) return null;
@@ -56,22 +63,22 @@ export function operationReverse(context, selectedIDs) {
   };
 
 
-  operation.available = function() {
+  operation.available = function(): boolean {
     return actions.length > 0;
   };
 
 
-  operation.disabled = function() {
+  operation.disabled = function(): false {
     return false;
   };
 
 
-  operation.tooltip = function() {
+  operation.tooltip = function(): string {
     return l10n.t(`operations.reverse.description.${reverseType}`);
   };
 
 
-  operation.annotation = function() {
+  operation.annotation = function(): string {
     return l10n.t(`operations.reverse.annotation.${reverseType}`, { n: actions.length });
   };
 

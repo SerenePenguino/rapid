@@ -1,12 +1,18 @@
 // @ts-nocheck
+
 import { actionSplit } from '../actions/split';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
 
+import type { Context } from '../Context';
+import type { EntityID } from '../types/ids';
+import type { Operation } from './types';
 
-export function operationSplit(context, selectedIDs) {
-  const editor = context.systems.editor;
-  const graph = editor.staging.graph;
-  const l10n = context.systems.l10n;
+export function operationSplit(context: Context, selectedIDs: EntityID[]): Operation {
+
+  // blind assertions
+  const editor = context.systems.editor!;
+  const graph = editor.staging.graph!;
+  const l10n = context.systems.l10n!;
 
   const entities = selectedIDs.map(entityID => graph.hasEntity(entityID)).filter(Boolean);
   const vertices = entities.filter(entity => entity.type === 'node' && entity.geometry(graph) === 'vertex');
@@ -44,7 +50,7 @@ export function operationSplit(context, selectedIDs) {
   }
 
 
-  const operation = function() {
+  const operation = function(): void {
     const annotation = operation.annotation();
     const difference = editor.perform(action);
     editor.commit({ annotation: annotation, selectedIDs: selectedIDs });
@@ -62,17 +68,17 @@ export function operationSplit(context, selectedIDs) {
   };
 
 
-  operation.relatedEntityIds = function() {
+  operation.relatedEntityIds = function(): EntityID[] {
     return _splittable.map(way => way.id);
   };
 
 
-  operation.available = function() {
+  operation.available = function(): boolean {
     return isAvailable;
   };
 
 
-  operation.disabled = function() {
+  operation.disabled = function(): string | false {
     const graph = editor.staging.graph;
     const disabledReason = action.disabled(graph);
     if (disabledReason) {
@@ -84,7 +90,7 @@ export function operationSplit(context, selectedIDs) {
   };
 
 
-  operation.tooltip = function() {
+  operation.tooltip = function(): string {
     const disabledReason = operation.disabled();
     return disabledReason ?
       l10n.t(`operations.split.${disabledReason}`) :
@@ -92,7 +98,7 @@ export function operationSplit(context, selectedIDs) {
   };
 
 
-  operation.annotation = function() {
+  operation.annotation = function(): string {
     return l10n.t(`operations.split.annotation.${_geometry}`, { n: _splittable.length });
   };
 

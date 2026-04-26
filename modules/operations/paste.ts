@@ -1,19 +1,21 @@
 // @ts-nocheck
-import { Extent, vecSubtract } from '@rapid-sdk/math';
 
+import { Extent, vecSubtract } from '@rapid-sdk/math';
 import { actionCopyEntities } from '../actions/copy_entities';
 import { actionMove } from '../actions/move';
 import { utilCmd } from '../util/cmd';
 
+import type { Context } from '../Context';
+import type { Operation } from './types';
 
-// see also `PasteBehavior`
-export function operationPaste(context) {
+/// @see `PasteBehavior`
+export function operationPaste(context: Context): Operation {
   const editor = context.systems.editor;
   const gfx = context.systems.gfx;
   const l10n = context.systems.l10n;
   const map = context.systems.map;
 
-  const operation = function() {
+  const operation = function(): void {
     // Note: nearly the same code appears in both PasteBehavior and PasteOperation
     const copyGraph = context.copyGraph;
     const copyIDs = context.copyIDs;
@@ -68,17 +70,17 @@ export function operationPaste(context) {
   };
 
 
-  operation.available = function() {
+  operation.available = function(): boolean {
     return context.mode?.id === 'browse';
   };
 
 
-  operation.disabled = function() {
+  operation.disabled = function(): string | false {
     return !context.copyIDs.length;
   };
 
 
-  operation.tooltip = function() {
+  operation.tooltip = function(): string {
     const oldGraph = context.copyGraph;
     const ids = context.copyIDs;
     if (!ids.length) {
@@ -91,7 +93,7 @@ export function operationPaste(context) {
   };
 
 
-  operation.annotation = function() {
+  operation.annotation = function(): string {
     const ids = context.copyIDs;
     return l10n.t('operations.paste.annotation', { n: ids.length });
   };

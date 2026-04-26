@@ -1,8 +1,13 @@
 // @ts-nocheck
-import { utilArrayIdentical } from '@rapid-sdk/util';
 
+import { utilArrayIdentical } from '@rapid-sdk/util';
 import { actionChangePreset } from '../actions/change_preset';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
+
+import type { Context } from '../Context';
+import type { EntityID } from '../types/ids';
+import type { Operation } from './types';
+import { Entity } from '@xmldom/xmldom';
 
 let _lastSelectedIDs = [];
 
@@ -58,11 +63,13 @@ const crossingVertexPresetIDs = [
 ];
 
 
-export function operationCycleHighwayTag(context, selectedIDs) {
-  const editor = context.systems.editor;
-  const graph = editor.staging.graph;
-  const l10n = context.systems.l10n;
-  const schema = context.systems.schema;
+export function operationCycleHighwayTag(context: Context, selectedIDs: EntityID): Operation {
+
+  // blind assertions
+  const editor = context.systems.editor!;
+  const graph = editor.staging.graph!;
+  const l10n = context.systems.l10n!;
+  const schema = context.systems.schema!;
 
   // Gather eligible entities and determine which list we are cycling through..
   let _entities = [];
@@ -117,7 +124,7 @@ export function operationCycleHighwayTag(context, selectedIDs) {
   }
 
 
-  const operation = function () {
+  const operation = function (): void {
     if (!_entities.length || !_presetIDs) return;
 
     // Pick the next preset in the cycle...
@@ -149,22 +156,22 @@ export function operationCycleHighwayTag(context, selectedIDs) {
   };
 
 
-  operation.available = function () {
-    return _entities.length > 0 && _presetIDs;
+  operation.available = function (): boolean {
+    return _entities.length > 0 && !!_presetIDs;
   };
 
 
-  operation.disabled = function () {
+  operation.disabled = function (): false {
     return false;
   };
 
 
-  operation.tooltip = function () {
+  operation.tooltip = function (): string {
     return l10n.t('operations.cycle_highway_tag.description');
   };
 
 
-  operation.annotation = function () {
+  operation.annotation = function (): string {
     return _annotation;
   };
 

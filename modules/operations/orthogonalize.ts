@@ -1,17 +1,24 @@
 // @ts-nocheck
-import { utilGetAllNodes } from '@rapid-sdk/util';
 
+import { utilGetAllNodes } from '@rapid-sdk/util';
 import { actionOrthogonalize } from '../actions/orthogonalize';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
 import { utilTotalExtent } from '../util/util';
 
+import type { Action } from '../actions/types';
+import type { Context } from '../Context';
+import type { EntityID } from '../types/ids';
+import type { Operation } from './types';
+import { OsmEntity } from '../data';
 
-export function operationOrthogonalize(context, selectedIDs) {
-  const editor = context.systems.editor;
-  const graph = editor.staging.graph;
-  const l10n = context.systems.l10n;
-  const storage = context.systems.storage;
-  const viewport = context.viewport;
+export function operationOrthogonalize(context: Context, selectedIDs: EntityID[]): Operation {
+
+  // blind assertions
+  const editor = context.systems.editor!;
+  const graph = editor.staging.graph!;
+  const l10n = context.systems.l10n!;
+  const storage = context.systems.storage!;
+  const viewport = context.viewport!;
 
   const entities = selectedIDs.map(entityID => graph.hasEntity(entityID)).filter(Boolean);
   const isNew = entities.every(entity => entity.isNew());
@@ -22,7 +29,7 @@ export function operationOrthogonalize(context, selectedIDs) {
   const coords = utilGetAllNodes(selectedIDs, graph).map(node => node.loc);
 
 
-  function getAction(entity) {
+  function getAction(entity: OsmEntity): Action | null {
     const graph = editor.staging.graph;
     const geometry = entity.geometry(graph);
 
@@ -49,7 +56,7 @@ export function operationOrthogonalize(context, selectedIDs) {
   }
 
 
-  const operation = function() {
+  const operation = function(): void {
     if (!actions.length) return;
 
     const combinedAction = (graph, t) => {
@@ -69,12 +76,12 @@ export function operationOrthogonalize(context, selectedIDs) {
   };
 
 
-  operation.available = function() {
-    return actions.length && selectedIDs.length === actions.length;
+  operation.available = function(): boolean {
+    return actions.length > 0 && selectedIDs.length === actions.length;
   };
 
 
-  operation.disabled = function() {
+  operation.disabled = function(): string | false {
     if (!actions.length) return '';
 
     const graph = editor.staging.graph;
@@ -95,13 +102,13 @@ export function operationOrthogonalize(context, selectedIDs) {
     return false;
 
     // If the selection is not 80% contained in view
-    function tooLarge() {
+    function tooLarge(): boolean {
       const allowLargeEdits = storage.getItem('rapid-internal-feature.allowLargeEdits') === 'true';
       return !allowLargeEdits && extent.percentContainedIn(viewport.visibleExtent()) < 0.8;
     }
 
     // If fhe selection spans tiles that haven't been downloaded yet
-    function notDownloaded() {
+    function notDownloaded(): boolean {
       if (context.inIntro) return false;
       const osm = context.services.osm;
       if (osm) {
@@ -116,7 +123,7 @@ export function operationOrthogonalize(context, selectedIDs) {
   };
 
 
-  operation.tooltip = function() {
+  operation.tooltip = function(): string {
     const disabledReason = operation.disabled();
     return disabledReason ?
       l10n.t(`operations.orthogonalize.${disabledReason}`, { n: selectedIDs.length }) :
@@ -124,7 +131,7 @@ export function operationOrthogonalize(context, selectedIDs) {
   };
 
 
-  operation.annotation = function() {
+  operation.annotation = function(): string {
     return l10n.t('operations.orthogonalize.annotation.' + _type, { n: actions.length });
   };
 

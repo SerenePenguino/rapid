@@ -1,18 +1,23 @@
 // @ts-nocheck
-import { utilArrayDifference, utilGetAllNodes } from '@rapid-sdk/util';
 
+import { utilArrayDifference, utilGetAllNodes } from '@rapid-sdk/util';
 import { actionStraightenNodes } from '../actions/straighten_nodes';
 import { actionStraightenWay } from '../actions/straighten_way';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
 import { utilTotalExtent } from '../util/util';
 
+import type { Context } from '../Context';
+import type { EntityID } from '../types/ids';
+import type { Operation } from './types';
 
-export function operationStraighten(context, selectedIDs) {
-  const editor = context.systems.editor;
-  const graph = editor.staging.graph;
-  const l10n = context.systems.l10n;
-  const storage = context.systems.storage;
-  const viewport = context.viewport;
+export function operationStraighten(context: Context, selectedIDs: EntityID[]): Operation {
+
+  // blind assertions
+  const editor = context.systems.editor!;
+  const graph = editor.staging.graph!;
+  const l10n = context.systems.l10n!;
+  const storage = context.systems.storage!;
+  const viewport = context.viewport!;
 
   const entities = selectedIDs.map(entityID => graph.hasEntity(entityID)).filter(Boolean);
   const isNew = entities.every(entity => entity.isNew());
@@ -81,7 +86,7 @@ export function operationStraighten(context, selectedIDs) {
   }
 
 
-  const operation = function() {
+  const operation = function(): void {
     if (!action) return;
 
     const annotation = operation.annotation();
@@ -91,12 +96,12 @@ export function operationStraighten(context, selectedIDs) {
   };
 
 
-  operation.available = function() {
+  operation.available = function(): boolean {
     return Boolean(action);
   };
 
 
-  operation.disabled = function() {
+  operation.disabled = function(): string | false {
     const graph = editor.staging.graph;
     const disabledReason = action.disabled(graph);
 
@@ -113,13 +118,13 @@ export function operationStraighten(context, selectedIDs) {
     return false;
 
     // If the selection is not 80% contained in view
-    function tooLarge() {
+    function tooLarge(): boolean {
       const allowLargeEdits = storage.getItem('rapid-internal-feature.allowLargeEdits') === 'true';
       return !allowLargeEdits && extent.percentContainedIn(viewport.visibleExtent()) < 0.8;
     }
 
     // If fhe selection spans tiles that haven't been downloaded yet
-    function notDownloaded() {
+    function notDownloaded(): boolean {
       if (context.inIntro) return false;
       const osm = context.services.osm;
       if (osm) {
@@ -134,7 +139,7 @@ export function operationStraighten(context, selectedIDs) {
   };
 
 
-  operation.tooltip = function() {
+  operation.tooltip = function(): string {
     const disabledReason = operation.disabled();
     return disabledReason ?
       l10n.t(`operations.straighten.${disabledReason}`, { n: ways.length || nodes.length  }) :
@@ -142,7 +147,7 @@ export function operationStraighten(context, selectedIDs) {
   };
 
 
-  operation.annotation = function() {
+  operation.annotation = function(): string {
     return l10n.t(`operations.straighten.annotation.${geometry}`, { n: ways.length || nodes.length });
   };
 

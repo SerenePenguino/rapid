@@ -1,13 +1,19 @@
 // @ts-nocheck
+
 import { actionChangeTags } from '../actions/change_tags';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
 import { utilCmd } from '../util/cmd';
 
+import type { Context } from '../Context';
+import type { EntityID } from '../types/ids';
+import type { Operation } from './types';
 
-export function operationDowngrade(context, selectedIDs) {
-  const editor = context.systems.editor;
-  const l10n = context.systems.l10n;
-  const schema = context.systems.schema;
+export function operationDowngrade(context: Context, selectedIDs: EntityID[]): Operation {
+
+  // blind assertions
+  const editor = context.systems.editor!;
+  const l10n = context.systems.l10n!;
+  const schema = context.systems.schema!;
 
   let _affectedFeatureCount = 0;
   const _downgradeType = downgradeTypeForEntityIDs(selectedIDs);
@@ -94,12 +100,12 @@ export function operationDowngrade(context, selectedIDs) {
   };
 
 
-  operation.available = function() {
+  operation.available = function(): boolean {
     return _downgradeType;
   };
 
 
-  operation.disabled = function() {
+  operation.disabled = function(): string | false {
     const graph = editor.staging.graph;
 
     if (selectedIDs.some(hasWikidataTag)) {
@@ -114,7 +120,7 @@ export function operationDowngrade(context, selectedIDs) {
   };
 
 
-  operation.tooltip = function () {
+  operation.tooltip = function (): string {
     const disabledReason = operation.disabled();
     return disabledReason ?
       l10n.t(`operations.downgrade.${disabledReason}`, { n: _affectedFeatureCount }) :
@@ -122,7 +128,7 @@ export function operationDowngrade(context, selectedIDs) {
   };
 
 
-  operation.annotation = function () {
+  operation.annotation = function (): string {
     let suffix;
     if (_downgradeType === 'building_address') {
       suffix = 'generic';

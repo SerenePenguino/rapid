@@ -1,17 +1,22 @@
 // @ts-nocheck
+
 import { actionJoin } from '../actions/join';
 import { actionMerge } from '../actions/merge';
 import { actionMergeNodes } from '../actions/merge_nodes';
 import { actionMergePolygon } from '../actions/merge_polygon';
-
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
 
+import type { Context } from '../Context';
+import type { EntityID } from '../types/ids';
+import type { Operation } from './types';
 
-export function operationMerge(context, selectedIDs) {
-  const editor = context.systems.editor;
-  const l10n = context.systems.l10n;
-  const schema = context.systems.schema;
-  const storage = context.systems.storage;
+export function operationMerge(context: Context, selectedIDs: EntityID[]): Operation {
+
+  // blind assertions
+  const editor = context.systems.editor!;
+  const l10n = context.systems.l10n!;
+  const schema = context.systems.schema!;
+  const storage = context.systems.storage!;
 
   const action = chooseAction();
 
@@ -42,7 +47,7 @@ export function operationMerge(context, selectedIDs) {
   }
 
 
-  const operation = function() {
+  const operation = function(): void {
     if (operation.disabled()) return;
 
     const annotation = operation.annotation();
@@ -61,12 +66,12 @@ export function operationMerge(context, selectedIDs) {
   };
 
 
-  operation.available = function() {
+  operation.available = function(): boolean {
     return selectedIDs.length >= 2;
   };
 
 
-  operation.disabled = function() {
+  operation.disabled = function(): string | false {
     const graph = editor.staging.graph;
     const actionDisabled = action.disabled(graph);
     if (actionDisabled) return actionDisabled;
@@ -80,7 +85,7 @@ export function operationMerge(context, selectedIDs) {
   };
 
 
-  operation.tooltip = function() {
+  operation.tooltip = function(): string {
     const disabledReason = operation.disabled();
 
     if (disabledReason) {
@@ -98,7 +103,7 @@ export function operationMerge(context, selectedIDs) {
   };
 
 
-  operation.annotation = function() {
+  operation.annotation = function(): string {
     return l10n.t('operations.merge.annotation', { n: selectedIDs.length });
   };
 

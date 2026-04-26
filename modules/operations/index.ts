@@ -17,8 +17,5 @@ export { operationRotate } from './rotate';
 export { operationSplit } from './split';
 export { operationStraighten } from './straighten';
 
-/**
- *  Some type aliases - we sometimes refer to these in JSDoc throughout the code.
- *  @typedef  {string}    operationID
- *  @typedef  {function}  Operation
- */
+export type { Operation } from './types';
+export type { OperationID } from '../types/ids';

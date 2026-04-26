@@ -1,19 +1,24 @@
 // @ts-nocheck
+
 import { geoSphericalDistance } from '@rapid-sdk/math';
 import { utilGetAllNodes } from '@rapid-sdk/util';
-
 import { actionDeleteMultiple } from '../actions/delete_multiple';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
 import { utilCmd, utilTotalExtent } from '../util/index';
 
+import type { Context } from '../Context';
+import type { EntityID } from '../types/ids';
+import type { Operation } from './types';
 
-export function operationDelete(context, selectedIDs) {
-  const editor = context.systems.editor;
-  const graph = editor.staging.graph;
-  const l10n = context.systems.l10n;
-  const map = context.systems.map;
-  const storage = context.systems.storage;
-  const viewport = context.viewport;
+export function operationDelete(context: Context, selectedIDs: EntityID[]): Operation {
+
+  // blind assertions
+  const editor = context.systems.editor!;
+  const graph = editor.staging.graph!;
+  const l10n = context.systems.l10n!;
+  const map = context.systems.map!;
+  const storage = context.systems.storage!;
+  const viewport = context.viewport!;
 
   const entities = selectedIDs.map(entityID => graph.hasEntity(entityID)).filter(Boolean);
   const isNew = entities.every(entity => entity.isNew());
@@ -23,7 +28,7 @@ export function operationDelete(context, selectedIDs) {
   const extent = utilTotalExtent(entities, graph);
 
 
-  const operation = function() {
+  const operation = function(): void {
     const graph = editor.staging.graph;
     let nextNode;
     let nextLoc;
@@ -70,12 +75,12 @@ export function operationDelete(context, selectedIDs) {
   };
 
 
-  operation.available = function() {
+  operation.available = function(): true {
     return true;
   };
 
 
-  operation.disabled = function() {
+  operation.disabled = function(): string | false {
     const graph = editor.staging.graph;
 
     if (!isNew && tooLarge()) {
@@ -95,13 +100,13 @@ export function operationDelete(context, selectedIDs) {
     return false;
 
     // If the selection is not 80% contained in view
-    function tooLarge() {
+    function tooLarge(): boolean {
       const allowLargeEdits = storage.getItem('rapid-internal-feature.allowLargeEdits') === 'true';
       return !allowLargeEdits && extent.percentContainedIn(viewport.visibleExtent()) < 0.8;
     }
 
     // If fhe selection spans tiles that haven't been downloaded yet
-    function notDownloaded() {
+    function notDownloaded(): boolean {
       if (context.inIntro) return false;
       const osm = context.services.osm;
       if (osm) {
@@ -114,17 +119,17 @@ export function operationDelete(context, selectedIDs) {
       return false;
     }
 
-    function hasWikidataTag(id) {
+    function hasWikidataTag(id): boolean {
       const entity = graph.entity(id);
       return entity.tags.wikidata && entity.tags.wikidata.trim().length > 0;
     }
 
-    function incompleteRelation(id) {
+    function incompleteRelation(id): boolean {
       const entity = graph.entity(id);
       return entity.type === 'relation' && !entity.isComplete(graph);
     }
 
-    function protectedMember(id) {
+    function protectedMember(id): boolean {
       const entity = graph.entity(id);
       if (entity.type !== 'way') return false;
 
@@ -141,7 +146,7 @@ export function operationDelete(context, selectedIDs) {
   };
 
 
-  operation.tooltip = function() {
+  operation.tooltip = function(): string {
     const disabledReason = operation.disabled();
     return disabledReason ?
       l10n.t(`operations.delete.${disabledReason}`, { n: selectedIDs.length }) :
@@ -149,7 +154,7 @@ export function operationDelete(context, selectedIDs) {
   };
 
 
-  operation.annotation = function() {
+  operation.annotation = function(): string {
     if (selectedIDs.length === 1) {
       const graph = editor.staging.graph;
       const entity = graph.entity(selectedIDs[0]);

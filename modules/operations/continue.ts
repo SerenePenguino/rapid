@@ -1,13 +1,19 @@
 // @ts-nocheck
+
 import { utilArrayGroupBy } from '@rapid-sdk/util';
-
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
+import { OsmWay } from '../data';
 
+import type { Context } from '../Context';
+import type { EntityID } from '../types/ids';
+import type { Operation } from './types';
 
-export function operationContinue(context, selectedIDs) {
-  const graph = context.systems.editor.staging.graph;
-  const filters = context.systems.filters;
-  const l10n = context.systems.l10n;
+export function operationContinue(context: Context, selectedIDs: EntityID[]): Operation {
+
+  // blind assertions
+  const graph = context.systems.editor!.staging.graph!;
+  const filters = context.systems.filters!;
+  const l10n = context.systems.l10n!;
 
   const entities = selectedIDs.map(entityID => graph.hasEntity(entityID)).filter(Boolean);
   const geometries = Object.assign(
@@ -18,7 +24,7 @@ export function operationContinue(context, selectedIDs) {
   const candidates = candidateWays();
 
 
-  function candidateWays() {
+  function candidateWays(): OsmWay[] {
     if (!continueFromNode) return [];
 
     return graph.parentWays(continueFromNode).filter(parent => {
@@ -30,26 +36,26 @@ export function operationContinue(context, selectedIDs) {
   }
 
 
-  const operation = function() {
+  const operation = function(): void {
     if (!candidates.length) return;
 
     context.enter('draw-line', { continueWayID: candidates[0].id, continueNodeID: continueFromNode.id });
   };
 
 
-  operation.relatedEntityIds = function() {
+  operation.relatedEntityIds = function(): EntityID[] {
     return candidates.length ? [candidates[0].id] : [];
   };
 
 
-  operation.available = function() {
-    const graph = context.systems.editor.staging.graph;
+  operation.available = function(): boolean {
+    const graph = context.systems.editor!.staging.graph;
     return geometries.vertex.length === 1 && geometries.line.length <= 1 &&
       !filters.hasHiddenConnections(continueFromNode, graph);
   };
 
 
-  operation.disabled = function() {
+  operation.disabled = function(): string | false {
     if (candidates.length === 0) {
       return 'not_eligible';
     } else if (candidates.length > 1) {
@@ -60,7 +66,7 @@ export function operationContinue(context, selectedIDs) {
   };
 
 
-  operation.tooltip = function() {
+  operation.tooltip = function(): string {
     const disabledReason = operation.disabled();
     return disabledReason ?
       l10n.t(`operations.continue.${disabledReason}`) :
@@ -68,7 +74,7 @@ export function operationContinue(context, selectedIDs) {
   };
 
 
-  operation.annotation = function() {
+  operation.annotation = function(): string {
     return l10n.t('operations.continue.annotation.line');
   };
 

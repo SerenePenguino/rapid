@@ -1,16 +1,21 @@
 // @ts-nocheck
-import { utilArrayGroupBy } from '@rapid-sdk/util';
 
+import { utilArrayGroupBy } from '@rapid-sdk/util';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
 import { utilCmd, utilTotalExtent } from '../util/index';
 
+import type { Context } from '../Context';
+import type { EntityID } from '../types/ids';
+import type { Operation } from './types';
 
-export function operationCopy(context, selectedIDs) {
-  const editor = context.systems.editor;
-  const graph = editor.staging.graph;
-  const l10n = context.systems.l10n;
-  const storage = context.systems.storage;
-  const viewport = context.viewport;
+export function operationCopy(context: Context, selectedIDs: EntityID): Operation {
+
+  // blind assertions
+  const editor = context.systems.editor!;
+  const graph = editor.staging.graph!;
+  const l10n = context.systems.l10n!;
+  const storage = context.systems.storage!;
+  const viewport = context.viewport!;
 
   const entities = selectedIDs
     .map(entityID => graph.hasEntity(entityID))
@@ -25,7 +30,7 @@ export function operationCopy(context, selectedIDs) {
 
   let _point;
 
-  const operation = function() {
+  const operation = function(): void {
     const graph = editor.staging.graph;
     const selected = Object.assign({ relation: [], way: [], node: [] }, utilArrayGroupBy(entities, 'type'));
     const canCopy = [];
@@ -90,33 +95,33 @@ export function operationCopy(context, selectedIDs) {
   }
 
 
-  operation.available = function() {
+  operation.available = function(): boolean {
     return entities.length > 0;
   };
 
 
-  operation.disabled = function() {
+  operation.disabled = function(): string | false {
     if (!isNew && tooLarge()) {
       return 'too_large';
     }
     return false;
 
     // If the selection is not 80% contained in view
-    function tooLarge() {
+    function tooLarge(): boolean {
       const allowLargeEdits = storage.getItem('rapid-internal-feature.allowLargeEdits') === 'true';
       return !allowLargeEdits && extent.percentContainedIn(viewport.visibleExtent()) < 0.8;
     }
   };
 
 
-  operation.availableForKeypress = function() {
+  operation.availableForKeypress = function(): boolean {
     // if the user has text selected then let them copy that, not the selected feature
     const selection = window.getSelection && window.getSelection();
     return !selection || !selection.toString();
   };
 
 
-  operation.tooltip = function() {
+  operation.tooltip = function(): string {
     const disabledReason = operation.disabled();
     return disabledReason ?
       l10n.t(`operations.copy.${disabledReason}`, { n: selectedIDs.length }) :
@@ -124,7 +129,7 @@ export function operationCopy(context, selectedIDs) {
   };
 
 
-  operation.annotation = function() {
+  operation.annotation = function(): string {
     return l10n.t('operations.copy.annotation', { n: selectedIDs.length });
   };
 

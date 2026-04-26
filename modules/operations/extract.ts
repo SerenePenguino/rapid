@@ -1,18 +1,23 @@
 // @ts-nocheck
-import { utilArrayUniq } from '@rapid-sdk/util';
 
+import { utilArrayUniq } from '@rapid-sdk/util';
 import { actionExtract } from '../actions/extract';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
 import { utilTotalExtent } from '../util/util';
 
+import type { Context } from '../Context';
+import type { EntityID } from '../types/ids';
+import type { Operation } from './types';
 
-export function operationExtract(context, selectedIDs) {
-  const editor = context.systems.editor;
-  const graph = editor.staging.graph;
-  const l10n = context.systems.l10n;
-  const schema = context.systems.schema;
-  const storage = context.systems.storage;
-  const viewport = context.viewport;
+export function operationExtract(context: Context, selectedIDs: EntityID[]): Operation {
+
+  // blind assertions
+  const editor = context.systems.editor!;
+  const graph = editor.staging.graph!;
+  const l10n = context.systems.l10n!;
+  const schema = context.systems.schema!;
+  const storage = context.systems.storage!;
+  const viewport = context.viewport!;
 
   const entities = selectedIDs.map(entityID => graph.hasEntity(entityID)).filter(Boolean);
   const isNew = entities.every(entity => entity.isNew());
@@ -34,7 +39,7 @@ export function operationExtract(context, selectedIDs) {
   }).filter(Boolean);
 
 
-  const operation = function() {
+  const operation = function(): void {
     if (!actions.length) return;
 
     const extractedNodeIDs = [];
@@ -73,12 +78,12 @@ export function operationExtract(context, selectedIDs) {
   };
 
 
-  operation.available = function () {
-    return actions.length && selectedIDs.length === actions.length;
+  operation.available = function (): boolean {
+    return actions.length > 0 && selectedIDs.length === actions.length;
   };
 
 
-  operation.disabled = function () {
+  operation.disabled = function (): string | false {
     const graph = editor.staging.graph;
     if (!isNew && tooLarge()) {
       return 'too_large';
@@ -98,7 +103,7 @@ export function operationExtract(context, selectedIDs) {
   };
 
 
-  operation.tooltip = function () {
+  operation.tooltip = function (): string {
     const disabledReason = operation.disabled();
     return disabledReason ?
       l10n.t(`operations.extract.${disabledReason}`, { n: selectedIDs.length }) :
@@ -106,7 +111,7 @@ export function operationExtract(context, selectedIDs) {
   };
 
 
-  operation.annotation = function () {
+  operation.annotation = function (): string {
     return l10n.t('operations.extract.annotation', { n: selectedIDs.length });
   };
 

@@ -1,15 +1,24 @@
 // @ts-nocheck
-import { utilGetAllNodes } from '@rapid-sdk/util';
 
+import { utilGetAllNodes } from '@rapid-sdk/util';
 import { actionCircularize } from '../actions/circularize';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
 import { utilTotalExtent } from '../util/util';
+import { OsmEntity } from '../data';
+import { OsmWay } from '../data';
 
+import type { Action } from '../actions/types';
+import type { Context } from '../Context';
+import type { EntityID } from '../types/ids';
+import type { Operation } from './types';
+import type { Graph } from '../lib';
 
-export function operationCircularize(context, selectedIDs) {
-  const editor = context.systems.editor;
-  const graph = editor.staging.graph;
-  const l10n = context.systems.l10n;
+export function operationCircularize(context: Context, selectedIDs: EntityID[]): Operation {
+
+  // blind assertions
+  const editor = context.systems.editor!;
+  const graph = editor.staging.graph!;
+  const l10n = context.systems.l10n!;
   const storage = context.systems.storage;
   const viewport = context.viewport;
 
@@ -19,17 +28,15 @@ export function operationCircularize(context, selectedIDs) {
   const actions = entities.map(getAction).filter(Boolean);
   const coords = utilGetAllNodes(selectedIDs, graph).map(node => node.loc);
 
-
-  function getAction(entity) {
-    if (entity.type !== 'way' || new Set(entity.nodes).size <= 1) return null;
+  function getAction(entity: OsmEntity): Action | null {
+    if (!(entity instanceof OsmWay) || new Set(entity.nodes).size <= 1) return null;
     return actionCircularize(entity.id, context.viewport);
   }
 
-
-  const operation = function() {
+  const operation = function(): void {
     if (!actions.length) return;
 
-    const combinedAction = (graph, t) => {
+    const combinedAction = (graph: Graph, t): Graph => {
       for (const action of actions) {
         if (!action.disabled(graph)) {
           graph = action(graph, t);
@@ -46,13 +53,13 @@ export function operationCircularize(context, selectedIDs) {
   };
 
 
-  operation.available = function() {
+  operation.available = function(): boolean {
     return actions.length && selectedIDs.length === actions.length;
   };
 
 
   // don't cache this because the visible extent could change
-  operation.disabled = function() {
+  operation.disabled = function(): string | false {
     if (!actions.length) return '';
 
     const graph = editor.staging.graph;
@@ -73,13 +80,13 @@ export function operationCircularize(context, selectedIDs) {
     return false;
 
     // If the selection is not 80% contained in view
-    function tooLarge() {
+    function tooLarge(): boolean {
       const allowLargeEdits = storage.getItem('rapid-internal-feature.allowLargeEdits') === 'true';
       return !allowLargeEdits && extent.percentContainedIn(viewport.visibleExtent()) < 0.8;
     }
 
     // If fhe selection spans tiles that haven't been downloaded yet
-    function notDownloaded() {
+    function notDownloaded(): boolean {
       if (context.inIntro) return false;
       const osm = context.services.osm;
       if (osm) {
@@ -94,7 +101,7 @@ export function operationCircularize(context, selectedIDs) {
   };
 
 
-  operation.tooltip = function() {
+  operation.tooltip = function(): string {
     const disabledReason = operation.disabled();
     return disabledReason ?
       l10n.t(`operations.circularize.${disabledReason}`, { n: selectedIDs.length }) :
@@ -102,7 +109,7 @@ export function operationCircularize(context, selectedIDs) {
   };
 
 
-  operation.annotation = function() {
+  operation.annotation = function(): string {
     return l10n.t('operations.circularize.annotation.feature', { n: actions.length });
   };
 
