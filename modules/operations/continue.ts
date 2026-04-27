@@ -41,7 +41,7 @@ export function operationContinue(context: Context, selectedIDs: EntityID[]): Op
     });
   }
 
-  const operation = function(): void {
+  const operation: Operation = function(): void {
     if (!candidates.length) return;
 
     context.enter('draw-line', { continueWayID: candidates[0].id, continueNodeID: continueFromNode.id });

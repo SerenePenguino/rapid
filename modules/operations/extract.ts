@@ -51,7 +51,7 @@ export function operationExtract(context: Context, selectedIDs: EntityID[]): Ope
     if (!actions.length) return;
 
     const extractedNodeIDs: EntityID[] = [];
-    const combinedAction = (graph: Graph): Graph => {
+    const combinedAction: Action = (graph: Graph, t?: number): Graph => {
       for (const action of actions) {
         graph = action(graph);
         extractedNodeIDs.push(action.getExtractedNodeID() as EntityID);
@@ -61,7 +61,7 @@ export function operationExtract(context: Context, selectedIDs: EntityID[]): Ope
 
     const annotation = operation.annotation();
     editor.beginTransaction();
-    editor.perform(combinedAction as Action);
+    editor.perform(combinedAction);
     editor.commit({ annotation: annotation, selectedIDs: selectedIDs });
 
 //    // Consider:  Move to mouse pointer?  (Like how paste works)

@@ -1,13 +1,15 @@
-// @ts-nocheck
 
-import { Extent, vecSubtract } from '@rapid-sdk/math';
+import { Extent, vecSubtract, Viewport } from '@rapid-sdk/math';
 import { actionCopyEntities } from '../actions/copy_entities';
 import { actionMove } from '../actions/move';
 import { utilCmd } from '../util/cmd';
+import { EditSystem, GraphicsSystem, LocalizationSystem, MapSystem } from '../core';
+import { Graph } from '../lib';
+import { OsmEntity, Vec2 } from '../data';
+import { Action } from '../actions';
 
 import type { Context } from '../Context';
 import type { Operation } from './types';
-import { EditSystem, GraphicsSystem, LocalizationSystem, MapSystem } from '../core';
 
 /// @see `PasteBehavior`
 export function operationPaste(context: Context): Operation {
@@ -18,32 +20,33 @@ export function operationPaste(context: Context): Operation {
   const l10n: LocalizationSystem = context.systems.l10n!;
   const map: MapSystem = context.systems.map!;
 
-  const operation = function(): void {
+  const operation: Operation = function(): void {
+
     // Note: nearly the same code appears in both PasteBehavior and PasteOperation
-    const copyGraph = context.copyGraph;
-    const copyIDs = context.copyIDs;
+    const copyGraph: Graph = context.copyGraph!;
+    const copyIDs: string[] = context.copyIDs;
     if (!copyIDs.length) return;   // Nothing to copy..
 
     // Prevent paste if the pasted object would be invisible (see iD#10000)
-    const osmLayer = gfx.scene.layers.get('osm');
+    const osmLayer = gfx.scene?.layers.get('osm');
     if (!osmLayer?.enabled) return;
 
-    const action = actionCopyEntities(copyIDs, copyGraph);
+    const action: Action = actionCopyEntities(copyIDs, copyGraph);
     editor.beginTransaction();
     editor.perform(action);
 
-    const currGraph = editor.staging.graph;
-    const copies = action.copies();
+    const currGraph: Graph = editor.staging.graph;
+    const copies: Record<string, OsmEntity> = action.copies();
 
-    const originalIDs = new Set();
+    const originalIDs = new Set<EntityID>();
     for (const entity of Object.values(copies)) {
       originalIDs.add(entity.id);
     }
 
-    let extent = new Extent();
+    let extent: Extent = new Extent();
     const newIDs = [];
     for (const [entityID, newEntity] of Object.entries(copies)) {
-      const oldEntity = copyGraph.entity(entityID);
+      const oldEntity: OsmEntity = copyGraph.entity(entityID);
 
       extent = extent.extend(oldEntity.extent(copyGraph));
 
@@ -58,11 +61,11 @@ export function operationPaste(context: Context): Operation {
 
     // Move pasted features to where mouse pointer is..
     // (or center of map if there is no readily available pointer coordinate)
-    const viewport = context.viewport;
-    const copyLoc = context.copyLoc;
-    const copyPoint = (copyLoc && viewport.project(copyLoc)) || viewport.project(extent.center());
-    const delta = vecSubtract(map.mouse(), copyPoint);
-    const annotation = l10n.t('operations.paste.annotation', { n: newIDs.length });
+    const viewport: Viewport = context.viewport;
+    const copyLoc: Vec2 = context.copyLoc!;
+    const copyPoint: Vec2 = (copyLoc && viewport.project(copyLoc)) || viewport.project(extent.center());
+    const delta: Vec2 = vecSubtract(map.mouse(), copyPoint);
+    const annotation: string = l10n.t('operations.paste.annotation', { n: newIDs.length });
 
     editor.perform(actionMove(newIDs, delta, viewport));
     editor.commit({ annotation: annotation, selectedIDs: newIDs });
@@ -78,14 +81,13 @@ export function operationPaste(context: Context): Operation {
   };
 
 
-  operation.disabled = function(): string | false {
-    return !context.copyIDs.length;
+  operation.disabled = function(): boolean {
+    return context.copyIDs.length === 0;
   };
 
-
   operation.tooltip = function(): string {
-    const oldGraph = context.copyGraph;
-    const ids = context.copyIDs;
+    const oldGraph: Graph = context.copyGraph!;
+    const ids: EntityID[] = context.copyIDs;
     if (!ids.length) {
       return l10n.t('operations.paste.nothing_copied');
     }
@@ -95,12 +97,10 @@ export function operationPaste(context: Context): Operation {
     });
   };
 
-
   operation.annotation = function(): string {
-    const ids = context.copyIDs;
+    const ids: EntityID[] = context.copyIDs;
     return l10n.t('operations.paste.annotation', { n: ids.length });
   };
-
 
   operation.id = 'paste';
   operation.keys = [ utilCmd('⌘V') ];

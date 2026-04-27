@@ -1,4 +1,3 @@
-// @ts-nocheck
 
 import { Action } from '../actions';
 import { actionJoin } from '../actions/join';
@@ -7,11 +6,12 @@ import { actionMergeNodes } from '../actions/merge_nodes';
 import { actionMergePolygon } from '../actions/merge_polygon';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
 import { EditSystem, LocalizationSystem, SchemaSystem, StorageSystem } from '../core';
+import { Graph, Preset } from '../lib';
+import { OsmService } from '../services';
 
 import type { Context } from '../Context';
 import type { EntityID } from '../types/ids';
 import type { Operation } from './types';
-import { Graph, Preset } from '../lib';
 
 export function operationMerge(context: Context, selectedIDs: EntityID[]): Operation {
 
@@ -49,8 +49,7 @@ export function operationMerge(context: Context, selectedIDs: EntityID[]): Opera
     return mergeNodes;
   }
 
-
-  const operation = function(): void {
+  const operation: Operation = function(): void {
     if (operation.disabled()) return;
 
     const annotation = operation.annotation();
@@ -68,25 +67,22 @@ export function operationMerge(context: Context, selectedIDs: EntityID[]): Opera
     context.enter('select-osm', { selection: { osm: successorIDs }} );
   };
 
-
   operation.available = function(): boolean {
     return selectedIDs.length >= 2;
   };
 
-
   operation.disabled = function(): string | false {
     const graph: Graph = editor.staging.graph;
-    const actionDisabled = action.disabled?.(graph) ?? false;
+    const actionDisabled: string | false = action.disabled?.(graph) ?? false;
     if (actionDisabled) return actionDisabled;
 
-    const osm = context.services.osm;
+    const osm: OsmService | undefined = context.services.osm;
     if (osm && action.resultingWayNodesLength && action.resultingWayNodesLength(graph) > osm.maxWayNodes) {
       return 'too_many_vertices';
     }
 
     return false;
   };
-
 
   operation.tooltip = function(): string {
     const disabledReason = operation.disabled();
@@ -96,8 +92,7 @@ export function operationMerge(context: Context, selectedIDs: EntityID[]): Opera
         return l10n.t('operations.merge.conflicting_relations');
       } else if (disabledReason === 'restriction' || disabledReason === 'connectivity') {
 
-        const preset: Preset | undefined = schema.getScope('osm').presets.get(`type/${disabledReason}`);
-        if (preset === undefined) throw new Error(); // @TODO
+        const preset: Preset | undefined = schema.getScope('osm').presets.get(`type/${disabledReason}`)!;
         return l10n.t('operations.merge.damage_relation', { relation: preset.name });
       } else {
         return l10n.t(`operations.merge.${disabledReason}`);

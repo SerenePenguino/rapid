@@ -1,16 +1,15 @@
-// @ts-nocheck
 
 import { utilGetAllNodes } from '@rapid-sdk/util';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
 import { utilTotalExtent } from '../util/util';
+import { EditSystem, LocalizationSystem, StorageSystem } from '../core';
+import { Graph } from '../lib';
+import { Extent, Viewport } from '@rapid-sdk/math';
 
 import type { Context } from '../Context';
 import type { EntityID } from '../types/ids';
 import type { Operation } from './types';
-import { OsmEntity } from '../data';
-import { EditSystem, LocalizationSystem, StorageSystem } from '../core';
-import { Graph } from '../lib';
-import { Extent, Viewport } from '@rapid-sdk/math';
+import { OsmEntity, OsmNode, OsmRelation, Vec2 } from '../data';
 
 export function operationRotate(context: Context, selectedIDs: EntityID[]): Operation {
 
@@ -28,22 +27,20 @@ export function operationRotate(context: Context, selectedIDs: EntityID[]): Oper
 
   const isNew: boolean = entities.every(entity => entity.isNew());
   const extent: Extent = utilTotalExtent(entities, graph);
-  const nodes = utilGetAllNodes(selectedIDs, graph);
-  const coords = nodes.map(node => node.loc);
+  const nodes: OsmNode[] = utilGetAllNodes(selectedIDs, graph) as OsmNode[];
+  const coords: Vec2[] = nodes.map(node => node.loc!);
 
 
-  const operation = function(): void {
+  const operation: Operation = function(): void {
     context.enter('rotate', { selection: { osm: selectedIDs }} );
   };
-
 
   operation.available = function(): boolean {
     return nodes.length >= 2;
   };
 
-
   operation.disabled = function(): string | false {
-    const graph = editor.staging.graph;
+    const graph: Graph = editor.staging.graph;
 
     if (!isNew && tooLarge()) {
       return 'too_large';
@@ -79,10 +76,9 @@ export function operationRotate(context: Context, selectedIDs: EntityID[]): Oper
 
     // If fhe selection involves a relation that has not been completely downloaded
     function incompleteRelation(entity: OsmEntity): boolean {
-      return entity.type === 'relation' && !entity.isComplete(graph);
+      return entity instanceof OsmRelation && !entity.isComplete(graph);
     }
   };
-
 
   operation.tooltip = function(): string {
     const disabledReason = operation.disabled();
@@ -90,7 +86,6 @@ export function operationRotate(context: Context, selectedIDs: EntityID[]): Oper
       l10n.t(`operations.rotate.${disabledReason}`, { n: selectedIDs.length }) :
       l10n.t(`operations.rotate.description`, { n: selectedIDs.length });
   };
-
 
   operation.annotation = function(): string {
     if (selectedIDs.length === 1) {
@@ -102,12 +97,10 @@ export function operationRotate(context: Context, selectedIDs: EntityID[]): Oper
     }
   };
 
-
   operation.id = 'rotate';
   operation.keys = [ l10n.t('shortcuts.command.rotate.key') ];
   operation.title = l10n.t('operations.rotate.title');
   operation.behavior = new KeyOperationBehavior(context, operation);
-
   operation.mouseOnly = true;
 
   return operation;

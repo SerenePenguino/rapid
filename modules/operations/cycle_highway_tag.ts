@@ -1,4 +1,3 @@
-// @ts-nocheck
 
 import { utilArrayIdentical } from '@rapid-sdk/util';
 import { actionChangePreset } from '../actions/change_preset';
@@ -8,7 +7,8 @@ import type { Context } from '../Context';
 import type { EntityID } from '../types/ids';
 import type { Operation } from './types';
 import { EditSystem, LocalizationSystem, SchemaSystem } from '../core';
-import { Graph } from '../lib';
+import { Graph, Preset } from '../lib';
+import { OsmEntity } from '../data';
 
 let _lastSelectedIDs = [];
 
@@ -73,19 +73,19 @@ export function operationCycleHighwayTag(context: Context, selectedIDs: EntityID
   const schema: SchemaSystem = context.systems.schema!;
 
   // Gather eligible entities and determine which list we are cycling through..
-  let _entities = [];
+  let _entities: OsmEntity[] = [];
   let _presetIDs = null;
-  let _annotation = null;
+  let _annotation: string;
 
   for (const entityID of selectedIDs) {
-    const entity = graph.hasEntity(entityID);
+    const entity: OsmEntity | undefined = graph.hasEntity(entityID);
     if (!entity) continue;
 
-    const geometry = entity.geometry(graph);
-    const preset = schema.match(entity, graph);
-    const isHighwayLine = (geometry === 'line' && highwayLinePresetRegex.some(regex => regex.test(preset.id)));
-    const isCrossingLine = (geometry === 'line' && crossingLinePresetRegex.some(regex => regex.test(preset.id)));
-    const isCrossingVertex = (geometry === 'vertex' && crossingVertexPresetRegex.some(regex => regex.test(preset.id)));
+    const geometry: GeometryType = entity.geometry(graph);
+    const preset: Preset = schema.match(entity, graph)!;
+    const isHighwayLine: boolean = (geometry === 'line' && highwayLinePresetRegex.some(regex => regex.test(preset.id)));
+    const isCrossingLine: boolean = (geometry === 'line' && crossingLinePresetRegex.some(regex => regex.test(preset.id)));
+    const isCrossingVertex: boolean = (geometry === 'vertex' && crossingVertexPresetRegex.some(regex => regex.test(preset.id)));
 
     if (isHighwayLine) {
       _entities.push(entity);
@@ -124,8 +124,7 @@ export function operationCycleHighwayTag(context: Context, selectedIDs: EntityID
     _lastSelectedIDs = selectedIDs.slice();  // take copy
   }
 
-
-  const operation = function (): void {
+  const operation: Operation = function (): void {
     if (!_entities.length || !_presetIDs) return;
 
     // Pick the next preset in the cycle...
@@ -156,26 +155,21 @@ export function operationCycleHighwayTag(context: Context, selectedIDs: EntityID
     context.enter('select-osm', { selection: { osm: selectedIDs } });  // reselect
   };
 
-
   operation.available = function (): boolean {
     return _entities.length > 0 && !!_presetIDs;
   };
-
 
   operation.disabled = function (): false {
     return false;
   };
 
-
   operation.tooltip = function (): string {
     return l10n.t('operations.cycle_highway_tag.description');
   };
 
-
   operation.annotation = function (): string {
     return _annotation;
   };
-
 
   operation.id = 'cycle_highway_tag';
   operation.keys = ['⇧' + l10n.t('shortcuts.command.cycle_highway_tag.key')];

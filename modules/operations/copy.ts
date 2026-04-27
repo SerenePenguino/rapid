@@ -31,11 +31,11 @@ export function operationCopy(context: Context, selectedIDs: EntityID[]): Operat
   const extent: Extent = utilTotalExtent(entities, graph);
   let _point: any;
 
-  const operation = function(): void {
+  const operation: Operation = function(): void {
     const graph: Graph = editor.staging.graph;
     const canCopy: EntityID[] = [];
-    let skip: Set<EntityID> = new Set();
-  
+    let skip = new Set<EntityID>();
+
     const selected = Object.assign({ relation: [], way: [], node: [] }, utilArrayGroupBy(entities, 'type'));
     const relations = selected.relation as OsmRelation[];
     const ways = selected.way as OsmWay[];

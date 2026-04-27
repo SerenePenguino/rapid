@@ -37,11 +37,11 @@ export function operationCircularize(context: Context, selectedIDs: EntityID[]):
     return actionCircularize(entity.id, context.viewport);
   }
 
-  const operation = function(): void {
+  const operation: Operation = function(): void {
     if (!actions.length) return;
 
     // create an Action
-    const combinedAction = (graph: Graph, t: number): Graph => {
+    const combinedAction: Action = (graph: Graph, t?: number): Graph => {
       for (const action of actions) {
         if (action && !action.disabled?.(graph)) {
           graph = action(graph, t);
@@ -53,7 +53,7 @@ export function operationCircularize(context: Context, selectedIDs: EntityID[]):
 
     const annotation = operation.annotation();
     editor
-      .performAsync(combinedAction as Action)
+      .performAsync(combinedAction)
       .then(() => editor.commit({ annotation: annotation, selectedIDs: selectedIDs }));
   };
 

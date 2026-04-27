@@ -1,13 +1,12 @@
-// @ts-nocheck
 
 import { Action } from '../actions';
 import { actionSplit } from '../actions/split';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
-
-import type { Context } from '../Context';
 import { EditSystem, LocalizationSystem } from '../core';
 import { OsmEntity, OsmNode, OsmWay } from '../data';
 import { Graph } from '../lib';
+
+import type { Context } from '../Context';
 import type { EntityID } from '../types/ids';
 import type { Operation } from './types';
 
@@ -23,10 +22,10 @@ export function operationSplit(context: Context, selectedIDs: EntityID[]): Opera
     .filter((value: (OsmEntity | undefined)): value is OsmEntity => value instanceof OsmEntity );
   // we then blind assert that entities.length > 0
 
-  const vertices: OsmNode[] = entities.filter(entity => entity.type === 'node' && entity.geometry(graph) === 'vertex');
+  const vertices: OsmNode[] = entities.filter(entity => entity instanceof OsmNode && entity.geometry(graph) === 'vertex') as OsmNode[];
   const vertexIDs: string[] = vertices.map(entity => entity.id);
-  const vertexMulti: 'string' | 'multiple' = vertexIDs.length === 1 ? 'single' : 'multiple';
-  const ways: OsmWay[] = entities.filter(entity => entity.type === 'way');
+  const vertexMulti: 'single' | 'multiple' = vertexIDs.length === 1 ? 'single' : 'multiple';
+  const ways: OsmWay[] = entities.filter(entity => entity instanceof OsmWay);
   const wayIDs: string[] = ways.map(entity => entity.id);
   const isAvailable: boolean = vertices.length > 0 && (vertices.length + ways.length === selectedIDs.length);
   const action: Action = actionSplit(vertexIDs);
@@ -58,7 +57,7 @@ export function operationSplit(context: Context, selectedIDs: EntityID[]): Opera
   }
 
 
-  const operation = function(): void {
+  const operation: Operation = function(): void {
     const annotation = operation.annotation();
     const difference = editor.perform(action);
     editor.commit({ annotation: annotation, selectedIDs: selectedIDs });

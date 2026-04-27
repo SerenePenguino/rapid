@@ -1,4 +1,3 @@
-// @ts-nocheck
 
 import { Extent, geoSphericalDistance, Viewport } from '@rapid-sdk/math';
 import { utilGetAllNodes } from '@rapid-sdk/util';
@@ -11,7 +10,7 @@ import type { EntityID } from '../types/ids';
 import type { Operation } from './types';
 import { EditSystem, LocalizationSystem, MapSystem, StorageSystem } from '../core';
 import { Graph } from '../lib';
-import { OsmEntity } from '../data';
+import { OsmEntity, OsmNode, OsmRelation, OsmWay, Vec2 } from '../data';
 import { Action } from '../actions';
 
 export function operationDelete(context: Context, selectedIDs: EntityID[]): Operation {
@@ -31,26 +30,26 @@ export function operationDelete(context: Context, selectedIDs: EntityID[]): Oper
 
   const isNew: boolean = entities.every(entity => entity.isNew());
   const action: Action = actionDeleteMultiple(selectedIDs);
-  const nodes = utilGetAllNodes(selectedIDs, graph);
-  const coords = nodes.map(node => node.loc);
+  const nodes = utilGetAllNodes(selectedIDs, graph) as OsmNode[];
+  const coords: Vec2[] = nodes.map(node => node.loc as Vec2);
   const extent: Extent = utilTotalExtent(entities, graph);
 
 
-  const operation = function(): void {
-    const graph = editor.staging.graph;
+  const operation: Operation = function(): void {
+    const graph: Graph = editor.staging.graph;
     let nextNode;
     let nextLoc;
 
     // If we are deleting a vertex, try to select the next nearest vertex along the way.
     if (entities.length === 1) {
-      const entity = entities[0];
-      const geometry = entity.geometry(graph);
-      const parents = graph.parentWays(entity);
-      const parent = parents[0];
+      const entity: OsmEntity = entities[0];
+      const geometry: GeometryType = entity.geometry(graph);
+      const parents: OsmWay[] = graph.parentWays(entity);
+      const parent: OsmWay = parents[0];
 
       // Select the next closest node in the way.
       if (geometry === 'vertex') {
-        const nodes = parent.nodes;
+        const nodes: EntityID[] = parent.nodes;
         let i = nodes.indexOf(entity.id);
 
         if (i === 0) {
@@ -82,11 +81,9 @@ export function operationDelete(context: Context, selectedIDs: EntityID[]): Oper
     }
   };
 
-
   operation.available = function(): true {
     return true;
   };
-
 
   operation.disabled = function(): string | false {
     const graph = editor.staging.graph;
@@ -127,24 +124,24 @@ export function operationDelete(context: Context, selectedIDs: EntityID[]): Oper
       return false;
     }
 
-    function hasWikidataTag(id): boolean {
+    function hasWikidataTag(id: EntityID): boolean {
       const entity = graph.entity(id);
-      return entity.tags.wikidata && entity.tags.wikidata.trim().length > 0;
+      return !!entity.tags.wikidata && entity.tags.wikidata.trim().length > 0;
     }
 
-    function incompleteRelation(id): boolean {
+    function incompleteRelation(id: EntityID): boolean {
       const entity = graph.entity(id);
-      return entity.type === 'relation' && !entity.isComplete(graph);
+      return (entity instanceof OsmRelation) && !entity.isComplete(graph);
     }
 
-    function protectedMember(id): boolean {
+    function protectedMember(id: EntityID): boolean {
       const entity = graph.entity(id);
-      if (entity.type !== 'way') return false;
+      if (!(entity instanceof OsmWay)) return false;
 
-      const parents = graph.parentRelations(entity);
+      const parents: OsmRelation[] = graph.parentRelations(entity);
       for (const parent of parents) {
         const type = parent.tags.type;
-        const role = parent.memberById(id).role || 'outer';
+        const role = parent.memberById(id)?.role ?? 'outer';
         if (type === 'route' || type === 'boundary' || (type === 'multipolygon' && role === 'outer')) {
           return true;
         }

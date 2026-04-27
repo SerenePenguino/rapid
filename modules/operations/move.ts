@@ -1,16 +1,15 @@
-// @ts-nocheck
 
 import { utilGetAllNodes } from '@rapid-sdk/util';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
 import { utilTotalExtent } from '../util/util';
+import { EditSystem, LocalizationSystem, StorageSystem } from '../core';
+import { Graph } from '../lib';
+import { Extent, Viewport } from '@rapid-sdk/math';
+import { OsmEntity, OsmNode, OsmRelation, Vec2 } from '../data';
 
 import type { Context } from '../Context';
 import type { EntityID } from '../types/ids';
 import type { Operation } from './types';
-import { EditSystem, LocalizationSystem, StorageSystem } from '../core';
-import { Graph } from '../lib';
-import { Extent, Viewport } from '@rapid-sdk/math';
-import { OsmEntity } from '../data';
 
 export function operationMove(context: Context, selectedIDs: EntityID[]): Operation {
 
@@ -27,23 +26,20 @@ export function operationMove(context: Context, selectedIDs: EntityID[]): Operat
   // we then blind assert that entities.length > 0
 
   const isNew: boolean = entities.every(entity => entity.isNew());
-  const nodes = utilGetAllNodes(selectedIDs, graph);
-  const coords = nodes.map(node => node.loc);
+  const nodes: OsmNode[] = utilGetAllNodes(selectedIDs, graph) as OsmNode[];
+  const coords: Vec2[] = nodes.map(node => node.loc!);
   const extent: Extent = utilTotalExtent(entities, graph);
 
-
-  const operation = function(): void {
+  const operation: Operation = function(): void {
     context.enter('move', { selection: { osm: selectedIDs }} );
   };
-
 
   operation.available = function(): boolean {
     return entities.length > 0;
   };
 
-
   operation.disabled = function(): string | false {
-    const graph = editor.staging.graph;
+    const graph: Graph = editor.staging.graph;
     if (!isNew && tooLarge()) {
       return 'too_large';
     } else if (!isNew && notDownloaded()) {
@@ -77,10 +73,9 @@ export function operationMove(context: Context, selectedIDs: EntityID[]): Operat
     }
 
     function incompleteRelation(entity: OsmEntity): boolean {
-      return entity.type === 'relation' && !entity.isComplete(graph);
+      return entity instanceof OsmRelation && !entity.isComplete(graph);
     }
   };
-
 
   operation.tooltip = function(): string {
     const disabledReason = operation.disabled();
@@ -88,7 +83,6 @@ export function operationMove(context: Context, selectedIDs: EntityID[]): Operat
       l10n.t(`operations.move.${disabledReason}`, { n: selectedIDs.length }) :
       l10n.t(`operations.move.description`, { n: selectedIDs.length });
   };
-
 
   operation.annotation = function(): string {
     if (selectedIDs.length === 1) {
@@ -99,7 +93,6 @@ export function operationMove(context: Context, selectedIDs: EntityID[]): Operat
       return l10n.t('operations.move.annotation.feature', { n: selectedIDs.length });
     }
   };
-
 
   operation.id = 'move';
   operation.keys = [ l10n.t('shortcuts.command.move.key') ];

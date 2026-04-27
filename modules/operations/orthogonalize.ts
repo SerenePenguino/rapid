@@ -1,18 +1,17 @@
-// @ts-nocheck
 
 import { utilGetAllNodes } from '@rapid-sdk/util';
 import { actionOrthogonalize } from '../actions/orthogonalize';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
 import { utilTotalExtent } from '../util/util';
+import { OsmEntity, OsmNode, OsmWay, Vec2 } from '../data';
+import { EditSystem, LocalizationSystem, StorageSystem } from '../core';
+import { Graph } from '../lib';
+import { Extent, Viewport } from '@rapid-sdk/math';
 
 import type { Action } from '../actions/types';
 import type { Context } from '../Context';
 import type { EntityID } from '../types/ids';
 import type { Operation } from './types';
-import { OsmEntity } from '../data';
-import { EditSystem, LocalizationSystem, StorageSystem } from '../core';
-import { Graph } from '../lib';
-import { Extent, Viewport } from '@rapid-sdk/math';
 
 export function operationOrthogonalize(context: Context, selectedIDs: EntityID[]): Operation {
 
@@ -31,17 +30,16 @@ export function operationOrthogonalize(context: Context, selectedIDs: EntityID[]
   const isNew: boolean = entities.every(entity => entity.isNew());
   const extent: Extent = utilTotalExtent(entities, graph);
 
-  let _type;   // 'feature' or 'corner'
+  let _type: 'feature' | 'corner';   // 'feature' or 'corner'
   const actions: Action[] = entities.map(getAction).filter((value: (Action | null)): value is Action => value !== null);
-  const coords = utilGetAllNodes(selectedIDs, graph).map(node => node.loc);
-
+  const coords: Vec2[] = (utilGetAllNodes(selectedIDs, graph) as OsmNode[]).map(node => node.loc!);
 
   function getAction(entity: OsmEntity): Action | null {
-    const graph = editor.staging.graph;
-    const geometry = entity.geometry(graph);
+    const graph: Graph = editor.staging.graph;
+    const geometry: GeometryType = entity.geometry(graph);
 
     // square a line/area
-    if (entity.type === 'way' && new Set(entity.nodes).size > 2) {
+    if (entity instanceof OsmWay && new Set(entity.nodes).size > 2) {
       if (_type && _type !== 'feature') return null;
       _type = 'feature';
       return actionOrthogonalize(entity.id, context.viewport);
@@ -50,24 +48,22 @@ export function operationOrthogonalize(context: Context, selectedIDs: EntityID[]
     } else if (geometry === 'vertex') {
       if (_type && _type !== 'corner') return null;
       _type = 'corner';
-      const parents = graph.parentWays(entity);
+      const parents: OsmWay[] = graph.parentWays(entity);
       if (parents.length === 1) {
-        const way = parents[0];
+        const way: OsmWay = parents[0];
         if (way.nodes.indexOf(entity.id) !== -1) {
           return actionOrthogonalize(way.id, context.viewport, entity.id);
         }
       }
     }
-
     return null;
   }
 
-
-  const operation = function(): void {
+  const operation: Operation = function(): void {
     if (!actions.length) return;
 
     // create Action
-    const combinedAction = (graph: Graph, t: number): Graph => {
+    const combinedAction: Action = (graph: Graph, t?: number): Graph => {
       for (const action of actions) {
         if (action && !action.disabled?.(graph)) {
           graph = action(graph, t);
@@ -77,9 +73,9 @@ export function operationOrthogonalize(context: Context, selectedIDs: EntityID[]
     };
     combinedAction.transitionable = true;
 
-    const annotation = operation.annotation();
+    const annotation: string = operation.annotation();
     editor
-      .performAsync(combinedAction as Action)
+      .performAsync(combinedAction)
       .then(() => editor.commit({ annotation: annotation, selectedIDs: selectedIDs }));
   };
 
@@ -92,8 +88,8 @@ export function operationOrthogonalize(context: Context, selectedIDs: EntityID[]
   operation.disabled = function(): string | false {
     if (!actions.length) return '';
 
-    const graph = editor.staging.graph;
-    const disabledReasons = actions.map(action => action.disabled?.(graph)).filter(Boolean);
+    const graph: Graph = editor.staging.graph;
+    const disabledReasons = actions.map(action => action.disabled?.(graph) ?? false).filter(Boolean);
     if (disabledReasons.length === actions.length) {   // none of the features can be squared
       if (new Set(disabledReasons).size > 1) {
         return 'multiple_blockers';
@@ -130,7 +126,6 @@ export function operationOrthogonalize(context: Context, selectedIDs: EntityID[]
     }
   };
 
-
   operation.tooltip = function(): string {
     const disabledReason = operation.disabled();
     return disabledReason ?
@@ -138,11 +133,9 @@ export function operationOrthogonalize(context: Context, selectedIDs: EntityID[]
       l10n.t(`operations.orthogonalize.description.${_type}`, { n: selectedIDs.length });
   };
 
-
   operation.annotation = function(): string {
     return l10n.t('operations.orthogonalize.annotation.' + _type, { n: actions.length });
   };
-
 
   operation.id = 'orthogonalize';
   operation.keys = [ l10n.t('shortcuts.command.orthogonalize.key') ];

@@ -72,7 +72,7 @@ export function operationDowngrade(context: Context, selectedIDs: EntityID[]): O
 
   const operation = function(): void {
 
-    const combinedAction = (graph: Graph): Graph => {
+    const combinedAction: Action = (graph: Graph, t?: number): Graph => {
       for (const entityID of selectedIDs) {
         const type = downgradeTypeForEntityID(entityID);
         if (!type) continue;
@@ -92,7 +92,7 @@ export function operationDowngrade(context: Context, selectedIDs: EntityID[]): O
     };
 
     const annotation = operation.annotation();
-    editor.perform(combinedAction as Action);
+    editor.perform(combinedAction);
     editor.commit({ annotation: annotation, selectedIDs: selectedIDs });
 
     // refresh the select mode to enable the delete operation

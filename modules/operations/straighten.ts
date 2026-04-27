@@ -1,4 +1,3 @@
-// @ts-nocheck
 
 import { utilArrayDifference, utilGetAllNodes } from '@rapid-sdk/util';
 import { actionStraightenNodes } from '../actions/straighten_nodes';
@@ -9,8 +8,10 @@ import { utilTotalExtent } from '../util/util';
 import type { Context } from '../Context';
 import type { EntityID } from '../types/ids';
 import type { Operation } from './types';
-import { OsmEntity, OsmNode, OsmWay } from '../data';
+import { OsmEntity, OsmNode, OsmWay, Vec2 } from '../data';
 import { Extent } from '@rapid-sdk/math';
+import { Action } from '../actions';
+import { Graph } from '../lib';
 
 export function operationStraighten(context: Context, selectedIDs: EntityID[]): Operation {
 
@@ -28,20 +29,19 @@ export function operationStraighten(context: Context, selectedIDs: EntityID[]): 
 
   const isNew: boolean = entities.every(entity => entity.isNew());
 
-  const ways: OsmWay[] = entities.filter(entity => entity.type === 'way');
+  const ways: OsmWay[] = entities.filter(entity => entity instanceof OsmWay);
   const wayIDs: string[] = ways.map(entity => entity.id);
-  const nodes: OsmNode[] = entities.filter(entity => entity.type === 'node');
+  const nodes: OsmNode[] = entities.filter(entity => entity instanceof OsmNode);
   const nodeIDs: string[] = nodes.map(entity => entity.id);
 
-  const coords = utilGetAllNodes(selectedIDs, graph).map(node => node.loc);
+  const coords: Vec2[] = utilGetAllNodes(selectedIDs, graph).map(node => node.loc!);
   let extent: Extent = utilTotalExtent(selectedIDs, graph);
-  let geometry;  // 'point' or 'line'
+  let geometry: ('point' | 'line');  // 'point' or 'line'
 
-  const action = chooseAction();
+  const action: Action | null = chooseAction();
 
-
-  function chooseAction() {
-    const graph = editor.staging.graph;
+  function chooseAction(): Action | null {
+    const graph: Graph = editor.staging.graph;
 
     // straighten selected nodes
     if (ways.length === 0 && nodes.length > 2) {
@@ -50,13 +50,13 @@ export function operationStraighten(context: Context, selectedIDs: EntityID[]): 
 
     // straighten selected ways (possibly between range of 2 selected nodes)
     } else if (ways.length > 0 && (nodes.length === 0 || nodes.length === 2)) {
-      let startNodeIDs = [];
-      let endNodeIDs = [];
+      let startNodeIDs: EntityID[] = [];
+      let endNodeIDs: EntityID[] = [];
 
       // check the selected ways, gather their start/end nodes
       for (const entity of entities) {
-        if (entity.type !== 'way') continue;
-        if (entity.type === 'way' && entity.isClosed()) return null;  // exit early, can't straighten these
+        if (!(entity instanceof OsmWay)) continue;
+        if (entity.isClosed()) return null;  // exit early, can't straighten these
 
         startNodeIDs.push(entity.first());
         endNodeIDs.push(entity.last());
@@ -92,24 +92,22 @@ export function operationStraighten(context: Context, selectedIDs: EntityID[]): 
   }
 
 
-  const operation = function(): void {
+  const operation: Operation = function(): void {
     if (!action) return;
 
-    const annotation = operation.annotation();
+    const annotation: string = operation.annotation();
     editor
       .performAsync(action)
       .then(() => editor.commit({ annotation: annotation, selectedIDs: selectedIDs }));
   };
 
-
   operation.available = function(): boolean {
     return Boolean(action);
   };
 
-
   operation.disabled = function(): string | false {
-    const graph = editor.staging.graph;
-    const disabledReason = action.disabled(graph);
+    const graph: Graph = editor.staging.graph;
+    const disabledReason = action.disabled?.(graph) ?? false;
 
     if (disabledReason) {
       return disabledReason;
@@ -146,7 +144,7 @@ export function operationStraighten(context: Context, selectedIDs: EntityID[]): 
 
 
   operation.tooltip = function(): string {
-    const disabledReason = operation.disabled();
+    const disabledReason: string | boolean = operation.disabled();
     return disabledReason ?
       l10n.t(`operations.straighten.${disabledReason}`, { n: ways.length || nodes.length  }) :
       l10n.t(`operations.straighten.description.${geometry}` + (ways.length === 1 ? '' : 's'));

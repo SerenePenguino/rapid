@@ -147,7 +147,7 @@ export function operationDisconnect(context: Context, selectedIDs: EntityID[]): 
 
   const operation = function(): void {
 
-    const combinedAction = (graph: Graph): Graph => {
+    const combinedAction: Action = (graph: Graph, t?: number): Graph => {
       for (const action of _actions) {
         if (action && !action.disabled?.(graph)) {
           graph = action(graph);
@@ -156,7 +156,7 @@ export function operationDisconnect(context: Context, selectedIDs: EntityID[]): 
       return graph;
     };
 
-    editor.perform(combinedAction as Action);
+    editor.perform(combinedAction);
     editor.commit({ annotation: operation.annotation(), selectedIDs: selectedIDs });
   };
 
