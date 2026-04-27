@@ -64,7 +64,7 @@ const crossingVertexPresetIDs = [
 ];
 
 
-export function operationCycleHighwayTag(context: Context, selectedIDs: EntityID): Operation {
+export function operationCycleHighwayTag(context: Context, selectedIDs: EntityID[]): Operation {
 
   // blind assertions
   const editor: EditSystem = context.systems.editor!;
@@ -128,18 +128,18 @@ export function operationCycleHighwayTag(context: Context, selectedIDs: EntityID
     if (!_entities.length || !_presetIDs) return;
 
     // Pick the next preset in the cycle...
-    let graph = editor.staging.graph;
-    const currPreset = schema.match(_entities[0], graph);
-    const index = currPreset ? _presetIDs.indexOf(currPreset.id) : -1;
+    let graph: Graph = editor.staging.graph;
+    const currPreset: Preset | null = schema.match(_entities[0], graph);
+    const index: number = currPreset ? _presetIDs.indexOf(currPreset.id) : -1;
     const newPresetID = _presetIDs[(index + 1) % _presetIDs.length];
-    const newPreset = schema.getScope('osm').presets.get(newPresetID);
+    const newPreset: Preset = schema.getScope('osm').presets.get(newPresetID)!;
 
     editor.beginTransaction();
 
     // Update all eligible entities...
     for (const entity of _entities) {
       graph = editor.staging.graph;   // note that staging graph changes each time we call perform
-      const oldPreset = schema.match(entity, graph);
+      const oldPreset: Preset = schema.match(entity, graph)!;
       const action = actionChangePreset(entity.id, oldPreset, newPreset, true /* skip field defaults */);
       editor.perform(action);
     }

@@ -67,7 +67,7 @@ export function operationSplit(context: Context, selectedIDs: EntityID[]): Opera
     // select both the nodes and the ways so the mapper can immediately disconnect them if desired
     for (const [entityID, change] of difference.changes) {
       const entity = change.head;
-      if (entity && entity.type === 'way') {
+      if (entity && entity instanceof OsmWay) {
         idsToSelect.push(entityID);
       }
     }

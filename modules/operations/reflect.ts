@@ -1,4 +1,3 @@
-// @ts-nocheck
 
 import { utilGetAllNodes } from '@rapid-sdk/util';
 import { actionReflect } from '../actions/reflect';
@@ -8,10 +7,12 @@ import { utilTotalExtent } from '../util/util';
 import type { Context } from '../Context';
 import type { EntityID } from '../types/ids';
 import type { Operation } from './types';
-import { OsmEntity } from '../data';
+import { OsmEntity, OsmNode, OsmRelation, Vec2 } from '../data';
 import { EditSystem, LocalizationSystem, StorageSystem } from '../core';
 import { Graph } from '../lib';
 import { Extent, Viewport } from '@rapid-sdk/math';
+import { Action } from '../actions';
+import { OsmService } from '../services';
 
 export function operationReflectShort(context: Context, selectedIDs: EntityID[]): Operation {
   return operationReflect(context, selectedIDs, 'short');
@@ -37,13 +38,13 @@ export function operationReflect(context: Context, selectedIDs: EntityID[], axis
 
   const isNew: boolean = entities.every(entity => entity.isNew());
   const extent: Extent = utilTotalExtent(entities, graph);
-  const nodes = utilGetAllNodes(selectedIDs, graph);
-  const coords = nodes.map(node => node.loc);
+  const nodes: OsmNode[] = utilGetAllNodes(selectedIDs, graph) as OsmNode[];
+  const coords: Vec2[] = nodes.map(node => node.loc!);
 
 
-  const operation = function(): void {
-    const annotation = operation.annotation();
-    const action = actionReflect(selectedIDs, context.viewport)
+  const operation: Operation = function(): void {
+    const annotation: string = operation.annotation();
+    const action: Action = actionReflect(selectedIDs, context.viewport)
       .useLongAxis(Boolean(axis === 'long'));
 
     editor
@@ -58,7 +59,7 @@ export function operationReflect(context: Context, selectedIDs: EntityID[], axis
 
 
   operation.disabled = function(): string | false {
-    const graph = editor.staging.graph;
+    const graph: Graph = editor.staging.graph;
 
     if (!isNew && tooLarge()) {
       return 'too_large';
@@ -74,14 +75,14 @@ export function operationReflect(context: Context, selectedIDs: EntityID[], axis
 
     // If the selection is not 80% contained in view
     function tooLarge(): boolean {
-      const allowLargeEdits = storage.getItem('rapid-internal-feature.allowLargeEdits') === 'true';
+      const allowLargeEdits: boolean = storage.getItem('rapid-internal-feature.allowLargeEdits') === 'true';
       return !allowLargeEdits && extent.percentContainedIn(viewport.visibleExtent()) < 0.8;
     }
 
     // If fhe selection spans tiles that haven't been downloaded yet
     function notDownloaded(): boolean {
       if (context.inIntro) return false;
-      const osm = context.services.osm;
+      const osm: OsmService | undefined = context.services.osm;
       if (osm) {
         const missing = coords.filter(loc => !osm.isDataLoaded(loc));
         if (missing.length) {
@@ -93,13 +94,13 @@ export function operationReflect(context: Context, selectedIDs: EntityID[], axis
     }
 
     function incompleteRelation(entity: OsmEntity): boolean {
-      return entity.type === 'relation' && !entity.isComplete(graph);
+      return entity instanceof OsmRelation && !entity.isComplete(graph);
     }
   };
 
 
   operation.tooltip = function(): string {
-    const disabledReason = operation.disabled();
+    const disabledReason: string | boolean = operation.disabled();
     return disabledReason ?
       l10n.t(`operations.reflect.${disabledReason}`, { n: selectedIDs.length }) :
       l10n.t(`operations.reflect.description.${axis}`, { n: selectedIDs.length });
