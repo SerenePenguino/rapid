@@ -1,10 +1,9 @@
-// @ts-nocheck
 
 import { utilGetAllNodes } from '@rapid-sdk/util';
 import { actionCircularize } from '../actions/circularize';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
 import { utilTotalExtent } from '../util/util';
-import { OsmEntity , OsmWay } from '../data';
+import { OsmEntity , OsmNode, OsmWay, Vec2 } from '../data';
 
 import type { Extent, Viewport } from '@rapid-sdk/math';
 import type { EditSystem, LocalizationSystem, StorageSystem } from '../core';
@@ -22,6 +21,7 @@ export function operationCircularize(context: Context, selectedIDs: EntityID[]):
   const l10n: LocalizationSystem = context.systems.l10n!;
   const storage: StorageSystem = context.systems.storage!;
   const viewport: Viewport = context.viewport!;
+
   const entities: OsmEntity[] = selectedIDs
     .map((entityID: EntityID) => graph.hasEntity(entityID))
     .filter((value: (OsmEntity | undefined)): value is OsmEntity => value instanceof OsmEntity );
@@ -29,8 +29,8 @@ export function operationCircularize(context: Context, selectedIDs: EntityID[]):
 
   const isNew: boolean = entities.every(entity => entity.isNew());
   const extent: Extent = utilTotalExtent(entities, graph);
-  const actions: (Action | null)[] = entities.map(getAction).filter(Boolean);
-  const coords: any[] = utilGetAllNodes(selectedIDs, graph).map(node => node.loc);
+  const actions: Action[] = entities.map(getAction).filter((value: (Action | null)): value is Action => value !== null);
+  const coords: Vec2[] = (utilGetAllNodes(selectedIDs, graph) as OsmNode[]).map(node => node.loc as Vec2);
 
   function getAction(entity: OsmEntity): Action | null {
     if (!(entity instanceof OsmWay) || new Set(entity.nodes).size <= 1) return null;
@@ -40,7 +40,8 @@ export function operationCircularize(context: Context, selectedIDs: EntityID[]):
   const operation = function(): void {
     if (!actions.length) return;
 
-    const combinedAction = (graph: Graph, t): Graph => {
+    // create an Action
+    const combinedAction = (graph: Graph, t: number): Graph => {
       for (const action of actions) {
         if (action && !action.disabled?.(graph)) {
           graph = action(graph, t);
@@ -52,22 +53,20 @@ export function operationCircularize(context: Context, selectedIDs: EntityID[]):
 
     const annotation = operation.annotation();
     editor
-      .performAsync(combinedAction)
+      .performAsync(combinedAction as Action)
       .then(() => editor.commit({ annotation: annotation, selectedIDs: selectedIDs }));
   };
-
 
   operation.available = function(): boolean {
     return actions.length > 0 && selectedIDs.length === actions.length;
   };
-
 
   // don't cache this because the visible extent could change
   operation.disabled = function(): string | false {
     if (!actions.length) return '';
 
     const graph = editor.staging.graph;
-    const disabledReasons = actions.map(action => action.disabled?.(graph)).filter(Boolean);
+    const disabledReasons = actions.map(action => action.disabled?.(graph) ?? false);
     if (disabledReasons.length === actions.length) {  // none of the features can be circularized
       if (new Set(disabledReasons).size > 1) {
         return 'multiple_blockers';

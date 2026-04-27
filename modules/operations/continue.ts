@@ -2,15 +2,13 @@
 
 import { utilArrayGroupBy } from '@rapid-sdk/util';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
-import { OsmWay } from '../data';
+import { OsmEntity, OsmNode, OsmWay } from '../data';
 
-import type { OsmEntity } from '../data';
 import type { Context } from '../Context';
 import type { EntityID } from '../types/ids';
 import type { Operation } from './types';
 import type { FilterSystem, LocalizationSystem } from '../core';
 import type { Graph } from '../lib';
-import { Entity } from '@xmldom/xmldom';
 
 export function operationContinue(context: Context, selectedIDs: EntityID[]): Operation {
 
@@ -28,13 +26,13 @@ export function operationContinue(context: Context, selectedIDs: EntityID[]): Op
     { line: [], vertex: [] },
     utilArrayGroupBy(entities, entity => entity.geometry(graph))
   );
-  const continueFromNode = geometries.vertex.length === 1 && geometries.vertex[0];
-  const candidates = candidateWays();
-
+  const continueFromNode: OsmNode = geometries.vertex.length === 1 && geometries.vertex[0];
+  const candidates: OsmWay[] = candidateWays();
 
   function candidateWays(): OsmWay[] {
     if (!continueFromNode) return [];
 
+    // ??? What is going on here.  continueFromNode above clearly looks like a boolean
     return graph.parentWays(continueFromNode).filter(parent => {
       return parent.geometry(graph) === 'line' &&
         !parent.isClosed() &&
@@ -43,18 +41,15 @@ export function operationContinue(context: Context, selectedIDs: EntityID[]): Op
     });
   }
 
-
   const operation = function(): void {
     if (!candidates.length) return;
 
     context.enter('draw-line', { continueWayID: candidates[0].id, continueNodeID: continueFromNode.id });
   };
 
-
   operation.relatedEntityIds = function(): EntityID[] {
     return candidates.length ? [candidates[0].id] : [];
   };
-
 
   operation.available = function(): boolean {
     const graph = context.systems.editor!.staging.graph;
@@ -62,17 +57,14 @@ export function operationContinue(context: Context, selectedIDs: EntityID[]): Op
       !filters.hasHiddenConnections(continueFromNode, graph);
   };
 
-
   operation.disabled = function(): string | false {
     if (candidates.length === 0) {
       return 'not_eligible';
     } else if (candidates.length > 1) {
       return 'multiple';
     }
-
     return false;
   };
-
 
   operation.tooltip = function(): string {
     const disabledReason = operation.disabled();
@@ -81,16 +73,13 @@ export function operationContinue(context: Context, selectedIDs: EntityID[]): Op
       l10n.t('operations.continue.description');
   };
 
-
   operation.annotation = function(): string {
     return l10n.t('operations.continue.annotation.line');
   };
-
 
   operation.id = 'continue';
   operation.keys = [ l10n.t('shortcuts.command.continue_line.key') ];
   operation.title = l10n.t('operations.continue.title');
   operation.behavior = new KeyOperationBehavior(context, operation);
-
   return operation;
 }

@@ -16,7 +16,7 @@ export function operationReverse(context: Context, selectedIDs: EntityID[]): Ope
   const editor: EditSystem = context.systems.editor!;
   const l10n: LocalizationSystem = context.systems.l10n!;
 
-  const actions: Action[] = selectedIDs.map(getAction).filter(Boolean);
+  const actions: Action[] = selectedIDs.map(getAction).filter((value: (Action | null)): value is Action => value !== null);
   const reverseType = getReverseType();
 
 
@@ -59,7 +59,7 @@ export function operationReverse(context: Context, selectedIDs: EntityID[]): Ope
     };
 
     const annotation = operation.annotation();
-    editor.perform(combinedAction);
+    editor.perform(combinedAction as Action);
     editor.commit({ annotation: annotation, selectedIDs: selectedIDs });
   };
 

@@ -1,18 +1,17 @@
-// @ts-nocheck
 
 import { utilArrayUniq } from '@rapid-sdk/util';
-import { actionExtract } from '../actions/extract';
+import { actionExtract, ExtractAction } from '../actions/extract';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
 import { utilTotalExtent } from '../util/util';
+import { EditSystem, LocalizationSystem, SchemaSystem, StorageSystem } from '../core';
+import { Graph, Preset } from '../lib';
+import { Extent, Viewport } from '@rapid-sdk/math';
+import { OsmEntity, OsmNode } from '../data';
+import { Action } from '../actions';
 
 import type { Context } from '../Context';
 import type { EntityID } from '../types/ids';
 import type { Operation } from './types';
-import { EditSystem, LocalizationSystem, SchemaSystem, StorageSystem } from '../core';
-import { Graph } from '../lib';
-import { Extent, Viewport } from '@rapid-sdk/math';
-import { OsmEntity } from '../data';
-import { Action } from '../actions';
 
 export function operationExtract(context: Context, selectedIDs: EntityID[]): Operation {
 
@@ -34,35 +33,35 @@ export function operationExtract(context: Context, selectedIDs: EntityID[]): Ope
   const geometries: GeometryType[] = utilArrayUniq(entities.map(entity => entity.geometry(graph)));
   const geometryType = geometries.length === 1 ? geometries[0] : 'feature';
 
-  const actions: Action[] = entities.map(entity => {
+  const actions: ExtractAction[] = entities.map(entity => {
     if (!entity.hasInterestingTags()) return null;
-    if (entity.type === 'node' && graph.parentWays(entity).length === 0) return null;
+    if (entity instanceof OsmNode && graph.parentWays(entity).length === 0) return null;
 
-    if (entity.type !== 'node') {
-      const preset = schema.match(entity, graph);
+    if (!(entity instanceof OsmNode)) {
+      const preset: Preset | null = schema.match(entity, graph);
       // only allow extraction from ways/relations if the preset supports points
-      if (!preset.geometries.has('point')) return null;
+      if (!preset?.geometries.has('point')) return null;
     }
 
     return actionExtract(entity.id, context.viewport);
-  }).filter(Boolean);
+  }).filter((value: (Action | null)): value is ExtractAction => value !== null);
 
 
   const operation = function(): void {
     if (!actions.length) return;
 
-    const extractedNodeIDs = [];
+    const extractedNodeIDs: EntityID[] = [];
     const combinedAction = (graph: Graph): Graph => {
       for (const action of actions) {
         graph = action(graph);
-        extractedNodeIDs.push(action.getExtractedNodeID());
+        extractedNodeIDs.push(action.getExtractedNodeID() as EntityID);
       }
       return graph;
     };
 
     const annotation = operation.annotation();
     editor.beginTransaction();
-    editor.perform(combinedAction);
+    editor.perform(combinedAction as Action);
     editor.commit({ annotation: annotation, selectedIDs: selectedIDs });
 
 //    // Consider:  Move to mouse pointer?  (Like how paste works)

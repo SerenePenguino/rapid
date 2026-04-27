@@ -32,7 +32,7 @@ export function operationOrthogonalize(context: Context, selectedIDs: EntityID[]
   const extent: Extent = utilTotalExtent(entities, graph);
 
   let _type;   // 'feature' or 'corner'
-  const actions: Action[] = entities.map(getAction).filter(Boolean);
+  const actions: Action[] = entities.map(getAction).filter((value: (Action | null)): value is Action => value !== null);
   const coords = utilGetAllNodes(selectedIDs, graph).map(node => node.loc);
 
 
@@ -66,7 +66,8 @@ export function operationOrthogonalize(context: Context, selectedIDs: EntityID[]
   const operation = function(): void {
     if (!actions.length) return;
 
-    const combinedAction = (graph: Graph, t): Graph => {
+    // create Action
+    const combinedAction = (graph: Graph, t: number): Graph => {
       for (const action of actions) {
         if (action && !action.disabled?.(graph)) {
           graph = action(graph, t);
@@ -78,7 +79,7 @@ export function operationOrthogonalize(context: Context, selectedIDs: EntityID[]
 
     const annotation = operation.annotation();
     editor
-      .performAsync(combinedAction)
+      .performAsync(combinedAction as Action)
       .then(() => editor.commit({ annotation: annotation, selectedIDs: selectedIDs }));
   };
 
@@ -92,7 +93,7 @@ export function operationOrthogonalize(context: Context, selectedIDs: EntityID[]
     if (!actions.length) return '';
 
     const graph = editor.staging.graph;
-    const disabledReasons = actions.map(action => action.disabled(graph)).filter(Boolean);
+    const disabledReasons = actions.map(action => action.disabled?.(graph)).filter(Boolean);
     if (disabledReasons.length === actions.length) {   // none of the features can be squared
       if (new Set(disabledReasons).size > 1) {
         return 'multiple_blockers';

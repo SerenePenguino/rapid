@@ -1,4 +1,3 @@
-// @ts-nocheck
 
 import { utilArrayUniq, utilGetAllNodes } from '@rapid-sdk/util';
 import { actionDisconnect } from '../actions/disconnect';
@@ -6,13 +5,14 @@ import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
 import { utilTotalExtent } from '../util/util';
 import { OsmWay } from '../data';
 
-import type { OsmEntity } from '../data';
+import type { OsmEntity, OsmNode, Vec2 } from '../data';
 import type { Context } from '../Context';
 import type { EntityID } from '../types/ids';
 import type { Operation } from './types';
 import { EditSystem, LocalizationSystem, StorageSystem } from '../core';
 import { Graph } from '../lib';
 import { Viewport } from '@rapid-sdk/math';
+import { Action } from '../actions';
 
 export function operationDisconnect(context: Context, selectedIDs: EntityID[]): Operation {
 
@@ -30,10 +30,10 @@ export function operationDisconnect(context: Context, selectedIDs: EntityID[]): 
 
   const isNew: boolean = entities.every(entity => entity.isNew());
 
-  const _vertexIDs = [];
-  const _wayIDs = [];
-  const _otherIDs = [];
-  let _actions = [];
+  const _wayIDs: EntityID[] = [];
+  const _vertexIDs: EntityID[] = [];
+  const _otherIDs: EntityID[] = [];
+  let _actions: Action[] = [];
 
   for (const entity of entities) {
     if (entity instanceof OsmWay){
@@ -45,11 +45,11 @@ export function operationDisconnect(context: Context, selectedIDs: EntityID[]): 
     }
   }
 
-  let _coords;
+  let _coords: Vec2[];
   let _descriptionID = '';
   let _annotationID = 'features';
-  let _disconnectingVertexIDs = [];
-  let _disconnectingWayIDs = [];
+  let _disconnectingVertexIDs: EntityID[] = [];
+  let _disconnectingWayIDs: EntityID[] = [];
 
   if (_vertexIDs.length > 0) {
     // At the selected vertices, disconnect the selected ways, if any, else
@@ -61,7 +61,7 @@ export function operationDisconnect(context: Context, selectedIDs: EntityID[]): 
 
       if (_wayIDs.length > 0) {
         const waysIDsForVertex = _wayIDs.filter(wayID => {
-          const way = graph.entity(wayID);
+          const way: OsmWay = graph.entity(wayID) as OsmWay;
           return way.nodes.indexOf(vertexID) !== -1;
         });
         action.limitWays(waysIDsForVertex);
@@ -87,20 +87,20 @@ export function operationDisconnect(context: Context, selectedIDs: EntityID[]): 
     // Disconnect the selected ways from each other, if they're connected,
     // else disconnect them from all connected ways
 
-    const ways = _wayIDs.map(wayID => graph.entity(wayID));
-    const nodes = utilGetAllNodes(_wayIDs, graph);
-    _coords = nodes.map(node => node.loc);
+    const ways: OsmWay[] = _wayIDs.map(wayID => graph.entity(wayID) as OsmWay);
+    const nodes: OsmNode[] = utilGetAllNodes(_wayIDs, graph) as OsmNode[];
+    _coords = nodes.map(node => node.loc as Vec2);
 
     // actions for connected nodes shared by at least two selected ways
-    const sharedActions = [];
-    const sharedNodes = [];
+    const sharedActions: Action[] = [];
+    const sharedNodes: OsmNode[] = [];
     // actions for connected nodes
-    const unsharedActions = [];
-    const unsharedNodes = [];
+    const unsharedActions: Action[] = [];
+    const unsharedNodes: OsmNode[] = [];
 
     nodes.forEach(node => {
       const action = actionDisconnect(node.id).limitWays(_wayIDs);
-      if (action.disabled(graph) !== 'not_connected') {
+      if (action.disabled?.(graph) !== 'not_connected') {
         let count = 0;
         for (const i in ways) {
           const way = ways[i];
@@ -148,7 +148,7 @@ export function operationDisconnect(context: Context, selectedIDs: EntityID[]): 
   const operation = function(): void {
 
     const combinedAction = (graph: Graph): Graph => {
-      for (const action of actions) {
+      for (const action of _actions) {
         if (action && !action.disabled?.(graph)) {
           graph = action(graph);
         }
@@ -156,7 +156,7 @@ export function operationDisconnect(context: Context, selectedIDs: EntityID[]): 
       return graph;
     };
 
-    editor.perform(combinedAction);
+    editor.perform(combinedAction as Action);
     editor.commit({ annotation: operation.annotation(), selectedIDs: selectedIDs });
   };
 
@@ -173,10 +173,10 @@ export function operationDisconnect(context: Context, selectedIDs: EntityID[]): 
     if (_actions.length === 0) return false;
     if (_otherIDs.length !== 0) return false;
 
-    const graph = editor.staging.graph;
+    const graph: Graph = editor.staging.graph;
     if (_vertexIDs.length !== 0 && _wayIDs.length !== 0 && !_wayIDs.every(function(wayID) {
       return _vertexIDs.some(vertexID => {
-        const way = graph.entity(wayID);
+        const way: OsmWay = graph.entity(wayID) as OsmWay;
         return way.nodes.indexOf(vertexID) !== -1;
       });
     })) return false;
@@ -186,11 +186,11 @@ export function operationDisconnect(context: Context, selectedIDs: EntityID[]): 
 
 
   operation.disabled = function(): string | false {
-    const graph = editor.staging.graph;
+    const graph: Graph = editor.staging.graph;
     let disabledReason;
 
     for (const action of _actions) {
-      disabledReason = action.disabled(graph);
+      disabledReason = action.disabled?.(graph);
       if (disabledReason) return disabledReason;
     }
 

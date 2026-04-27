@@ -1,4 +1,3 @@
-// @ts-nocheck
 
 import { actionChangeTags } from '../actions/change_tags';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
@@ -8,7 +7,9 @@ import type { Context } from '../Context';
 import type { EntityID } from '../types/ids';
 import type { Operation } from './types';
 import { EditSystem, LocalizationSystem, SchemaSystem } from '../core';
-import { Graph } from '../lib';
+import { Graph, Preset } from '../lib';
+import { OsmEntity, OsmNode } from '../data';
+import { Action } from '../actions';
 
 export function operationDowngrade(context: Context, selectedIDs: EntityID[]): Operation {
 
@@ -17,13 +18,12 @@ export function operationDowngrade(context: Context, selectedIDs: EntityID[]): O
   const l10n: LocalizationSystem = context.systems.l10n!;
   const schema: SchemaSystem = context.systems.schema!;
 
-  let _affectedFeatureCount = 0;
-  const _downgradeType = downgradeTypeForEntityIDs(selectedIDs);
-
+  const _affectedFeatureCount = 0;
+  const _downgradeType: ('address' | 'building' | 'building_address' | 'generic' | null) = downgradeTypeForEntityIDs(selectedIDs);
 
   function downgradeTypeForEntityIDs(entityIDs: EntityID[]) {
-    let downgradeType;
-    _affectedFeatureCount = 0;
+    let downgradeType: ('address' | 'building' | 'building_address' | 'generic' | null) = null;
+    let _affectedFeatureCount = 0;
 
     for (const entityID of entityIDs) {
       const type = downgradeTypeForEntityID(entityID);
@@ -43,22 +43,21 @@ export function operationDowngrade(context: Context, selectedIDs: EntityID[]): O
     return downgradeType;
   }
 
-
-  function downgradeTypeForEntityID(entityID: EntityID) {
-    const graph = editor.staging.graph;
-    const entity = graph.entity(entityID);
-    const preset = schema.match(entity, graph);
+  function downgradeTypeForEntityID(entityID: EntityID): 'address' | 'building' | 'generic' | null {
+    const graph: Graph = editor.staging.graph;
+    const entity: OsmEntity = graph.entity(entityID);
+    const preset: Preset | null = schema.match(entity, graph);
 
     if (!preset || preset.isFallback()) return null;
 
     if (
-      entity.type === 'node' && preset.id !== 'address' &&
+      entity instanceof OsmNode && preset.id !== 'address' &&
       Object.keys(entity.tags).some(function(key) { return key.match(/^addr:.{1,}/); })
     ) {
       return 'address';
     }
 
-    const geometry = entity.geometry(graph);
+    const geometry: GeometryType = entity.geometry(graph);
     if (geometry === 'area' && entity.tags.building && !preset.tags.building) {
       return 'building';
     } else if (geometry === 'vertex' && Object.keys(entity.tags).length) {
@@ -67,7 +66,6 @@ export function operationDowngrade(context: Context, selectedIDs: EntityID[]): O
 
     return null;
   }
-
 
   const buildingKeysToRetain = /architect|building|height|layer|nycdoitt:bin|source|type|wheelchair|roof/i;
   const addressKeysToKeep = ['source'];
@@ -94,7 +92,7 @@ export function operationDowngrade(context: Context, selectedIDs: EntityID[]): O
     };
 
     const annotation = operation.annotation();
-    editor.perform(combinedAction);
+    editor.perform(combinedAction as Action);
     editor.commit({ annotation: annotation, selectedIDs: selectedIDs });
 
     // refresh the select mode to enable the delete operation
@@ -103,7 +101,7 @@ export function operationDowngrade(context: Context, selectedIDs: EntityID[]): O
 
 
   operation.available = function(): boolean {
-    return _downgradeType;
+    return !!_downgradeType;
   };
 
 
@@ -115,7 +113,7 @@ export function operationDowngrade(context: Context, selectedIDs: EntityID[]): O
     }
     return false;
 
-    function hasWikidataTag(id) {
+    function hasWikidataTag(id: EntityID) {
       const entity = graph.entity(id);
       return entity.tags.wikidata && entity.tags.wikidata.trim().length > 0;
     }

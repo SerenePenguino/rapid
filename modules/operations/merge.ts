@@ -6,11 +6,12 @@ import { actionMerge } from '../actions/merge';
 import { actionMergeNodes } from '../actions/merge_nodes';
 import { actionMergePolygon } from '../actions/merge_polygon';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
+import { EditSystem, LocalizationSystem, SchemaSystem, StorageSystem } from '../core';
 
 import type { Context } from '../Context';
-import { EditSystem, LocalizationSystem, SchemaSystem, StorageSystem } from '../core';
 import type { EntityID } from '../types/ids';
 import type { Operation } from './types';
+import { Graph, Preset } from '../lib';
 
 export function operationMerge(context: Context, selectedIDs: EntityID[]): Operation {
 
@@ -74,8 +75,8 @@ export function operationMerge(context: Context, selectedIDs: EntityID[]): Opera
 
 
   operation.disabled = function(): string | false {
-    const graph = editor.staging.graph;
-    const actionDisabled = action.disabled(graph);
+    const graph: Graph = editor.staging.graph;
+    const actionDisabled = action.disabled?.(graph) ?? false;
     if (actionDisabled) return actionDisabled;
 
     const osm = context.services.osm;
@@ -94,7 +95,9 @@ export function operationMerge(context: Context, selectedIDs: EntityID[]): Opera
       if (disabledReason === 'conflicting_relations') {
         return l10n.t('operations.merge.conflicting_relations');
       } else if (disabledReason === 'restriction' || disabledReason === 'connectivity') {
-        const preset = schema.getScope('osm').presets.get(`type/${disabledReason}`);
+
+        const preset: Preset | undefined = schema.getScope('osm').presets.get(`type/${disabledReason}`);
+        if (preset === undefined) throw new Error(); // @TODO
         return l10n.t('operations.merge.damage_relation', { relation: preset.name });
       } else {
         return l10n.t(`operations.merge.${disabledReason}`);

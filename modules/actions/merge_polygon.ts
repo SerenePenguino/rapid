@@ -34,7 +34,7 @@ interface MergePolygon extends Array<OsmRelationMember | OsmWay> {
  * @param   newRelationID  - EntityID for the new relation if one needs to be created
  * @return  An Action that merges the polygons
  */
-export function actionMergePolygon(ids: EntityID[], newRelationID: EntityID): Action {
+export function actionMergePolygon(ids: EntityID[], newRelationID?: EntityID): Action {
 
   function gatherEntityData(graph: Graph): EntityData {
     const entities = ids.map(id => graph.entity(id));
