@@ -44,11 +44,12 @@ export function operationDelete(context: Context, selectedIDs: EntityID[]): Oper
     if (entities.length === 1) {
       const entity: OsmEntity = entities[0];
       const geometry: GeometryType = entity.geometry(graph);
-      const parents: OsmWay[] = graph.parentWays(entity);
-      const parent: OsmWay = parents[0];
 
       // Select the next closest node in the way.
-      if (geometry === 'vertex') {
+      if (geometry === 'vertex') { // Typescript does not understand this means it's a Node, and TBF, *it isn't wrong*
+
+        const parents: OsmWay[] = graph.parentWays(entity);
+        const parent: OsmWay = parents[0];
         const nodes: EntityID[] = parent.nodes;
         let i = nodes.indexOf(entity.id);
 
@@ -57,12 +58,17 @@ export function operationDelete(context: Context, selectedIDs: EntityID[]): Oper
         } else if (i === nodes.length - 1) {
           i--;
         } else {
+          // @ts-ignore
           const a = geoSphericalDistance(entity.loc, graph.entity(nodes[i - 1]).loc);
+
+          // @ts-ignore
           const b = geoSphericalDistance(entity.loc, graph.entity(nodes[i + 1]).loc);
           i = a < b ? i - 1 : i + 1;
         }
 
         nextNode = graph.entity(nodes[i]);
+
+        // @ts-ignore
         nextLoc = nextNode.loc;
       }
     }

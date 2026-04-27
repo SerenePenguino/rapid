@@ -1,6 +1,6 @@
 
 import { Extent, vecSubtract, Viewport } from '@rapid-sdk/math';
-import { actionCopyEntities } from '../actions/copy_entities';
+import { actionCopyEntities, CopyEntitiesAction } from '../actions/copy_entities';
 import { actionMove } from '../actions/move';
 import { utilCmd } from '../util/cmd';
 import { EditSystem, GraphicsSystem, LocalizationSystem, MapSystem } from '../core';
@@ -31,7 +31,7 @@ export function operationPaste(context: Context): Operation {
     const osmLayer = gfx.scene?.layers.get('osm');
     if (!osmLayer?.enabled) return;
 
-    const action: Action = actionCopyEntities(copyIDs, copyGraph);
+    const action: CopyEntitiesAction = actionCopyEntities(copyIDs, copyGraph);
     editor.beginTransaction();
     editor.perform(action);
 
@@ -48,7 +48,7 @@ export function operationPaste(context: Context): Operation {
     for (const [entityID, newEntity] of Object.entries(copies)) {
       const oldEntity: OsmEntity = copyGraph.entity(entityID);
 
-      extent = extent.extend(oldEntity.extent(copyGraph));
+      extent = extent.extend(oldEntity.extent()!);
 
       // Exclude child nodes from newIDs if their parent way was also copied.
       const parents = currGraph.parentWays(newEntity);

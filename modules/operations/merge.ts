@@ -1,6 +1,6 @@
 
 import { Action } from '../actions';
-import { actionJoin } from '../actions/join';
+import { actionJoin, JoinAction } from '../actions/join';
 import { actionMerge } from '../actions/merge';
 import { actionMergeNodes } from '../actions/merge_nodes';
 import { actionMergePolygon } from '../actions/merge_polygon';
@@ -29,16 +29,16 @@ export function operationMerge(context: Context, selectedIDs: EntityID[]): Opera
     const options = { tagnosticRoadCombine: tagnosticRoadCombine };
 
     // prefer a non-disabled action first
-    const join = actionJoin(selectedIDs, options);
+    const join: JoinAction = actionJoin(selectedIDs, options);
     if (!join.disabled?.(graph)) return join;
 
-    const merge = actionMerge(selectedIDs);
+    const merge: Action = actionMerge(selectedIDs);
     if (!merge.disabled?.(graph)) return merge;
 
-    const mergePolygon = actionMergePolygon(selectedIDs);
+    const mergePolygon: Action = actionMergePolygon(selectedIDs);
     if (!mergePolygon.disabled?.(graph)) return mergePolygon;
 
-    const mergeNodes = actionMergeNodes(selectedIDs);
+    const mergeNodes: Action = actionMergeNodes(selectedIDs);
     if (!mergeNodes.disabled?.(graph)) return mergeNodes;
 
     // otherwise prefer an action with an interesting disabled reason
@@ -77,7 +77,8 @@ export function operationMerge(context: Context, selectedIDs: EntityID[]): Opera
     if (actionDisabled) return actionDisabled;
 
     const osm: OsmService | undefined = context.services.osm;
-    if (osm && action.resultingWayNodesLength && action.resultingWayNodesLength(graph) > osm.maxWayNodes) {
+    // this comes from thinking it's a JoinAction?
+    if (osm && action.resultingWayNodesLength && action.resultingWayNodesLength?.(graph) > osm.maxWayNodes) {
       return 'too_many_vertices';
     }
 
