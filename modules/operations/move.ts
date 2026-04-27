@@ -7,21 +7,29 @@ import { utilTotalExtent } from '../util/util';
 import type { Context } from '../Context';
 import type { EntityID } from '../types/ids';
 import type { Operation } from './types';
+import { EditSystem, LocalizationSystem, StorageSystem } from '../core';
+import { Graph } from '../lib';
+import { Extent, Viewport } from '@rapid-sdk/math';
+import { OsmEntity } from '../data';
 
 export function operationMove(context: Context, selectedIDs: EntityID[]): Operation {
 
   // blind assertions
-  const editor = context.systems.editor!;
-  const graph = editor.staging.graph!;
-  const l10n = context.systems.l10n!;
-  const storage = context.systems.storage!;
-  const viewport = context.viewport!;
+  const editor: EditSystem = context.systems.editor!;
+  const graph: Graph = editor.staging.graph!;
+  const l10n: LocalizationSystem = context.systems.l10n!;
+  const storage: StorageSystem = context.systems.storage!;
+  const viewport: Viewport = context.viewport!;
 
-  const entities = selectedIDs.map(entityID => graph.hasEntity(entityID)).filter(Boolean);
-  const isNew = entities.every(entity => entity.isNew());
+  const entities: OsmEntity[] = selectedIDs
+    .map((entityID: EntityID) => graph.hasEntity(entityID))
+    .filter((value: (OsmEntity | undefined)): value is OsmEntity => value instanceof OsmEntity );
+  // we then blind assert that entities.length > 0
+
+  const isNew: boolean = entities.every(entity => entity.isNew());
   const nodes = utilGetAllNodes(selectedIDs, graph);
   const coords = nodes.map(node => node.loc);
-  const extent = utilTotalExtent(entities, graph);
+  const extent: Extent = utilTotalExtent(entities, graph);
 
 
   const operation = function(): void {
@@ -68,7 +76,7 @@ export function operationMove(context: Context, selectedIDs: EntityID[]): Operat
       return false;
     }
 
-    function incompleteRelation(entity): boolean {
+    function incompleteRelation(entity: OsmEntity): boolean {
       return entity.type === 'relation' && !entity.isComplete(graph);
     }
   };

@@ -1,27 +1,35 @@
 // @ts-nocheck
 
+import { Action } from '../actions';
 import { actionSplit } from '../actions/split';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
 
 import type { Context } from '../Context';
+import { EditSystem, LocalizationSystem } from '../core';
+import { OsmEntity, OsmNode, OsmWay } from '../data';
+import { Graph } from '../lib';
 import type { EntityID } from '../types/ids';
 import type { Operation } from './types';
 
 export function operationSplit(context: Context, selectedIDs: EntityID[]): Operation {
 
   // blind assertions
-  const editor = context.systems.editor!;
-  const graph = editor.staging.graph!;
-  const l10n = context.systems.l10n!;
+  const editor: EditSystem = context.systems.editor!;
+  const graph: Graph = editor.staging.graph!;
+  const l10n: LocalizationSystem = context.systems.l10n!;
 
-  const entities = selectedIDs.map(entityID => graph.hasEntity(entityID)).filter(Boolean);
-  const vertices = entities.filter(entity => entity.type === 'node' && entity.geometry(graph) === 'vertex');
-  const vertexIDs = vertices.map(entity => entity.id);
-  const vertexMulti = vertexIDs.length === 1 ? 'single' : 'multiple';
-  const ways = entities.filter(entity => entity.type === 'way');
-  const wayIDs = ways.map(entity => entity.id);
-  const isAvailable = vertices.length > 0 && (vertices.length + ways.length === selectedIDs.length);
-  const action = actionSplit(vertexIDs);
+  const entities: OsmEntity[] = selectedIDs
+    .map((entityID: EntityID) => graph.hasEntity(entityID))
+    .filter((value: (OsmEntity | undefined)): value is OsmEntity => value instanceof OsmEntity );
+  // we then blind assert that entities.length > 0
+
+  const vertices: OsmNode[] = entities.filter(entity => entity.type === 'node' && entity.geometry(graph) === 'vertex');
+  const vertexIDs: string[] = vertices.map(entity => entity.id);
+  const vertexMulti: 'string' | 'multiple' = vertexIDs.length === 1 ? 'single' : 'multiple';
+  const ways: OsmWay[] = entities.filter(entity => entity.type === 'way');
+  const wayIDs: string[] = ways.map(entity => entity.id);
+  const isAvailable: boolean = vertices.length > 0 && (vertices.length + ways.length === selectedIDs.length);
+  const action: Action = actionSplit(vertexIDs);
 
   let _geometry = 'feature';   // 'line', 'area', or 'feature'
   let _splittable = [];

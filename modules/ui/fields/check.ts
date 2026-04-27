@@ -164,7 +164,7 @@ export function uiFieldCheck(context, uifield) {
           d3_event.stopPropagation();
           if (!_entityIDs.length) return;
 
-          const combinedAction = (graph) => {
+          const combinedAction = (graph: Graph): Graph => {
             for (const entityID of _entityIDs) {
               graph = actionReverse(entityID)(graph);
             }

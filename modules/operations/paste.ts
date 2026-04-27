@@ -7,13 +7,16 @@ import { utilCmd } from '../util/cmd';
 
 import type { Context } from '../Context';
 import type { Operation } from './types';
+import { EditSystem, GraphicsSystem, LocalizationSystem, MapSystem } from '../core';
 
 /// @see `PasteBehavior`
 export function operationPaste(context: Context): Operation {
-  const editor = context.systems.editor;
-  const gfx = context.systems.gfx;
-  const l10n = context.systems.l10n;
-  const map = context.systems.map;
+
+  // blind assertions
+  const editor: EditSystem = context.systems.editor!;
+  const gfx: GraphicsSystem = context.systems.gfx!;
+  const l10n: LocalizationSystem = context.systems.l10n!;
+  const map: MapSystem = context.systems.map!;
 
   const operation = function(): void {
     // Note: nearly the same code appears in both PasteBehavior and PasteOperation

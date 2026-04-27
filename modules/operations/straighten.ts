@@ -9,6 +9,8 @@ import { utilTotalExtent } from '../util/util';
 import type { Context } from '../Context';
 import type { EntityID } from '../types/ids';
 import type { Operation } from './types';
+import { OsmEntity, OsmNode, OsmWay } from '../data';
+import { Extent } from '@rapid-sdk/math';
 
 export function operationStraighten(context: Context, selectedIDs: EntityID[]): Operation {
 
@@ -19,16 +21,20 @@ export function operationStraighten(context: Context, selectedIDs: EntityID[]): 
   const storage = context.systems.storage!;
   const viewport = context.viewport!;
 
-  const entities = selectedIDs.map(entityID => graph.hasEntity(entityID)).filter(Boolean);
-  const isNew = entities.every(entity => entity.isNew());
+  const entities: OsmEntity[] = selectedIDs
+    .map((entityID: EntityID) => graph.hasEntity(entityID))
+    .filter((value: (OsmEntity | undefined)): value is OsmEntity => value instanceof OsmEntity );
+  // we then blind assert that entities.length > 0
 
-  const ways = entities.filter(entity => entity.type === 'way');
-  const wayIDs = ways.map(entity => entity.id);
-  const nodes = entities.filter(entity => entity.type === 'node');
-  const nodeIDs = nodes.map(entity => entity.id);
+  const isNew: boolean = entities.every(entity => entity.isNew());
+
+  const ways: OsmWay[] = entities.filter(entity => entity.type === 'way');
+  const wayIDs: string[] = ways.map(entity => entity.id);
+  const nodes: OsmNode[] = entities.filter(entity => entity.type === 'node');
+  const nodeIDs: string[] = nodes.map(entity => entity.id);
 
   const coords = utilGetAllNodes(selectedIDs, graph).map(node => node.loc);
-  let extent = utilTotalExtent(selectedIDs, graph);
+  let extent: Extent = utilTotalExtent(selectedIDs, graph);
   let geometry;  // 'point' or 'line'
 
   const action = chooseAction();

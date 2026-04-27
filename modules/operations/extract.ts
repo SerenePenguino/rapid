@@ -8,24 +8,33 @@ import { utilTotalExtent } from '../util/util';
 import type { Context } from '../Context';
 import type { EntityID } from '../types/ids';
 import type { Operation } from './types';
+import { EditSystem, LocalizationSystem, SchemaSystem, StorageSystem } from '../core';
+import { Graph } from '../lib';
+import { Extent, Viewport } from '@rapid-sdk/math';
+import { OsmEntity } from '../data';
+import { Action } from '../actions';
 
 export function operationExtract(context: Context, selectedIDs: EntityID[]): Operation {
 
   // blind assertions
-  const editor = context.systems.editor!;
-  const graph = editor.staging.graph!;
-  const l10n = context.systems.l10n!;
-  const schema = context.systems.schema!;
-  const storage = context.systems.storage!;
-  const viewport = context.viewport!;
+  const editor: EditSystem = context.systems.editor!;
+  const graph: Graph = editor.staging.graph!;
+  const l10n: LocalizationSystem = context.systems.l10n!;
+  const schema: SchemaSystem = context.systems.schema!;
+  const storage: StorageSystem = context.systems.storage!;
+  const viewport: Viewport = context.viewport!;
 
-  const entities = selectedIDs.map(entityID => graph.hasEntity(entityID)).filter(Boolean);
-  const isNew = entities.every(entity => entity.isNew());
-  const extent = utilTotalExtent(entities, graph);
-  const geometries = utilArrayUniq(entities.map(entity => entity.geometry(graph)));
+  const entities: OsmEntity[] = selectedIDs
+    .map((entityID: EntityID) => graph.hasEntity(entityID))
+    .filter((value: (OsmEntity | undefined)): value is OsmEntity => value instanceof OsmEntity );
+  // we then blind assert that entities.length > 0
+
+  const isNew: boolean = entities.every(entity => entity.isNew());
+  const extent: Extent = utilTotalExtent(entities, graph);
+  const geometries: GeometryType[] = utilArrayUniq(entities.map(entity => entity.geometry(graph)));
   const geometryType = geometries.length === 1 ? geometries[0] : 'feature';
 
-  const actions = entities.map(entity => {
+  const actions: Action[] = entities.map(entity => {
     if (!entity.hasInterestingTags()) return null;
     if (entity.type === 'node' && graph.parentWays(entity).length === 0) return null;
 
@@ -43,7 +52,7 @@ export function operationExtract(context: Context, selectedIDs: EntityID[]): Ope
     if (!actions.length) return;
 
     const extractedNodeIDs = [];
-    const combinedAction = (graph) => {
+    const combinedAction = (graph: Graph): Graph => {
       for (const action of actions) {
         graph = action(graph);
         extractedNodeIDs.push(action.getExtractedNodeID());

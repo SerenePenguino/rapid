@@ -7,15 +7,18 @@ import { utilCmd, utilTotalExtent } from '../util/index';
 import type { Context } from '../Context';
 import type { EntityID } from '../types/ids';
 import type { Operation } from './types';
+import { EditSystem, LocalizationSystem, StorageSystem } from '../core';
+import { Graph } from '../lib';
+import { Extent, Viewport } from '@rapid-sdk/math';
 
 export function operationCopy(context: Context, selectedIDs: EntityID): Operation {
 
   // blind assertions
-  const editor = context.systems.editor!;
-  const graph = editor.staging.graph!;
-  const l10n = context.systems.l10n!;
-  const storage = context.systems.storage!;
-  const viewport = context.viewport!;
+  const editor: EditSystem = context.systems.editor!;
+  const graph: Graph = editor.staging.graph!;
+  const l10n: LocalizationSystem = context.systems.l10n!;
+  const storage: StorageSystem = context.systems.storage!;
+  const viewport: Viewport = context.viewport!;
 
   const entities = selectedIDs
     .map(entityID => graph.hasEntity(entityID))
@@ -24,8 +27,8 @@ export function operationCopy(context: Context, selectedIDs: EntityID): Operatio
       return entity && (entity.hasInterestingTags() || entity.geometry(graph) !== 'vertex');
     });
 
-  const isNew = entities.every(entity => entity.isNew());
-  const extent = utilTotalExtent(entities, graph);
+  const isNew: boolean = entities.every(entity => entity.isNew());
+  const extent: Extent = utilTotalExtent(entities, graph);
 
 
   let _point;

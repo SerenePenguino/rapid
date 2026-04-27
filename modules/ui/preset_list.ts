@@ -534,7 +534,7 @@ export function uiPresetList(context) {
         schema.setMostRecent(item);
       }
 
-      const combinedAction = (graph) => {
+      const combinedAction = (graph: Graph): Graph => {
         for (const entityID of _entityIDs) {
           const oldPreset = schema.match(graph.entity(entityID), graph);
           graph = actionChangePreset(entityID, oldPreset, item)(graph);

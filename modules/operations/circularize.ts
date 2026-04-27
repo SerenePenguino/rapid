@@ -4,9 +4,10 @@ import { utilGetAllNodes } from '@rapid-sdk/util';
 import { actionCircularize } from '../actions/circularize';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
 import { utilTotalExtent } from '../util/util';
-import { OsmEntity } from '../data';
-import { OsmWay } from '../data';
+import { OsmEntity , OsmWay } from '../data';
 
+import type { Extent, Viewport } from '@rapid-sdk/math';
+import type { EditSystem, LocalizationSystem, StorageSystem } from '../core';
 import type { Action } from '../actions/types';
 import type { Context } from '../Context';
 import type { EntityID } from '../types/ids';
@@ -16,17 +17,20 @@ import type { Graph } from '../lib';
 export function operationCircularize(context: Context, selectedIDs: EntityID[]): Operation {
 
   // blind assertions
-  const editor = context.systems.editor!;
-  const graph = editor.staging.graph!;
-  const l10n = context.systems.l10n!;
-  const storage = context.systems.storage;
-  const viewport = context.viewport;
+  const editor: EditSystem = context.systems.editor!;
+  const graph: Graph = editor.staging.graph!;
+  const l10n: LocalizationSystem = context.systems.l10n!;
+  const storage: StorageSystem = context.systems.storage!;
+  const viewport: Viewport = context.viewport!;
+  const entities: OsmEntity[] = selectedIDs
+    .map((entityID: EntityID) => graph.hasEntity(entityID))
+    .filter((value: (OsmEntity | undefined)): value is OsmEntity => value instanceof OsmEntity );
+  // we then blind assert that entities.length > 0
 
-  const entities = selectedIDs.map(entityID => graph.hasEntity(entityID)).filter(Boolean);
-  const isNew = entities.every(entity => entity.isNew());
-  const extent = utilTotalExtent(entities, graph);
-  const actions = entities.map(getAction).filter(Boolean);
-  const coords = utilGetAllNodes(selectedIDs, graph).map(node => node.loc);
+  const isNew: boolean = entities.every(entity => entity.isNew());
+  const extent: Extent = utilTotalExtent(entities, graph);
+  const actions: (Action | null)[] = entities.map(getAction).filter(Boolean);
+  const coords: any[] = utilGetAllNodes(selectedIDs, graph).map(node => node.loc);
 
   function getAction(entity: OsmEntity): Action | null {
     if (!(entity instanceof OsmWay) || new Set(entity.nodes).size <= 1) return null;
@@ -38,7 +42,7 @@ export function operationCircularize(context: Context, selectedIDs: EntityID[]):
 
     const combinedAction = (graph: Graph, t): Graph => {
       for (const action of actions) {
-        if (!action.disabled(graph)) {
+        if (action && !action.disabled?.(graph)) {
           graph = action(graph, t);
         }
       }
@@ -54,7 +58,7 @@ export function operationCircularize(context: Context, selectedIDs: EntityID[]):
 
 
   operation.available = function(): boolean {
-    return actions.length && selectedIDs.length === actions.length;
+    return actions.length > 0 && selectedIDs.length === actions.length;
   };
 
 
@@ -63,7 +67,7 @@ export function operationCircularize(context: Context, selectedIDs: EntityID[]):
     if (!actions.length) return '';
 
     const graph = editor.staging.graph;
-    const disabledReasons = actions.map(action => action.disabled(graph)).filter(Boolean);
+    const disabledReasons = actions.map(action => action.disabled?.(graph)).filter(Boolean);
     if (disabledReasons.length === actions.length) {  // none of the features can be circularized
       if (new Set(disabledReasons).size > 1) {
         return 'multiple_blockers';

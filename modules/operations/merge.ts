@@ -1,5 +1,6 @@
 // @ts-nocheck
 
+import { Action } from '../actions';
 import { actionJoin } from '../actions/join';
 import { actionMerge } from '../actions/merge';
 import { actionMergeNodes } from '../actions/merge_nodes';
@@ -7,36 +8,37 @@ import { actionMergePolygon } from '../actions/merge_polygon';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
 
 import type { Context } from '../Context';
+import { EditSystem, LocalizationSystem, SchemaSystem, StorageSystem } from '../core';
 import type { EntityID } from '../types/ids';
 import type { Operation } from './types';
 
 export function operationMerge(context: Context, selectedIDs: EntityID[]): Operation {
 
   // blind assertions
-  const editor = context.systems.editor!;
-  const l10n = context.systems.l10n!;
-  const schema = context.systems.schema!;
-  const storage = context.systems.storage!;
+  const editor: EditSystem = context.systems.editor!;
+  const l10n: LocalizationSystem = context.systems.l10n!;
+  const schema: SchemaSystem = context.systems.schema!;
+  const storage: StorageSystem = context.systems.storage!;
 
-  const action = chooseAction();
+  const action: Action = chooseAction();
 
-  function chooseAction() {
+  function chooseAction(): Action {
     const graph = editor.staging.graph;
     const tagnosticRoadCombine = storage.getItem('rapid-internal-feature.tagnosticRoadCombine') === 'true';
     const options = { tagnosticRoadCombine: tagnosticRoadCombine };
 
     // prefer a non-disabled action first
     const join = actionJoin(selectedIDs, options);
-    if (!join.disabled(graph)) return join;
+    if (!join.disabled?.(graph)) return join;
 
     const merge = actionMerge(selectedIDs);
-    if (!merge.disabled(graph)) return merge;
+    if (!merge.disabled?.(graph)) return merge;
 
     const mergePolygon = actionMergePolygon(selectedIDs);
-    if (!mergePolygon.disabled(graph)) return mergePolygon;
+    if (!mergePolygon.disabled?.(graph)) return mergePolygon;
 
     const mergeNodes = actionMergeNodes(selectedIDs);
-    if (!mergeNodes.disabled(graph)) return mergeNodes;
+    if (!mergeNodes.disabled?.(graph)) return mergeNodes;
 
     // otherwise prefer an action with an interesting disabled reason
     if (join.disabled(graph) !== 'not_eligible') return join;

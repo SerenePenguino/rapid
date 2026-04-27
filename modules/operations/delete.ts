@@ -1,6 +1,6 @@
 // @ts-nocheck
 
-import { geoSphericalDistance } from '@rapid-sdk/math';
+import { Extent, geoSphericalDistance, Viewport } from '@rapid-sdk/math';
 import { utilGetAllNodes } from '@rapid-sdk/util';
 import { actionDeleteMultiple } from '../actions/delete_multiple';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
@@ -9,23 +9,31 @@ import { utilCmd, utilTotalExtent } from '../util/index';
 import type { Context } from '../Context';
 import type { EntityID } from '../types/ids';
 import type { Operation } from './types';
+import { EditSystem, LocalizationSystem, MapSystem, StorageSystem } from '../core';
+import { Graph } from '../lib';
+import { OsmEntity } from '../data';
+import { Action } from '../actions';
 
 export function operationDelete(context: Context, selectedIDs: EntityID[]): Operation {
 
   // blind assertions
-  const editor = context.systems.editor!;
-  const graph = editor.staging.graph!;
-  const l10n = context.systems.l10n!;
-  const map = context.systems.map!;
-  const storage = context.systems.storage!;
-  const viewport = context.viewport!;
+  const editor: EditSystem = context.systems.editor!;
+  const graph: Graph = editor.staging.graph!;
+  const l10n: LocalizationSystem = context.systems.l10n!;
+  const map: MapSystem = context.systems.map!;
+  const storage: StorageSystem = context.systems.storage!;
+  const viewport: Viewport = context.viewport!;
 
-  const entities = selectedIDs.map(entityID => graph.hasEntity(entityID)).filter(Boolean);
-  const isNew = entities.every(entity => entity.isNew());
-  const action = actionDeleteMultiple(selectedIDs);
+  const entities: OsmEntity[] = selectedIDs
+    .map((entityID: EntityID) => graph.hasEntity(entityID))
+    .filter((value: (OsmEntity | undefined)): value is OsmEntity => value instanceof OsmEntity );
+  // we then blind assert that entities.length > 0
+
+  const isNew: boolean = entities.every(entity => entity.isNew());
+  const action: Action = actionDeleteMultiple(selectedIDs);
   const nodes = utilGetAllNodes(selectedIDs, graph);
   const coords = nodes.map(node => node.loc);
-  const extent = utilTotalExtent(entities, graph);
+  const extent: Extent = utilTotalExtent(entities, graph);
 
 
   const operation = function(): void {

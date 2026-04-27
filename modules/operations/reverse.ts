@@ -7,14 +7,16 @@ import type { Action } from '../actions/types';
 import type { Context } from '../Context';
 import type { EntityID } from '../types/ids';
 import type { Operation } from './types';
+import { EditSystem, LocalizationSystem } from '../core';
+import { Graph } from '../lib';
 
 export function operationReverse(context: Context, selectedIDs: EntityID[]): Operation {
 
   // blind assertions
-  const editor = context.systems.editor!;
-  const l10n = context.systems.l10n!;
+  const editor: EditSystem = context.systems.editor!;
+  const l10n: LocalizationSystem = context.systems.l10n!;
 
-  const actions = selectedIDs.map(getAction).filter(Boolean);
+  const actions: Action[] = selectedIDs.map(getAction).filter(Boolean);
   const reverseType = getReverseType();
 
 
@@ -32,7 +34,6 @@ export function operationReverse(context: Context, selectedIDs: EntityID[]): Ope
     return action;
   }
 
-
   function getReverseType() {
     const graph = editor.staging.graph;
     const nodeActionCount = actions.filter(action => {
@@ -45,14 +46,14 @@ export function operationReverse(context: Context, selectedIDs: EntityID[]): Ope
     return 'feature';
   }
 
-
-
-  const operation = function() {
+  const operation = function(): void {
     if (!actions.length) return;
 
-    const combinedAction = function(graph) {
+    const combinedAction = (graph: Graph): Graph => {
       for (const action of actions) {
-        graph = action(graph);
+        if (action && !action.disabled?.(graph)) {
+          graph = action(graph);
+        }
       }
       return graph;
     };

@@ -4,18 +4,26 @@ import { utilArrayGroupBy } from '@rapid-sdk/util';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
 import { OsmWay } from '../data';
 
+import type { OsmEntity } from '../data';
 import type { Context } from '../Context';
 import type { EntityID } from '../types/ids';
 import type { Operation } from './types';
+import type { FilterSystem, LocalizationSystem } from '../core';
+import type { Graph } from '../lib';
+import { Entity } from '@xmldom/xmldom';
 
 export function operationContinue(context: Context, selectedIDs: EntityID[]): Operation {
 
   // blind assertions
-  const graph = context.systems.editor!.staging.graph!;
-  const filters = context.systems.filters!;
-  const l10n = context.systems.l10n!;
+  const graph: Graph = context.systems.editor!.staging.graph!;
+  const filters: FilterSystem = context.systems.filters!;
+  const l10n: LocalizationSystem = context.systems.l10n!;
 
-  const entities = selectedIDs.map(entityID => graph.hasEntity(entityID)).filter(Boolean);
+  const entities: OsmEntity[] = selectedIDs
+    .map((entityID: EntityID) => graph.hasEntity(entityID))
+    .filter((value: (OsmEntity | undefined)): value is OsmEntity => value instanceof OsmEntity );
+  // we then blind assert that entities.length > 0
+
   const geometries = Object.assign(
     { line: [], vertex: [] },
     utilArrayGroupBy(entities, entity => entity.geometry(graph))

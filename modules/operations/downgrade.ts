@@ -7,19 +7,21 @@ import { utilCmd } from '../util/cmd';
 import type { Context } from '../Context';
 import type { EntityID } from '../types/ids';
 import type { Operation } from './types';
+import { EditSystem, LocalizationSystem, SchemaSystem } from '../core';
+import { Graph } from '../lib';
 
 export function operationDowngrade(context: Context, selectedIDs: EntityID[]): Operation {
 
   // blind assertions
-  const editor = context.systems.editor!;
-  const l10n = context.systems.l10n!;
-  const schema = context.systems.schema!;
+  const editor: EditSystem = context.systems.editor!;
+  const l10n: LocalizationSystem = context.systems.l10n!;
+  const schema: SchemaSystem = context.systems.schema!;
 
   let _affectedFeatureCount = 0;
   const _downgradeType = downgradeTypeForEntityIDs(selectedIDs);
 
 
-  function downgradeTypeForEntityIDs(entityIDs) {
+  function downgradeTypeForEntityIDs(entityIDs: EntityID[]) {
     let downgradeType;
     _affectedFeatureCount = 0;
 
@@ -42,7 +44,7 @@ export function operationDowngrade(context: Context, selectedIDs: EntityID[]): O
   }
 
 
-  function downgradeTypeForEntityID(entityID) {
+  function downgradeTypeForEntityID(entityID: EntityID) {
     const graph = editor.staging.graph;
     const entity = graph.entity(entityID);
     const preset = schema.match(entity, graph);
@@ -70,9 +72,9 @@ export function operationDowngrade(context: Context, selectedIDs: EntityID[]): O
   const buildingKeysToRetain = /architect|building|height|layer|nycdoitt:bin|source|type|wheelchair|roof/i;
   const addressKeysToKeep = ['source'];
 
-  const operation = function() {
+  const operation = function(): void {
 
-    const combinedAction = (graph) => {
+    const combinedAction = (graph: Graph): Graph => {
       for (const entityID of selectedIDs) {
         const type = downgradeTypeForEntityID(entityID);
         if (!type) continue;

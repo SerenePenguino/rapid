@@ -7,7 +7,8 @@ import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
 import type { Context } from '../Context';
 import type { EntityID } from '../types/ids';
 import type { Operation } from './types';
-import { Entity } from '@xmldom/xmldom';
+import { EditSystem, LocalizationSystem, SchemaSystem } from '../core';
+import { Graph } from '../lib';
 
 let _lastSelectedIDs = [];
 
@@ -66,10 +67,10 @@ const crossingVertexPresetIDs = [
 export function operationCycleHighwayTag(context: Context, selectedIDs: EntityID): Operation {
 
   // blind assertions
-  const editor = context.systems.editor!;
-  const graph = editor.staging.graph!;
-  const l10n = context.systems.l10n!;
-  const schema = context.systems.schema!;
+  const editor: EditSystem = context.systems.editor!;
+  const graph: Graph = editor.staging.graph!;
+  const l10n: LocalizationSystem = context.systems.l10n!;
+  const schema: SchemaSystem = context.systems.schema!;
 
   // Gather eligible entities and determine which list we are cycling through..
   let _entities = [];
