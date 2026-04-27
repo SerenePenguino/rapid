@@ -1,4 +1,3 @@
-// @ts-nocheck
 
 import { utilArrayGroupBy } from '@rapid-sdk/util';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
@@ -28,7 +27,7 @@ export function operationContinue(context: Context, selectedIDs: EntityID[]): Op
     { line: [], vertex: [] },
     utilArrayGroupBy(entities, entity => entity.geometry(graph))
   );
-  const continueFromNode: OsmNode = geometries.vertex.length === 1 && geometries.vertex[0];
+  const continueFromNode = geometries.vertex.length === 1 && geometries.vertex[0]; // @BUG: @TODO
   const candidates: OsmWay[] = candidateWays();
 
   function candidateWays(): OsmWay[] {
