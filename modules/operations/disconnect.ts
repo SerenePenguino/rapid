@@ -1,18 +1,19 @@
 
 import { utilArrayUniq, utilGetAllNodes } from '@rapid-sdk/util';
-import { actionDisconnect } from '../actions/disconnect';
+import { actionDisconnect, DisconnectAction } from '../actions/disconnect';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
 import { utilTotalExtent } from '../util/util';
 import { OsmWay } from '../data';
+import { EditSystem, LocalizationSystem, StorageSystem } from '../core';
+import { Graph } from '../lib';
+import { Extent, Viewport } from '@rapid-sdk/math';
+import { Action } from '../actions';
 
 import type { OsmEntity, OsmNode, Vec2 } from '../data';
 import type { Context } from '../Context';
 import type { EntityID } from '../types/ids';
 import type { Operation } from './types';
-import { EditSystem, LocalizationSystem, StorageSystem } from '../core';
-import { Graph } from '../lib';
-import { Viewport } from '@rapid-sdk/math';
-import { Action } from '../actions';
+import { OsmService } from '../services';
 
 export function operationDisconnect(context: Context, selectedIDs: EntityID[]): Operation {
 
@@ -57,10 +58,10 @@ export function operationDisconnect(context: Context, selectedIDs: EntityID[]): 
     _disconnectingVertexIDs = _vertexIDs;
 
     _vertexIDs.forEach(vertexID => {
-      const action = actionDisconnect(vertexID);
+      const action: DisconnectAction = actionDisconnect(vertexID);
 
       if (_wayIDs.length > 0) {
-        const waysIDsForVertex = _wayIDs.filter(wayID => {
+        const waysIDsForVertex: EntityID[] = _wayIDs.filter(wayID => {
           const way: OsmWay = graph.entity(wayID) as OsmWay;
           return way.nodes.indexOf(vertexID) !== -1;
         });
@@ -77,7 +78,7 @@ export function operationDisconnect(context: Context, selectedIDs: EntityID[]): 
 
     _descriptionID += _actions.length === 1 ? 'single_point.' : 'multiple_points.';
     if (_wayIDs.length === 1) {
-      const entity = graph.entity(_wayIDs[0]);
+      const entity: OsmEntity = graph.entity(_wayIDs[0]);
       _descriptionID += 'single_way.' + entity.geometry(graph);
     } else {
       _descriptionID += _wayIDs.length === 0 ? 'no_ways' : 'multiple_ways';
@@ -99,7 +100,7 @@ export function operationDisconnect(context: Context, selectedIDs: EntityID[]): 
     const unsharedNodes: OsmNode[] = [];
 
     nodes.forEach(node => {
-      const action = actionDisconnect(node.id).limitWays(_wayIDs);
+      const action: DisconnectAction = actionDisconnect(node.id).limitWays(_wayIDs);
       if (action.disabled?.(graph) !== 'not_connected') {
         let count = 0;
         for (const i in ways) {
@@ -142,10 +143,10 @@ export function operationDisconnect(context: Context, selectedIDs: EntityID[]): 
     }
   }
 
-  const extent = utilTotalExtent(_disconnectingVertexIDs, graph);
+  const extent: Extent = utilTotalExtent(_disconnectingVertexIDs, graph);
 
 
-  const operation = function(): void {
+  const operation: Operation = function(): void {
 
     const combinedAction: Action = (graph: Graph, t?: number): Graph => {
       for (const action of _actions) {
@@ -206,14 +207,14 @@ export function operationDisconnect(context: Context, selectedIDs: EntityID[]): 
 
     // If the selection is not 80% contained in view
     function tooLarge(): boolean {
-      const allowLargeEdits = storage.getItem('rapid-internal-feature.allowLargeEdits') === 'true';
+      const allowLargeEdits: boolean = storage.getItem('rapid-internal-feature.allowLargeEdits') === 'true';
       return !allowLargeEdits && extent.percentContainedIn(viewport.visibleExtent()) < 0.8;
     }
 
     // If fhe selection spans tiles that haven't been downloaded yet
     function notDownloaded(): boolean {
       if (context.inIntro) return false;
-      const osm = context.services.osm;
+      const osm: OsmService | undefined = context.services.osm;
       if (osm) {
         const missing = _coords.filter(loc => !osm.isDataLoaded(loc));
         if (missing.length) {

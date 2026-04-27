@@ -6,7 +6,7 @@ import { utilCmd } from '../util/cmd';
 import { EditSystem, GraphicsSystem, LocalizationSystem, MapSystem } from '../core';
 import { Graph } from '../lib';
 import { OsmEntity, Vec2 } from '../data';
-import { Action } from '../actions';
+import { AbstractPixiLayer } from '../pixi';
 
 import type { Context } from '../Context';
 import type { Operation } from './types';
@@ -28,7 +28,7 @@ export function operationPaste(context: Context): Operation {
     if (!copyIDs.length) return;   // Nothing to copy..
 
     // Prevent paste if the pasted object would be invisible (see iD#10000)
-    const osmLayer = gfx.scene?.layers.get('osm');
+    const osmLayer: AbstractPixiLayer | undefined = gfx.scene?.layers.get('osm');
     if (!osmLayer?.enabled) return;
 
     const action: CopyEntitiesAction = actionCopyEntities(copyIDs, copyGraph);
@@ -38,13 +38,13 @@ export function operationPaste(context: Context): Operation {
     const currGraph: Graph = editor.staging.graph;
     const copies: Record<string, OsmEntity> = action.copies();
 
-    const originalIDs = new Set<EntityID>();
+    const originalIDs: Set<EntityID> = new Set<EntityID>();
     for (const entity of Object.values(copies)) {
       originalIDs.add(entity.id);
     }
 
     let extent: Extent = new Extent();
-    const newIDs = [];
+    const newIDs: EntityID[] = [];
     for (const [entityID, newEntity] of Object.entries(copies)) {
       const oldEntity: OsmEntity = copyGraph.entity(entityID);
 

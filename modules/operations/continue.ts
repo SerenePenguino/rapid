@@ -22,6 +22,8 @@ export function operationContinue(context: Context, selectedIDs: EntityID[]): Op
     .filter((value: (OsmEntity | undefined)): value is OsmEntity => value instanceof OsmEntity );
   // we then blind assert that entities.length > 0
 
+  // we sort all the possible entities in the graph by 'geometry' which is just another type tag
+  // and then only keep the lines and vertices.  `vertex` are a Node type
   const geometries = Object.assign(
     { line: [], vertex: [] },
     utilArrayGroupBy(entities, entity => entity.geometry(graph))
@@ -52,7 +54,7 @@ export function operationContinue(context: Context, selectedIDs: EntityID[]): Op
   };
 
   operation.available = function(): boolean {
-    const graph = context.systems.editor!.staging.graph;
+    const graph: Graph = context.systems.editor!.staging.graph;
     return geometries.vertex.length === 1 && geometries.line.length <= 1 &&
       !filters.hasHiddenConnections(continueFromNode, graph);
   };

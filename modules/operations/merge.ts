@@ -24,8 +24,8 @@ export function operationMerge(context: Context, selectedIDs: EntityID[]): Opera
   const action: Action = chooseAction();
 
   function chooseAction(): Action {
-    const graph = editor.staging.graph;
-    const tagnosticRoadCombine = storage.getItem('rapid-internal-feature.tagnosticRoadCombine') === 'true';
+    const graph: Graph = editor.staging.graph;
+    const tagnosticRoadCombine: boolean = storage.getItem('rapid-internal-feature.tagnosticRoadCombine') === 'true';
     const options = { tagnosticRoadCombine: tagnosticRoadCombine };
 
     // prefer a non-disabled action first
@@ -52,14 +52,14 @@ export function operationMerge(context: Context, selectedIDs: EntityID[]): Opera
   const operation: Operation = function(): void {
     if (operation.disabled()) return;
 
-    const annotation = operation.annotation();
+    const annotation: string = operation.annotation();
     editor.perform(action);
     editor.commit({ annotation: annotation, selectedIDs: selectedIDs });
 
-    const graph = editor.staging.graph;  // after edit
-    let successorIDs = selectedIDs.filter(entityID => graph.hasEntity(entityID));
+    const graph: Graph = editor.staging.graph;  // after edit
+    let successorIDs: EntityID[] = selectedIDs.filter(entityID => graph.hasEntity(entityID));
     if (successorIDs.length > 1) {
-      const interestingIDs = successorIDs.filter(entityID => graph.entity(entityID).hasInterestingTags());
+      const interestingIDs: EntityID[] = successorIDs.filter(entityID => graph.entity(entityID).hasInterestingTags());
       if (interestingIDs.length) {
         successorIDs = interestingIDs;
       }
@@ -78,7 +78,7 @@ export function operationMerge(context: Context, selectedIDs: EntityID[]): Opera
 
     const osm: OsmService | undefined = context.services.osm;
     // this comes from thinking it's a JoinAction?
-    if (osm && action.resultingWayNodesLength && action.resultingWayNodesLength?.(graph) > osm.maxWayNodes) {
+    if (osm && (action as JoinAction).resultingWayNodesLength?.(graph) > osm.maxWayNodes) {
       return 'too_many_vertices';
     }
 

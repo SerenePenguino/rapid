@@ -6,6 +6,7 @@ import { EditSystem, LocalizationSystem, StorageSystem } from '../core';
 import { Graph } from '../lib';
 import { Extent, Viewport } from '@rapid-sdk/math';
 import { OsmEntity, OsmNode, OsmRelation, Vec2 } from '../data';
+import { OsmService } from '../services';
 
 import type { Context } from '../Context';
 import type { EntityID } from '../types/ids';
@@ -54,16 +55,16 @@ export function operationMove(context: Context, selectedIDs: EntityID[]): Operat
 
     // If the selection is not 80% contained in view
     function tooLarge(): boolean {
-      const allowLargeEdits = storage.getItem('rapid-internal-feature.allowLargeEdits') === 'true';
+      const allowLargeEdits: boolean = storage.getItem('rapid-internal-feature.allowLargeEdits') === 'true';
       return !allowLargeEdits && extent.percentContainedIn(viewport.visibleExtent()) < 0.8;
     }
 
     // If fhe selection spans tiles that haven't been downloaded yet
     function notDownloaded(): boolean {
       if (context.inIntro) return false;
-      const osm = context.services.osm;
+      const osm: OsmService | undefined = context.services.osm;
       if (osm) {
-        const missing = coords.filter(loc => !osm.isDataLoaded(loc));
+        const missing: Vec2[] = coords.filter(loc => !osm.isDataLoaded(loc));
         if (missing.length) {
           missing.forEach(loc => context.loadTileAtLoc(loc));
           return true;
@@ -86,8 +87,8 @@ export function operationMove(context: Context, selectedIDs: EntityID[]): Operat
 
   operation.annotation = function(): string {
     if (selectedIDs.length === 1) {
-      const graph = editor.staging.graph;
-      const entity = graph.entity(selectedIDs[0]);
+      const graph: Graph = editor.staging.graph;
+      const entity: OsmEntity = graph.entity(selectedIDs[0]);
       return l10n.t('operations.move.annotation.' + entity.geometry(graph));
     } else {
       return l10n.t('operations.move.annotation.feature', { n: selectedIDs.length });
@@ -98,7 +99,6 @@ export function operationMove(context: Context, selectedIDs: EntityID[]): Operat
   operation.keys = [ l10n.t('shortcuts.command.move.key') ];
   operation.title = l10n.t('operations.move.title');
   operation.behavior = new KeyOperationBehavior(context, operation);
-
   operation.mouseOnly = true;
 
   return operation;

@@ -1,14 +1,15 @@
 
-import { Action } from '../actions';
-import { actionSplit } from '../actions/split';
+import { actionSplit, SplitAction } from '../actions/split';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
 import { EditSystem, LocalizationSystem } from '../core';
 import { OsmEntity, OsmNode, OsmWay } from '../data';
-import { Graph } from '../lib';
+import { Difference, Graph } from '../lib';
 
 import type { Context } from '../Context';
 import type { EntityID } from '../types/ids';
 import type { Operation } from './types';
+
+type SplittableGeometry = ('feature' | 'line' | 'area');
 
 export function operationSplit(context: Context, selectedIDs: EntityID[]): Operation {
 
@@ -28,10 +29,10 @@ export function operationSplit(context: Context, selectedIDs: EntityID[]): Opera
   const ways: OsmWay[] = entities.filter(entity => entity instanceof OsmWay);
   const wayIDs: string[] = ways.map(entity => entity.id);
   const isAvailable: boolean = vertices.length > 0 && (vertices.length + ways.length === selectedIDs.length);
-  const action: Action = actionSplit(vertexIDs);
+  const action: SplitAction = actionSplit(vertexIDs);
 
-  let _geometry = 'feature';   // 'line', 'area', or 'feature'
-  let _splittable = [];
+  let _geometry: SplittableGeometry = 'feature';   // 'line', 'area', or 'feature'
+  let _splittable: OsmWay[] = [];
   let _waysMulti = 'single';
 
 
@@ -43,7 +44,7 @@ export function operationSplit(context: Context, selectedIDs: EntityID[]): Opera
     _splittable = action.ways(graph);
 
     // Check the geometries of the splittable ways (line or area)
-    const geometries = new Set();
+    const geometries = new Set<SplittableGeometry>();
     for (const way of _splittable) {
       geometries.add(way.geometry(graph));
     }
@@ -56,24 +57,22 @@ export function operationSplit(context: Context, selectedIDs: EntityID[]): Opera
     _waysMulti = _splittable.length === 1 ? 'single' : 'multiple';
   }
 
-
   const operation: Operation = function(): void {
-    const annotation = operation.annotation();
-    const difference = editor.perform(action);
+    const annotation: string = operation.annotation();
+    const difference: Difference = editor.perform(action)!;
     editor.commit({ annotation: annotation, selectedIDs: selectedIDs });
 
-    const idsToSelect = vertexIDs.slice();  // copy
+    const idsToSelect: EntityID[] = vertexIDs.slice();  // copy
 
     // select both the nodes and the ways so the mapper can immediately disconnect them if desired
     for (const [entityID, change] of difference.changes) {
-      const entity = change.head;
+      const entity: OsmEntity = change.head!;
       if (entity && entity instanceof OsmWay) {
         idsToSelect.push(entityID);
       }
     }
     context.enter('select-osm', { selection: { osm: idsToSelect }} );
   };
-
 
   operation.relatedEntityIds = function(): EntityID[] {
     return _splittable.map(way => way.id);
@@ -84,10 +83,9 @@ export function operationSplit(context: Context, selectedIDs: EntityID[]): Opera
     return isAvailable;
   };
 
-
   operation.disabled = function(): string | false {
-    const graph = editor.staging.graph;
-    const disabledReason = action.disabled(graph);
+    const graph: Graph = editor.staging.graph;
+    const disabledReason = action.disabled?.(graph);
     if (disabledReason) {
       return disabledReason;
     } else if (selectedIDs.some(context.hasHiddenConnections)) {
@@ -96,7 +94,6 @@ export function operationSplit(context: Context, selectedIDs: EntityID[]): Opera
     return false;
   };
 
-
   operation.tooltip = function(): string {
     const disabledReason = operation.disabled();
     return disabledReason ?
@@ -104,11 +101,9 @@ export function operationSplit(context: Context, selectedIDs: EntityID[]): Opera
       l10n.t(`operations.split.description.${_geometry}.${_waysMulti}.${vertexMulti}_node`);
   };
 
-
   operation.annotation = function(): string {
     return l10n.t(`operations.split.annotation.${_geometry}`, { n: _splittable.length });
   };
-
 
   operation.id = 'split';
   operation.keys = [ l10n.t('shortcuts.command.split.key') ];

@@ -2,14 +2,14 @@
 import { utilArrayGroupBy } from '@rapid-sdk/util';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
 import { utilCmd, utilTotalExtent } from '../util/index';
-
-import type { Context } from '../Context';
-import type { EntityID } from '../types/ids';
-import type { Operation } from './types';
 import { EditSystem, LocalizationSystem, StorageSystem } from '../core';
 import { Graph } from '../lib';
 import { Extent, Viewport } from '@rapid-sdk/math';
 import { OsmEntity, OsmNode, OsmRelation, OsmWay } from '../data';
+
+import type { Context } from '../Context';
+import type { EntityID } from '../types/ids';
+import type { Operation } from './types';
 
 export function operationCopy(context: Context, selectedIDs: EntityID[]): Operation {
 
@@ -34,7 +34,7 @@ export function operationCopy(context: Context, selectedIDs: EntityID[]): Operat
   const operation: Operation = function(): void {
     const graph: Graph = editor.staging.graph;
     const canCopy: EntityID[] = [];
-    let skip = new Set<EntityID>();
+    let skip: Set<EntityID> = new Set<EntityID>();
 
     const selected = Object.assign({ relation: [], way: [], node: [] }, utilArrayGroupBy(entities, 'type'));
     const relations = selected.relation as OsmRelation[];
@@ -69,7 +69,7 @@ export function operationCopy(context: Context, selectedIDs: EntityID[]): Operat
   };
 
   function getDescendants(id: EntityID, graph: Graph, descendants: Set<EntityID>): Set<EntityID> {
-    const entity = graph.entity(id);
+    const entity: OsmEntity = graph.entity(id);
     let children: EntityID[];
 
     if (entity instanceof OsmRelation) {
@@ -100,7 +100,7 @@ export function operationCopy(context: Context, selectedIDs: EntityID[]): Operat
 
     // If the selection is not 80% contained in view
     function tooLarge(): boolean {
-      const allowLargeEdits = storage.getItem('rapid-internal-feature.allowLargeEdits') === 'true';
+      const allowLargeEdits: boolean = storage.getItem('rapid-internal-feature.allowLargeEdits') === 'true';
       return !allowLargeEdits && extent.percentContainedIn(viewport.visibleExtent()) < 0.8;
     }
   };

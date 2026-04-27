@@ -46,8 +46,7 @@ export function operationExtract(context: Context, selectedIDs: EntityID[]): Ope
     return actionExtract(entity.id, context.viewport);
   }).filter((value: (Action | null)): value is ExtractAction => value !== null);
 
-
-  const operation = function(): void {
+  const operation: Operation = function(): void {
     if (!actions.length) return;
 
     const extractedNodeIDs: EntityID[] = [];
@@ -59,7 +58,7 @@ export function operationExtract(context: Context, selectedIDs: EntityID[]): Ope
       return graph;
     };
 
-    const annotation = operation.annotation();
+    const annotation: string = operation.annotation();
     editor.beginTransaction();
     editor.perform(combinedAction);
     editor.commit({ annotation: annotation, selectedIDs: selectedIDs });
@@ -85,18 +84,16 @@ export function operationExtract(context: Context, selectedIDs: EntityID[]): Ope
     context.enter('select-osm', { selection: { osm: extractedNodeIDs }} );
   };
 
-
   operation.available = function (): boolean {
     return actions.length > 0 && selectedIDs.length === actions.length;
   };
 
-
   operation.disabled = function (): string | false {
-    const graph = editor.staging.graph;
+    const graph: Graph = editor.staging.graph;
     if (!isNew && tooLarge()) {
       return 'too_large';
     } else if (selectedIDs.some(entityID => {
-      const entity = graph.entity(entityID);
+      const entity: OsmEntity = graph.entity(entityID);
       return entity.geometry(graph) === 'vertex' && context.hasHiddenConnections(entityID);
     })) {
       return 'connected_to_hidden';
@@ -104,12 +101,11 @@ export function operationExtract(context: Context, selectedIDs: EntityID[]): Ope
     return false;
 
     // If the selection is not 80% contained in view
-    function tooLarge() {
-      const allowLargeEdits = storage.getItem('rapid-internal-feature.allowLargeEdits') === 'true';
+    function tooLarge(): boolean {
+      const allowLargeEdits: boolean = storage.getItem('rapid-internal-feature.allowLargeEdits') === 'true';
       return !allowLargeEdits && extent.percentContainedIn(viewport.visibleExtent()) < 0.8;
     }
   };
-
 
   operation.tooltip = function (): string {
     const disabledReason = operation.disabled();
@@ -118,11 +114,9 @@ export function operationExtract(context: Context, selectedIDs: EntityID[]): Ope
       l10n.t(`operations.extract.description.${geometryType}`, { n: selectedIDs.length });
   };
 
-
   operation.annotation = function (): string {
     return l10n.t('operations.extract.annotation', { n: selectedIDs.length });
   };
-
 
   operation.id = 'extract';
   operation.keys = [ l10n.t('shortcuts.command.extract.key') ];

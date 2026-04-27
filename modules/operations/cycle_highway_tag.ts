@@ -2,15 +2,15 @@
 import { utilArrayIdentical } from '@rapid-sdk/util';
 import { actionChangePreset } from '../actions/change_preset';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
-
-import type { Context } from '../Context';
-import type { EntityID } from '../types/ids';
-import type { Operation } from './types';
 import { EditSystem, LocalizationSystem, SchemaSystem } from '../core';
 import { Graph, Preset } from '../lib';
 import { OsmEntity } from '../data';
 
-let _lastSelectedIDs = [];
+import type { Context } from '../Context';
+import type { EntityID } from '../types/ids';
+import type { Operation } from './types';
+
+let _lastSelectedIDs: EntityID[] = [];
 
 // If the presetID matches any of these, we can cycle through highways
 const highwayLinePresetRegex = [
@@ -119,7 +119,7 @@ export function operationCycleHighwayTag(context: Context, selectedIDs: EntityID
   }
 
   // If the user has the same selection as before, we continue through the cycle..
-  const isSameSelection = utilArrayIdentical(selectedIDs, _lastSelectedIDs);
+  const isSameSelection:boolean = utilArrayIdentical(selectedIDs, _lastSelectedIDs);
   if (!isSameSelection) {
     _lastSelectedIDs = selectedIDs.slice();  // take copy
   }

@@ -4,23 +4,25 @@ import { actionStraightenNodes } from '../actions/straighten_nodes';
 import { actionStraightenWay } from '../actions/straighten_way';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
 import { utilTotalExtent } from '../util/util';
+import { OsmEntity, OsmNode, OsmWay, Vec2 } from '../data';
+import { Extent, Viewport } from '@rapid-sdk/math';
+import { Action } from '../actions';
+import { Graph } from '../lib';
+import { EditSystem, LocalizationSystem, StorageSystem } from '../core';
+import { OsmService } from '../services';
 
 import type { Context } from '../Context';
 import type { EntityID } from '../types/ids';
 import type { Operation } from './types';
-import { OsmEntity, OsmNode, OsmWay, Vec2 } from '../data';
-import { Extent } from '@rapid-sdk/math';
-import { Action } from '../actions';
-import { Graph } from '../lib';
 
 export function operationStraighten(context: Context, selectedIDs: EntityID[]): Operation {
 
   // blind assertions
-  const editor = context.systems.editor!;
-  const graph = editor.staging.graph!;
-  const l10n = context.systems.l10n!;
-  const storage = context.systems.storage!;
-  const viewport = context.viewport!;
+  const editor: EditSystem = context.systems.editor!;
+  const graph: Graph = editor.staging.graph!;
+  const l10n: LocalizationSystem = context.systems.l10n!;
+  const storage: StorageSystem = context.systems.storage!;
+  const viewport: Viewport = context.viewport!;
 
   const entities: OsmEntity[] = selectedIDs
     .map((entityID: EntityID) => graph.hasEntity(entityID))
@@ -34,7 +36,7 @@ export function operationStraighten(context: Context, selectedIDs: EntityID[]): 
   const nodes: OsmNode[] = entities.filter(entity => entity instanceof OsmNode);
   const nodeIDs: string[] = nodes.map(entity => entity.id);
 
-  const coords: Vec2[] = utilGetAllNodes(selectedIDs, graph).map(node => node.loc!);
+  const coords: Vec2[] = (utilGetAllNodes(selectedIDs, graph) as OsmNode[]).map(node => node.loc!);
   let extent: Extent = utilTotalExtent(selectedIDs, graph);
   let geometry: ('point' | 'line');  // 'point' or 'line'
 
@@ -58,8 +60,8 @@ export function operationStraighten(context: Context, selectedIDs: EntityID[]): 
         if (!(entity instanceof OsmWay)) continue;
         if (entity.isClosed()) return null;  // exit early, can't straighten these
 
-        startNodeIDs.push(entity.first());
-        endNodeIDs.push(entity.last());
+        startNodeIDs.push(entity.first() as EntityID);
+        endNodeIDs.push(entity.last() as EntityID);
       }
 
       // Remove duplicate start/endNodeIDs (duplicate nodes cannot be at the line end)
@@ -71,7 +73,7 @@ export function operationStraighten(context: Context, selectedIDs: EntityID[]): 
         utilArrayDifference(endNodeIDs, startNodeIDs).length !== 2) return null;
 
       // Ensure path contains at least 3 unique nodes
-      const wayNodeIDs = utilGetAllNodes(wayIDs, graph).map(node => node.id);
+      const wayNodeIDs: EntityID[] = (utilGetAllNodes(wayIDs, graph) as OsmNode[]).map(node => node.id);
       if (wayNodeIDs.length <= 2) return null;
 
       // If range of 2 selected nodes is supplied, ensure nodes lie on the selected path
@@ -107,7 +109,7 @@ export function operationStraighten(context: Context, selectedIDs: EntityID[]): 
 
   operation.disabled = function(): string | false {
     const graph: Graph = editor.staging.graph;
-    const disabledReason = action.disabled?.(graph) ?? false;
+    const disabledReason = action?.disabled?.(graph) ?? false;
 
     if (disabledReason) {
       return disabledReason;
@@ -123,16 +125,16 @@ export function operationStraighten(context: Context, selectedIDs: EntityID[]): 
 
     // If the selection is not 80% contained in view
     function tooLarge(): boolean {
-      const allowLargeEdits = storage.getItem('rapid-internal-feature.allowLargeEdits') === 'true';
+      const allowLargeEdits: boolean = storage.getItem('rapid-internal-feature.allowLargeEdits') === 'true';
       return !allowLargeEdits && extent.percentContainedIn(viewport.visibleExtent()) < 0.8;
     }
 
-    // If fhe selection spans tiles that haven't been downloaded yet
+    // If the selection spans tiles that haven't been downloaded yet
     function notDownloaded(): boolean {
       if (context.inIntro) return false;
-      const osm = context.services.osm;
+      const osm: OsmService | undefined = context.services.osm;
       if (osm) {
-        const missing = coords.filter(loc => !osm.isDataLoaded(loc));
+        const missing: Vec2[] = coords.filter(loc => !osm.isDataLoaded(loc));
         if (missing.length) {
           missing.forEach(loc => context.loadTileAtLoc(loc));
           return true;
@@ -142,7 +144,6 @@ export function operationStraighten(context: Context, selectedIDs: EntityID[]): 
     }
   };
 
-
   operation.tooltip = function(): string {
     const disabledReason: string | boolean = operation.disabled();
     return disabledReason ?
@@ -150,11 +151,9 @@ export function operationStraighten(context: Context, selectedIDs: EntityID[]): 
       l10n.t(`operations.straighten.description.${geometry}` + (ways.length === 1 ? '' : 's'));
   };
 
-
   operation.annotation = function(): string {
     return l10n.t(`operations.straighten.annotation.${geometry}`, { n: ways.length || nodes.length });
   };
-
 
   operation.id = 'straighten';
   operation.keys = [ l10n.t('shortcuts.command.straighten.key') ];

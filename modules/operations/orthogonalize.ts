@@ -7,6 +7,7 @@ import { OsmEntity, OsmNode, OsmWay, Vec2 } from '../data';
 import { EditSystem, LocalizationSystem, StorageSystem } from '../core';
 import { Graph } from '../lib';
 import { Extent, Viewport } from '@rapid-sdk/math';
+import { OsmService } from '../services';
 
 import type { Action } from '../actions/types';
 import type { Context } from '../Context';
@@ -107,16 +108,16 @@ export function operationOrthogonalize(context: Context, selectedIDs: EntityID[]
 
     // If the selection is not 80% contained in view
     function tooLarge(): boolean {
-      const allowLargeEdits = storage.getItem('rapid-internal-feature.allowLargeEdits') === 'true';
+      const allowLargeEdits: boolean = storage.getItem('rapid-internal-feature.allowLargeEdits') === 'true';
       return !allowLargeEdits && extent.percentContainedIn(viewport.visibleExtent()) < 0.8;
     }
 
     // If fhe selection spans tiles that haven't been downloaded yet
     function notDownloaded(): boolean {
       if (context.inIntro) return false;
-      const osm = context.services.osm;
+      const osm: OsmService | undefined = context.services.osm;
       if (osm) {
-        const missing = coords.filter(loc => !osm.isDataLoaded(loc));
+        const missing: Vec2[] = coords.filter(loc => !osm.isDataLoaded(loc));
         if (missing.length) {
           missing.forEach(loc => context.loadTileAtLoc(loc));
           return true;

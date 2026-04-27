@@ -15,6 +15,7 @@ export interface Operation {
   availableForKeypress?(): boolean;
   point?:(any); // one off for copy?
   mouseOnly?: boolean; // one of for move?
+  relatedEntityIds?(): EntityID[]; // in disconnect
 }
 
 export type OperationFactory = (context: Context, entityIds: EntityID[]) => Operation;

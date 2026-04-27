@@ -4,14 +4,15 @@ import { utilGetAllNodes } from '@rapid-sdk/util';
 import { actionDeleteMultiple } from '../actions/delete_multiple';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
 import { utilCmd, utilTotalExtent } from '../util/index';
-
-import type { Context } from '../Context';
-import type { EntityID } from '../types/ids';
-import type { Operation } from './types';
 import { EditSystem, LocalizationSystem, MapSystem, StorageSystem } from '../core';
 import { Graph } from '../lib';
 import { OsmEntity, OsmNode, OsmRelation, OsmWay, Vec2 } from '../data';
 import { Action } from '../actions';
+
+import type { Context } from '../Context';
+import type { EntityID } from '../types/ids';
+import type { Operation } from './types';
+import { OsmService } from '../services';
 
 export function operationDelete(context: Context, selectedIDs: EntityID[]): Operation {
 
@@ -37,8 +38,8 @@ export function operationDelete(context: Context, selectedIDs: EntityID[]): Oper
 
   const operation: Operation = function(): void {
     const graph: Graph = editor.staging.graph;
-    let nextNode;
-    let nextLoc;
+    let nextNode: OsmNode | undefined;
+    let nextLoc: Vec2 | undefined;
 
     // If we are deleting a vertex, try to select the next nearest vertex along the way.
     if (entities.length === 1) {
@@ -51,7 +52,7 @@ export function operationDelete(context: Context, selectedIDs: EntityID[]): Oper
         const parents: OsmWay[] = graph.parentWays(entity);
         const parent: OsmWay = parents[0];
         const nodes: EntityID[] = parent.nodes;
-        let i = nodes.indexOf(entity.id);
+        let i: number = nodes.indexOf(entity.id);
 
         if (i === 0) {
           i++;
@@ -66,14 +67,14 @@ export function operationDelete(context: Context, selectedIDs: EntityID[]): Oper
           i = a < b ? i - 1 : i + 1;
         }
 
-        nextNode = graph.entity(nodes[i]);
+        nextNode = graph.entity(nodes[i]) as OsmNode;
 
         // @ts-ignore
         nextLoc = nextNode.loc;
       }
     }
 
-    const annotation = operation.annotation();  // watch out! calculate this _before_ we delete the stuff.
+    const annotation: string = operation.annotation();  // watch out! calculate this _before_ we delete the stuff.
     editor.perform(action);
     editor.commit({ annotation: annotation, selectedIDs: selectedIDs });
 
@@ -92,7 +93,7 @@ export function operationDelete(context: Context, selectedIDs: EntityID[]): Oper
   };
 
   operation.disabled = function(): string | false {
-    const graph = editor.staging.graph;
+    const graph: Graph = editor.staging.graph;
 
     if (!isNew && tooLarge()) {
       return 'too_large';
@@ -112,16 +113,16 @@ export function operationDelete(context: Context, selectedIDs: EntityID[]): Oper
 
     // If the selection is not 80% contained in view
     function tooLarge(): boolean {
-      const allowLargeEdits = storage.getItem('rapid-internal-feature.allowLargeEdits') === 'true';
+      const allowLargeEdits: boolean = storage.getItem('rapid-internal-feature.allowLargeEdits') === 'true';
       return !allowLargeEdits && extent.percentContainedIn(viewport.visibleExtent()) < 0.8;
     }
 
     // If fhe selection spans tiles that haven't been downloaded yet
     function notDownloaded(): boolean {
       if (context.inIntro) return false;
-      const osm = context.services.osm;
+      const osm: OsmService | undefined = context.services.osm;
       if (osm) {
-        const missing = coords.filter(loc => !osm.isDataLoaded(loc));
+        const missing: Vec2[] = coords.filter(loc => !osm.isDataLoaded(loc));
         if (missing.length) {
           missing.forEach(loc => context.loadTileAtLoc(loc));
           return true;
@@ -131,22 +132,22 @@ export function operationDelete(context: Context, selectedIDs: EntityID[]): Oper
     }
 
     function hasWikidataTag(id: EntityID): boolean {
-      const entity = graph.entity(id);
+      const entity: OsmEntity = graph.entity(id);
       return !!entity.tags.wikidata && entity.tags.wikidata.trim().length > 0;
     }
 
     function incompleteRelation(id: EntityID): boolean {
-      const entity = graph.entity(id);
+      const entity: OsmEntity = graph.entity(id);
       return (entity instanceof OsmRelation) && !entity.isComplete(graph);
     }
 
     function protectedMember(id: EntityID): boolean {
-      const entity = graph.entity(id);
+      const entity: OsmEntity = graph.entity(id);
       if (!(entity instanceof OsmWay)) return false;
 
       const parents: OsmRelation[] = graph.parentRelations(entity);
       for (const parent of parents) {
-        const type = parent.tags.type;
+        const type: string = parent.tags.type;
         const role = parent.memberById(id)?.role ?? 'outer';
         if (type === 'route' || type === 'boundary' || (type === 'multipolygon' && role === 'outer')) {
           return true;
@@ -156,7 +157,6 @@ export function operationDelete(context: Context, selectedIDs: EntityID[]): Oper
     }
   };
 
-
   operation.tooltip = function(): string {
     const disabledReason = operation.disabled();
     return disabledReason ?
@@ -164,17 +164,15 @@ export function operationDelete(context: Context, selectedIDs: EntityID[]): Oper
       l10n.t(`operations.delete.description`, { n: selectedIDs.length });
   };
 
-
   operation.annotation = function(): string {
     if (selectedIDs.length === 1) {
-      const graph = editor.staging.graph;
-      const entity = graph.entity(selectedIDs[0]);
+      const graph: Graph = editor.staging.graph;
+      const entity: OsmEntity = graph.entity(selectedIDs[0]);
       return l10n.t('operations.delete.annotation.' + entity.geometry(graph));
     } else {
       return l10n.t('operations.delete.annotation.feature', { n: selectedIDs.length });
     }
   };
-
 
   operation.id = 'delete';
   operation.keys = [ utilCmd('⌘⌫'), utilCmd('⌘⌦'), utilCmd('⌦') ];

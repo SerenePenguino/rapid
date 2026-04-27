@@ -2,14 +2,16 @@
 import { actionChangeTags } from '../actions/change_tags';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
 import { utilCmd } from '../util/cmd';
+import { EditSystem, LocalizationSystem, SchemaSystem } from '../core';
+import { Graph, Preset } from '../lib';
+import { OsmEntity, OsmNode, OsmTags } from '../data';
+import { Action } from '../actions';
 
 import type { Context } from '../Context';
 import type { EntityID } from '../types/ids';
 import type { Operation } from './types';
-import { EditSystem, LocalizationSystem, SchemaSystem } from '../core';
-import { Graph, Preset } from '../lib';
-import { OsmEntity, OsmNode } from '../data';
-import { Action } from '../actions';
+
+type DowngradeType = ('address' | 'building' | 'building_address' | 'generic' | null);
 
 export function operationDowngrade(context: Context, selectedIDs: EntityID[]): Operation {
 
@@ -19,14 +21,14 @@ export function operationDowngrade(context: Context, selectedIDs: EntityID[]): O
   const schema: SchemaSystem = context.systems.schema!;
 
   const _affectedFeatureCount = 0;
-  const _downgradeType: ('address' | 'building' | 'building_address' | 'generic' | null) = downgradeTypeForEntityIDs(selectedIDs);
+  const _downgradeType: DowngradeType = downgradeTypeForEntityIDs(selectedIDs);
 
   function downgradeTypeForEntityIDs(entityIDs: EntityID[]) {
-    let downgradeType: ('address' | 'building' | 'building_address' | 'generic' | null) = null;
+    let downgradeType: DowngradeType = null;
     let _affectedFeatureCount = 0;
 
     for (const entityID of entityIDs) {
-      const type = downgradeTypeForEntityID(entityID);
+      const type: DowngradeType = downgradeTypeForEntityID(entityID);
       if (type) {
         _affectedFeatureCount += 1;
         if (downgradeType && type !== downgradeType) {
@@ -70,14 +72,14 @@ export function operationDowngrade(context: Context, selectedIDs: EntityID[]): O
   const buildingKeysToRetain = /architect|building|height|layer|nycdoitt:bin|source|type|wheelchair|roof/i;
   const addressKeysToKeep = ['source'];
 
-  const operation = function(): void {
+  const operation: Operation = function(): void {
 
     const combinedAction: Action = (graph: Graph, t?: number): Graph => {
       for (const entityID of selectedIDs) {
-        const type = downgradeTypeForEntityID(entityID);
+        const type: DowngradeType = downgradeTypeForEntityID(entityID);
         if (!type) continue;
 
-        const tags = { ...graph.entity(entityID).tags };  // shallow copy
+        const tags: OsmTags = { ...graph.entity(entityID).tags };  // shallow copy
         for (const key in tags) {
           if (type === 'address' && addressKeysToKeep.indexOf(key) !== -1) continue;
           if (type === 'building' && buildingKeysToRetain.test(key)) continue;
@@ -91,7 +93,7 @@ export function operationDowngrade(context: Context, selectedIDs: EntityID[]): O
       return graph;
     };
 
-    const annotation = operation.annotation();
+    const annotation: string = operation.annotation();
     editor.perform(combinedAction);
     editor.commit({ annotation: annotation, selectedIDs: selectedIDs });
 
@@ -106,7 +108,7 @@ export function operationDowngrade(context: Context, selectedIDs: EntityID[]): O
 
 
   operation.disabled = function(): string | false {
-    const graph = editor.staging.graph;
+    const graph: Graph = editor.staging.graph;
 
     if (selectedIDs.some(hasWikidataTag)) {
       return 'has_wikidata_tag';
@@ -114,7 +116,7 @@ export function operationDowngrade(context: Context, selectedIDs: EntityID[]): O
     return false;
 
     function hasWikidataTag(id: EntityID) {
-      const entity = graph.entity(id);
+      const entity: OsmEntity = graph.entity(id);
       return entity.tags.wikidata && entity.tags.wikidata.trim().length > 0;
     }
   };

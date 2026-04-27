@@ -3,16 +3,16 @@ import { utilGetAllNodes } from '@rapid-sdk/util';
 import { actionReflect } from '../actions/reflect';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
 import { utilTotalExtent } from '../util/util';
-
-import type { Context } from '../Context';
-import type { EntityID } from '../types/ids';
-import type { Operation } from './types';
 import { OsmEntity, OsmNode, OsmRelation, Vec2 } from '../data';
 import { EditSystem, LocalizationSystem, StorageSystem } from '../core';
 import { Graph } from '../lib';
 import { Extent, Viewport } from '@rapid-sdk/math';
 import { Action } from '../actions';
 import { OsmService } from '../services';
+
+import type { Context } from '../Context';
+import type { EntityID } from '../types/ids';
+import type { Operation } from './types';
 
 export function operationReflectShort(context: Context, selectedIDs: EntityID[]): Operation {
   return operationReflect(context, selectedIDs, 'short');
@@ -98,14 +98,12 @@ export function operationReflect(context: Context, selectedIDs: EntityID[], axis
     }
   };
 
-
   operation.tooltip = function(): string {
     const disabledReason: string | boolean = operation.disabled();
     return disabledReason ?
       l10n.t(`operations.reflect.${disabledReason}`, { n: selectedIDs.length }) :
       l10n.t(`operations.reflect.description.${axis}`, { n: selectedIDs.length });
   };
-
 
   operation.annotation = function(): string {
     return l10n.t(`operations.reflect.annotation.${axis}.feature`, { n: selectedIDs.length });

@@ -1,14 +1,16 @@
 
 import { actionReverse } from '../actions/reverse';
 import { KeyOperationBehavior } from '../behaviors/KeyOperationBehavior';
+import { EditSystem, LocalizationSystem } from '../core';
+import { Graph } from '../lib';
+import { OsmEntity } from '../data';
 
 import type { Action } from '../actions/types';
 import type { Context } from '../Context';
 import type { EntityID } from '../types/ids';
 import type { Operation } from './types';
-import { EditSystem, LocalizationSystem } from '../core';
-import { Graph } from '../lib';
-import { OsmEntity } from '../data';
+
+type ReverseType = ('line' | 'point' | 'feature');
 
 export function operationReverse(context: Context, selectedIDs: EntityID[]): Operation {
 
@@ -17,26 +19,26 @@ export function operationReverse(context: Context, selectedIDs: EntityID[]): Ope
   const l10n: LocalizationSystem = context.systems.l10n!;
 
   const actions: Action[] = selectedIDs.map(getAction).filter((value: (Action | null)): value is Action => value !== null);
-  const reverseType = getReverseType();
+  const reverseType: ReverseType = getReverseType();
 
   function getAction(entityID: EntityID): Action | null {
     const graph: Graph = editor.staging.graph;
     const entity: OsmEntity | undefined = graph.hasEntity(entityID);
     if (!entity) return null;
 
-    const geometry = entity.geometry(graph);
+    const geometry: GeometryType = entity.geometry(graph);
     if (entity.type !== 'node' && geometry !== 'line') return null;
 
     const action: Action = actionReverse(entityID);
-    if (action.disabled(graph)) return null;
+    if (action.disabled?.(graph) !== false) return null;
 
     return action;
   }
 
-  function getReverseType() {
+  function getReverseType(): ReverseType {
     const graph: Graph = editor.staging.graph;
-    const nodeActionCount = actions.filter(action => {
-      const entity = graph.hasEntity(action.entityID());
+    const nodeActionCount: number = actions.filter(action => {
+      const entity: OsmEntity | undefined = graph.hasEntity(action.entityID()); // @TODO @BUG
       return entity?.type === 'node';
     }).length;
 
