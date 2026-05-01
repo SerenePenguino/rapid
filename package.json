@@ -50,7 +50,7 @@
     "@rapid-sdk/math": "~1.0.0-pre.4",
     "@rapid-sdk/util": "~1.0.0-pre.4",
     "@rapideditor/country-coder": "^5.6.1",
-    "@rapideditor/location-conflation": "^2.0.1",
+    "@rapideditor/location-conflation": "^3.0.1",
     "@tmcw/togeojson": "^7.1.2",
     "@xmldom/xmldom": "^0.9.10",
     "d3": "~7.9.0",
