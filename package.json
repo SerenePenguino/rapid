@@ -45,7 +45,7 @@
     "@mapbox/geojson-rewind": "^0.5.2",
     "@mapbox/polylabel": "^1.0.2",
     "@mapbox/sexagesimal": "^1.2.0",
-    "@mapbox/vector-tile": "^2.0.4",
+    "@mapbox/vector-tile": "^3.0.0",
     "@openstreetmap/id-tagging-schema": "^6.16.0",
     "@rapid-sdk/math": "~1.0.0-pre.4",
     "@rapid-sdk/util": "~1.0.0-pre.4",
